@@ -2,6 +2,7 @@ import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { X, Delete, CheckCircle2, AlertCircle, Info } from 'lucide-react';
 import { useGlobalContext } from './context/GlobalContext';
 import { useHardwareSocket } from './hooks/useHardwareSocket';
+import { useIdleLogout, IDLE_LOGOUT_MS } from './hooks/useIdleLogout';
 import api from './utils/api';
 import { logSystemAction } from './utils/logger';
 import AuthPage from './components/AuthPage';
@@ -154,10 +155,20 @@ export default function App() {
     return () => window.removeEventListener('show-toast', handleToast);
   }, []);
 
-  // Logout paksa dari server (mis. Pilot diturunkan karena tidak aktif 10 menit).
+  // Logout paksa: Pilot diturunkan server karena diam 10 menit (IDLE), atau tidak ada
+  // interaksi sama sekali selama IDLE_LOGOUT_MS untuk semua peran (IDLE_ALL).
   useEffect(() => {
-    const onForceLogout = () => {
-      logSystemAction('Logout otomatis: tidak aktif lebih dari 10 menit').finally(() => {
+    const onForceLogout = (e: Event) => {
+      const reason = (e as CustomEvent<{ reason?: string }>).detail?.reason;
+      const minutes = Math.round(IDLE_LOGOUT_MS / 60000);
+      const notice = reason === 'IDLE_ALL'
+        ? `Anda keluar otomatis karena tidak ada aktivitas selama ${minutes} menit. Silakan login kembali.`
+        : 'Anda keluar otomatis karena tidak aktif lebih dari 10 menit sebagai Pilot. Silakan login kembali.';
+      try { sessionStorage.setItem('logoutNotice', notice); } catch { /* ignore */ }
+      const logText = reason === 'IDLE_ALL'
+        ? `Logout otomatis: tidak ada interaksi selama ${minutes} menit`
+        : 'Logout otomatis: Pilot tidak aktif lebih dari 10 menit';
+      logSystemAction(logText).finally(() => {
         localStorage.removeItem('token');
         localStorage.removeItem('role');
         localStorage.removeItem('username');
@@ -170,6 +181,9 @@ export default function App() {
     window.addEventListener('force-logout', onForceLogout);
     return () => window.removeEventListener('force-logout', onForceLogout);
   }, []);
+
+  const { secondsLeft: idleSecondsLeft, stayActive } = useIdleLogout(!!currentUser,
+    () => window.dispatchEvent(new CustomEvent('force-logout', { detail: { reason: 'IDLE_ALL' } })));
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (e: any) => {
@@ -411,6 +425,20 @@ export default function App() {
       )}
 
       {/* NEW SYSTEM TOAST NOTIFICATION UI */}
+      {idleSecondsLeft !== null && (
+        <div className="fixed inset-0 z-[400] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" role="alertdialog" aria-labelledby="idle-title">
+          <div className={`w-full max-w-sm rounded-2xl border p-5 text-center shadow-2xl ${isDarkMode ? 'bg-gray-900 border-gray-700 text-white' : 'bg-white border-gray-200 text-gray-900'}`}>
+            <h2 id="idle-title" className="text-lg font-bold mb-2">Anda tidak aktif</h2>
+            <p className="text-sm mb-4 opacity-80">
+              Tidak ada aktivitas selama hampir {Math.round(IDLE_LOGOUT_MS / 60000)} menit. Anda akan keluar otomatis dalam
+              <span className="font-mono font-bold text-red-500"> {idleSecondsLeft} detik</span>.
+            </p>
+            <button onClick={stayActive} className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold active:scale-95">
+              Tetap masuk
+            </button>
+          </div>
+        </div>
+      )}
       {globalToastNode}
 
       <GuidedTour

@@ -145,99 +145,101 @@ export default function Header({
               </button>
             </div>
 
-            {/* Mobile Hamburger Button */}
-            <button 
-              aria-label="Buka menu" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`md:hidden p-1.5 rounded-lg border flex items-center justify-center transition-all ${isDarkMode ? 'bg-gray-950 border-gray-800 text-gray-300 hover:text-white' : 'bg-gray-100 border-gray-300 text-gray-700 hover:text-black'}`}
-            >
-              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
+            {/* Mobile Hamburger Button + menu yang menempel di bawahnya (ikut turun bila header lebih tinggi) */}
+            <div className="relative md:hidden">
+              {/* Mobile Hamburger Button */}
+              <button 
+                aria-label="Buka menu" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className={`p-1.5 rounded-lg border flex items-center justify-center transition-all ${isDarkMode ? 'bg-gray-950 border-gray-800 text-gray-300 hover:text-white' : 'bg-gray-100 border-gray-300 text-gray-700 hover:text-black'}`}
+              >
+                {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+              </button>
+              {mobileMenuOpen && (
+                <div className={`absolute top-full right-0 mt-2 w-56 max-w-[calc(100vw-2rem)] z-[250] flex flex-col gap-2 p-3 rounded-2xl shadow-2xl border backdrop-blur-md animate-in fade-in slide-in-from-top-2 ${isDarkMode ? 'bg-gray-900/95 border-gray-800' : 'bg-white/95 border-gray-200'}`}>
+                  {deferredPrompt && (
+                    <button 
+                      onClick={() => {
+                        handleInstallClick();
+                        setMobileMenuOpen(false);
+                      }}
+                      className="px-3 py-2 bg-green-600 border border-green-500 text-white hover:bg-green-700 rounded-xl font-bold transition-all w-full flex items-center gap-2 text-xs mb-1"
+                    >
+                      <Download size={14} />
+                      <span>Install App</span>
+                    </button>
+                  )}
+                  <button 
+                    onClick={() => {
+                      setGlobalVirtualKeyboard(!globalVirtualKeyboard);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`px-3 py-2 rounded-xl border text-[11px] font-bold flex items-center gap-2 transition-all w-full justify-between ${
+                      isDarkMode ? 'bg-gray-800/50 border-gray-700' : 'bg-gray-100/50 border-gray-300'
+                    } ${globalVirtualKeyboard ? 'text-blue-400 border-blue-500/50' : 'text-gray-400'}`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Keyboard size={14} className={globalVirtualKeyboard ? 'text-blue-400' : 'text-gray-400'} />
+                      <span>Screen KB</span>
+                    </div>
+                    {globalVirtualKeyboard ? <ToggleRight size={16} className="text-blue-500" /> : <ToggleLeft size={16} className="text-gray-500" />}
+                  </button>
+
+                  <button 
+                    onClick={() => {
+                      setLanguage(language === 'ID' ? 'EN' : 'ID');
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all w-full ${
+                      isDarkMode ? 'bg-gray-800/50 border-gray-700 text-white' : 'bg-gray-100/50 border-gray-300 text-gray-800'
+                    }`}
+                  >
+                    <Globe size={14} />
+                    <span>Language: {language}</span>
+                  </button>
+
+                  <button 
+                    onClick={() => {
+                      setIsDarkMode(!isDarkMode);
+                      setMobileMenuOpen(false);
+                    }} 
+                    className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all w-full ${
+                      isDarkMode ? 'bg-gray-800/50 border-gray-700 text-white' : 'bg-gray-100/50 border-gray-300 text-gray-800'
+                    }`}
+                  >
+                    {isDarkMode ? <Sun size={14} className="text-yellow-400" /> : <Moon size={14} className="text-slate-600" />}
+                    <span>{isDarkMode ? 'Light Mode' : 'Dark Mode'}</span>
+                  </button>
+
+                  <button 
+                    onClick={() => {
+                      setIsProfileOpen(true);
+                      setMobileMenuOpen(false);
+                    }} 
+                    className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all w-full ${
+                      isDarkMode ? 'bg-gray-800/50 border-gray-700 text-white' : 'bg-gray-100/50 border-gray-300 text-gray-800'
+                    }`}
+                  >
+                    <User size={14} className="text-blue-500" />
+                    <span>Profil Akun</span>
+                  </button>
+
+                  <button 
+                    onClick={() => {
+                      onLogout();
+                      setMobileMenuOpen(false);
+                    }} 
+                    className="px-3 py-2 bg-red-600/10 border border-red-500/30 text-red-500 hover:bg-red-600 hover:text-white rounded-xl font-bold transition-all w-full flex items-center gap-2 text-xs"
+                  >
+                    <LogOut size={14} />
+                    <span>Logout</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </header>
 
-      {/* MOBILE DROPDOWN MENU */}
-      {mobileMenuOpen && (
-        <div className={`md:hidden absolute top-[90px] right-4 z-[250] flex flex-col gap-2 p-3 rounded-2xl shadow-2xl border backdrop-blur-md animate-in fade-in slide-in-from-top-2 ${isDarkMode ? 'bg-gray-900/95 border-gray-800' : 'bg-white/95 border-gray-200'}`}>
-          {deferredPrompt && (
-            <button 
-              onClick={() => {
-                handleInstallClick();
-                setMobileMenuOpen(false);
-              }}
-              className="px-3 py-2 bg-green-600 border border-green-500 text-white hover:bg-green-700 rounded-xl font-bold transition-all w-full flex items-center gap-2 text-xs mb-1"
-            >
-              <Download size={14} />
-              <span>Install App</span>
-            </button>
-          )}
-          <button 
-            onClick={() => {
-              setGlobalVirtualKeyboard(!globalVirtualKeyboard);
-              setMobileMenuOpen(false);
-            }}
-            className={`px-3 py-2 rounded-xl border text-[11px] font-bold flex items-center gap-2 transition-all w-full justify-between ${
-              isDarkMode ? 'bg-gray-800/50 border-gray-700' : 'bg-gray-100/50 border-gray-300'
-            } ${globalVirtualKeyboard ? 'text-blue-400 border-blue-500/50' : 'text-gray-400'}`}
-          >
-            <div className="flex items-center gap-2">
-              <Keyboard size={14} className={globalVirtualKeyboard ? 'text-blue-400' : 'text-gray-400'} />
-              <span>Screen KB</span>
-            </div>
-            {globalVirtualKeyboard ? <ToggleRight size={16} className="text-blue-500" /> : <ToggleLeft size={16} className="text-gray-500" />}
-          </button>
-
-          <button 
-            onClick={() => {
-              setLanguage(language === 'ID' ? 'EN' : 'ID');
-              setMobileMenuOpen(false);
-            }}
-            className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all w-full ${
-              isDarkMode ? 'bg-gray-800/50 border-gray-700 text-white' : 'bg-gray-100/50 border-gray-300 text-gray-800'
-            }`}
-          >
-            <Globe size={14} />
-            <span>Language: {language}</span>
-          </button>
-
-          <button 
-            onClick={() => {
-              setIsDarkMode(!isDarkMode);
-              setMobileMenuOpen(false);
-            }} 
-            className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all w-full ${
-              isDarkMode ? 'bg-gray-800/50 border-gray-700 text-white' : 'bg-gray-100/50 border-gray-300 text-gray-800'
-            }`}
-          >
-            {isDarkMode ? <Sun size={14} className="text-yellow-400" /> : <Moon size={14} className="text-slate-600" />}
-            <span>{isDarkMode ? 'Light Mode' : 'Dark Mode'}</span>
-          </button>
-
-          <button 
-            onClick={() => {
-              setIsProfileOpen(true);
-              setMobileMenuOpen(false);
-            }} 
-            className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all w-full ${
-              isDarkMode ? 'bg-gray-800/50 border-gray-700 text-white' : 'bg-gray-100/50 border-gray-300 text-gray-800'
-            }`}
-          >
-            <User size={14} className="text-blue-500" />
-            <span>Profil Akun</span>
-          </button>
-
-          <button 
-            onClick={() => {
-              onLogout();
-              setMobileMenuOpen(false);
-            }} 
-            className="px-3 py-2 bg-red-600/10 border border-red-500/30 text-red-500 hover:bg-red-600 hover:text-white rounded-xl font-bold transition-all w-full flex items-center gap-2 text-xs"
-          >
-            <LogOut size={14} />
-            <span>Logout</span>
-          </button>
-        </div>
-      )}
     </>
   );
 }

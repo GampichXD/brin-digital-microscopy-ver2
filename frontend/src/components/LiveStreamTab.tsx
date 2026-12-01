@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Settings, Square, Video, Crosshair, CameraOff, Maximize, Save, Activity, Thermometer, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Move, Gamepad2, MousePointerSquareDashed, RotateCcw, Aperture, AlertOctagon, Folder, ChevronDown, Camera, Ban } from 'lucide-react';
 import api from '../utils/api';
+import { APP_ACTIVITY_EVENT } from '../hooks/useIdleLogout';
 import type { KeypadConfig } from '../App';
 import { useTranslation } from '../hooks/useTranslation';
 import { useGlobalContext } from '../context/GlobalContext';
@@ -129,6 +130,12 @@ export default function LiveStreamTab({
   const [showCoordinates, setShowCoordinates] = useState(true);
   const [showFpsGraph, setShowFpsGraph] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
+  // Rekaman panjang tanpa sentuhan tidak boleh memicu logout otomatis.
+  useEffect(() => {
+    if (!isRecording) return;
+    const t = window.setInterval(() => window.dispatchEvent(new Event(APP_ACTIVITY_EVENT)), 30000);
+    return () => window.clearInterval(t);
+  }, [isRecording]);
   const [recordingTime, setRecordingTime] = useState(0);
   const videoCountRef = useRef<number>(0);
   const activeRecordFolderIdRef = useRef<string>('');

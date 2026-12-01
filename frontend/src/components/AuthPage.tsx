@@ -29,6 +29,14 @@ export default function AuthPage({ onLoginSuccess }: AuthPageProps) {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState(''); // State penampung pesan error API
+  // Alasan logout otomatis (diisi App sebelum keluar), tampil sekali di halaman login.
+  const [logoutNotice] = useState(() => {
+    try {
+      const n = sessionStorage.getItem('logoutNotice') || '';
+      sessionStorage.removeItem('logoutNotice');
+      return n;
+    } catch { return ''; }
+  });
 
   const [keyboardState, setKeyboardState] = useState<{ visible: boolean, title: string, targetSetter: React.Dispatch<React.SetStateAction<string>> | null }>({ visible: false, title: '', targetSetter: null });
 
@@ -121,6 +129,12 @@ export default function AuthPage({ onLoginSuccess }: AuthPageProps) {
           <h1 className="text-lg font-black tracking-tight">AUTOMATED MICROSCOPE</h1>
           <p className={`text-[9px] font-bold uppercase tracking-widest ${theme.textMuted}`}>Lab Instrument Control Panel</p>
         </div>
+
+        {logoutNotice && !errorMsg && (
+          <div role="status" className="mb-3 p-2.5 text-xs text-amber-600 bg-amber-500/10 border border-amber-500/30 rounded-xl text-center font-bold">
+            {logoutNotice}
+          </div>
+        )}
 
         {/* Notifikasi Error Komunikasi Server */}
         {errorMsg && (

@@ -611,3 +611,28 @@ test.describe('Penonton Image Gathering', () => {
     await pilotCtx.close();
   });
 });
+
+test.describe('Logout Otomatis', () => {
+  test('tanpa interaksi 30 menit: peringatan, Tetap masuk, lalu keluar ke halaman login dengan alasan', async ({ page }) => {
+    await page.clock.install();
+    const username = uniqueUsername('e2e_idle');
+    await registerAndLogin(page, username, 'TestPassword123!');
+    await expect(page.getByText('Kendali Motor')).toBeVisible({ timeout: 15000 });
+
+    // 29 menit 30 detik tanpa interaksi: jendela peringatan dengan hitung mundur.
+    await page.clock.fastForward('29:30');
+    await expect(page.getByRole('alertdialog')).toBeVisible({ timeout: 5000 });
+    await expect(page.getByText('Anda tidak aktif')).toBeVisible();
+
+    // Tetap masuk: jendela hilang dan hitungan dimulai lagi.
+    await page.getByRole('button', { name: 'Tetap masuk' }).click();
+    await expect(page.getByRole('alertdialog')).toHaveCount(0);
+    await page.clock.fastForward('20:00');
+    await expect(page.getByText('Kendali Motor')).toBeVisible();
+
+    // Tanpa interaksi lagi sampai lewat 30 menit: kembali ke halaman login beserta alasannya.
+    await page.clock.fastForward('11:00');
+    await expect(page.getByPlaceholder('Masukkan username...')).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText(/keluar otomatis karena tidak ada aktivitas selama 30 menit/i)).toBeVisible();
+  });
+});

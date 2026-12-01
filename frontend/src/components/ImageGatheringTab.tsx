@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { APP_ACTIVITY_EVENT } from '../hooks/useIdleLogout';
 import type { ChangeEvent } from 'react';
 import api from '../utils/api';
 import { Camera, Grid3X3, Play, Crosshair, Settings2, Image as ImageIcon, MousePointerSquareDashed, Gamepad2, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, X, Save, Scan, Clock, ArrowUpLeft, Move, FolderPlus, Map, RefreshCcw, Trash2, AlertTriangle, Layers, CameraOff, Image, Upload, Database, Boxes, Cpu, Plus } from 'lucide-react';
@@ -116,6 +117,12 @@ export default function ImageGatheringTab({
   // Layar ini hanya menonton kalau proses milik orang lain ATAU perannya Spectator/Antrean.
   const watching = isProcessing && (!!watchOwner || viewerOnly);
   const shownOwner = watchOwner || processOwner || myUsername;
+  // Scan/stitching milik sendiri bisa lebih dari 30 menit tanpa disentuh: jangan logout otomatis.
+  useEffect(() => {
+    if (!isProcessing || watching) return;
+    const t = window.setInterval(() => window.dispatchEvent(new Event(APP_ACTIVITY_EVENT)), 30000);
+    return () => window.clearInterval(t);
+  }, [isProcessing, watching]);
   const canCancelWatched = isAdmin || streamRole === 'PILOT' || shownOwner === myUsername && !viewerOnly;
   const viewerReason = streamRole === 'QUEUED' ? 'Anda sedang dalam antrean. Hanya Pilot yang bisa menjalankan proses ini.'
     : 'Anda Spectator. Hanya Pilot yang bisa menjalankan proses ini.';
