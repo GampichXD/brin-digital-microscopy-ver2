@@ -3,6 +3,7 @@ import { X, Delete, CheckCircle2, AlertCircle, Info } from 'lucide-react';
 import { useGlobalContext } from './context/GlobalContext';
 import { useHardwareSocket } from './hooks/useHardwareSocket';
 import api from './utils/api';
+import { logSystemAction } from './utils/logger';
 import AuthPage from './components/AuthPage';
 
 import Header from './components/layout/Header';
@@ -151,6 +152,23 @@ export default function App() {
     };
     window.addEventListener('show-toast', handleToast);
     return () => window.removeEventListener('show-toast', handleToast);
+  }, []);
+
+  // Logout paksa dari server (mis. Pilot diturunkan karena tidak aktif 10 menit).
+  useEffect(() => {
+    const onForceLogout = () => {
+      logSystemAction('Logout otomatis: tidak aktif lebih dari 10 menit').finally(() => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('role');
+        localStorage.removeItem('username');
+        localStorage.setItem('activeTab', 'Live Stream');
+        setCurrentUser(null);
+        setActiveTabState('Live Stream');
+        setCameraActive(false);
+      });
+    };
+    window.addEventListener('force-logout', onForceLogout);
+    return () => window.removeEventListener('force-logout', onForceLogout);
   }, []);
 
   useEffect(() => {

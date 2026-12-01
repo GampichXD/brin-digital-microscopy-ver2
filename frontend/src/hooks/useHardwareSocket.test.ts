@@ -84,14 +84,24 @@ describe('useHardwareSocket', () => {
     expect(props.setStreamRole).toHaveBeenCalledWith('SPECTATOR');
   });
 
-  it('diturunkan karena diam memakai toast, bukan alert', () => {
-    const toast = vi.fn();
-    window.addEventListener('show-toast', toast);
+  it('diturunkan karena diam: alert lalu logout otomatis', () => {
+    const logout = vi.fn();
+    window.addEventListener('force-logout', logout);
     const { props, ws } = setup();
     ws.receive({ event: 'ROLE_ASSIGNED', role: 'SPECTATOR', reason: 'IDLE' });
-    window.removeEventListener('show-toast', toast);
-    expect(toast).toHaveBeenCalledOnce();
-    expect(window.alert).not.toHaveBeenCalled();
+    window.removeEventListener('force-logout', logout);
+    expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('tidak aktif lebih dari 10 menit'));
+    expect(logout).toHaveBeenCalledOnce();
+    expect(props.setStreamRole).not.toHaveBeenCalled();
+  });
+
+  it('peran baru tanpa alasan IDLE tidak memicu logout', () => {
+    const logout = vi.fn();
+    window.addEventListener('force-logout', logout);
+    const { props, ws } = setup();
+    ws.receive({ event: 'ROLE_ASSIGNED', role: 'SPECTATOR' });
+    window.removeEventListener('force-logout', logout);
+    expect(logout).not.toHaveBeenCalled();
     expect(props.setStreamRole).toHaveBeenCalledWith('SPECTATOR');
   });
 

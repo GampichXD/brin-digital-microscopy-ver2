@@ -1,0 +1,6307 @@
+[
+{
+"repo": "Software",
+"path": ".env.example",
+"lines": 16,
+"doc": "Salin ke .env (lokal) atau ~/.env-production (VPS), lalu isi semua nilai. python -c \"import secrets;print(secrets.token_urlsafe(48))\" Harus sama dengan EDGE_DEVICE_TOKEN di .env Jetson. python -c \"import secrets;print(secrets.token_urlsafe(32))\" Isi false selama transisi kalau VPS di-deploy lebih dulu dari Jetson. Password Postgres. Di VPS: jalankan ALTER USER dulu, baru isi nilai ini. docker exec -it mikroskop_postgres psql -U postgres -c \"ALTER USER postgres PASSWORD '<baru>';\"",
+"items": []
+},
+{
+"repo": "Software",
+"path": ".github/workflows/deploy.yml",
+"lines": 92,
+"doc": "Hanya SATU deploy aktif/antre. Run baru membatalkan run lama yang belum selesai. Label khusus: repo punya lebih dari satu self-hosted runner, dan deploy hanya boleh di VPS.",
+"items": []
+},
+{
+"repo": "Software",
+"path": ".github/workflows/test.yml",
+"lines": 36,
+"doc": "Tanpa deploy. Jalan di runner GitHub, bukan self-hosted runner di VPS.",
+"items": []
+},
+{
+"repo": "Software",
+"path": "backend/Dockerfile",
+"lines": 27,
+"doc": "Gunakan image Python resmi yang ringan Install library sistem yang dibutuhkan oleh OpenCV dan psutil Tentukan working directory di dalam container Copy file requirements dan install library Python Copy seluruh kode backend ke dalam container Expose port yang digunakan FastAPI",
+"items": []
+},
+{
+"repo": "Software",
+"path": "backend/app/database.py",
+"lines": 29,
+"doc": "Bisa dipakai untuk lokal maupun Docker; Docker akan meng-override via env.",
+"items": [
+[
+"get_db",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/hardware/__init__.py",
+"lines": 1,
+"doc": "",
+"items": []
+},
+{
+"repo": "Software",
+"path": "backend/app/hardware/camera_driver.py",
+"lines": 36,
+"doc": "Menyimpan frame gambar terbaru dalam format string Base64 / Bytes Diinisialisasi dengan gambar blank hitam atau placeholder transparan",
+"items": [
+[
+"IMX477CameraVPSRelay",
+""
+],
+[
+"IMX477CameraVPSRelay.update_frame",
+"Fungsi pemicu yang dipanggil saat WebSocket Router menerima "
+],
+[
+"IMX477CameraVPSRelay.get_frame_bytes",
+"Menyediakan data frame terbaru untuk disiarkan ke Frontend React."
+],
+[
+"IMX477CameraVPSRelay.stop",
+"Menghentikan sirkuit buffer aliran video streaming."
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/hardware/motor_driver.py",
+"lines": 65,
+"doc": "Menyimpan referensi koneksi WebSocket aktif milik Jetson Orin Nano Posisi fisik terakhir yang dilaporkan Jetson lewat telemetri (X/Y/Z), dipakai sebagai titik awal grid scan agar CNC tidak \"terbang\" ke 0,0.",
+"items": [
+[
+"GRBLMotorVPSRelay",
+""
+],
+[
+"GRBLMotorVPSRelay.register_jetson",
+"Mendaftarkan pipa WebSocket Jetson yang sedang aktif mengetuk VPS."
+],
+[
+"GRBLMotorVPSRelay.unregister_jetson",
+""
+],
+[
+"GRBLMotorVPSRelay.send_gcode",
+"Meneruskan string instruksi G-Code dari D-Pad React langsung ke Jetson via jaringan."
+],
+[
+"GRBLMotorVPSRelay.home",
+"Meneruskan perintah HOMING ke Jetson Orin Nano / Edge device."
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/main.py",
+"lines": 85,
+"doc": "🟢 LANGKAH 1: Pastikan tabel database PostgreSQL tercipta sukses di awal sebelum router memicu request",
+"items": [
+[
+"startup_event",
+""
+],
+[
+"root",
+""
+],
+[
+"version",
+"Bisa dibuka langsung di browser (nginx meneruskan /api/ ke backend)."
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/models.py",
+"lines": 36,
+"doc": "",
+"items": [
+[
+"User",
+""
+],
+[
+"DatasetFolder",
+""
+],
+[
+"SystemLog",
+""
+],
+[
+"SystemSetting",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/redis_mock.py",
+"lines": 74,
+"doc": "",
+"items": [
+[
+"MockPubSub",
+""
+],
+[
+"MockPubSub.subscribe",
+""
+],
+[
+"MockPubSub.unsubscribe",
+""
+],
+[
+"MockPubSub.listen",
+""
+],
+[
+"MockPubSub.close",
+""
+],
+[
+"MockRedis",
+""
+],
+[
+"MockRedis.publish",
+""
+],
+[
+"MockRedis.pubsub",
+""
+],
+[
+"MockRedis.close",
+""
+],
+[
+"get_redis_client",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/routers/analysis.py",
+"lines": 211,
+"doc": "",
+"items": [
+[
+"_run_local_bg",
+"Fallback lokal (Jetson OFFLINE) sebagai TASK background — tidak memblokir"
+],
+[
+"_tool_from_output",
+""
+],
+[
+"upload_image",
+"Upload gambar untuk dianalisis."
+],
+[
+"_normalise_output_ext",
+"Edge selalu menulis .jpg. Samakan supaya path tunggu = path tulis."
+],
+[
+"apply_tool",
+""
+],
+[
+"analysis_status",
+"Polling hasil CV. `done`=selesai, `error`=gagal di Edge/lokal."
+],
+[
+"_read_sidecar",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/routers/auth.py",
+"lines": 140,
+"doc": "",
+"items": [
+[
+"_set_setting",
+""
+],
+[
+"register_user",
+""
+],
+[
+"login_user",
+""
+],
+[
+"get_all_operators",
+""
+],
+[
+"update_operator_role",
+""
+],
+[
+"delete_operator",
+""
+],
+[
+"reset_password",
+""
+],
+[
+"change_password",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/routers/dataset.py",
+"lines": 507,
+"doc": "",
+"items": [
+[
+"_notify_edge",
+"Beri tahu Jetson (via Redis 'hardware_commands') untuk menyingkronkan"
+],
+[
+"_ensure_no_active_job",
+"Tile yang sedang dipakai scan atau stitching tidak boleh ikut terhapus."
+],
+[
+"create_folder",
+""
+],
+[
+"get_all_folders",
+""
+],
+[
+"stream_video",
+"Serve video with HTTP 206 Range support for browser video players."
+],
+[
+"get_storage_info",
+""
+],
+[
+"update_folder",
+""
+],
+[
+"delete_dataset_folder",
+""
+],
+[
+"increment_image_count",
+""
+],
+[
+"get_folder_images",
+""
+],
+[
+"upload_files",
+""
+],
+[
+"download_single_file",
+""
+],
+[
+"delete_images",
+""
+],
+[
+"download_folder_zip",
+""
+],
+[
+"get_vps_sync_index",
+""
+],
+[
+"export_all_dataset",
+""
+],
+[
+"purge_temporary_cache",
+"Hanya berkas sementara: uploads, berkas _temp_, dan zip sisa unduhan. Dataset dan"
+],
+[
+"purge_all_datasets",
+"Seluruh dataset di VPS dan Jetson, beserta daftar foldernya. Akun, log, dan"
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/routers/documentation.py",
+"lines": 656,
+"doc": "── Library pembuatan dokumen ────────────────────────────────────── pip install python-docx openpyxl python-pptx Pillow",
+"items": [
+[
+"_list_images",
+""
+],
+[
+"_acq_mode",
+"Tebak metode akuisisi dari pola nama berkas (lihat image-gathering)."
+],
+[
+"_img_info",
+"(width, height, size_bytes). Resolusi via PIL; 0 kalau gagal."
+],
+[
+"_thumb_buf",
+"Kembalikan BytesIO JPEG thumbnail, atau None."
+],
+[
+"_limited",
+""
+],
+[
+"_folder_meta",
+""
+],
+[
+"generate_report",
+""
+],
+[
+"_shade",
+""
+],
+[
+"_kv_table",
+""
+],
+[
+"_generate_word",
+""
+],
+[
+"_generate_excel",
+""
+],
+[
+"_generate_ppt",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/routers/hardware.py",
+"lines": 1755,
+"doc": "",
+"items": [
+[
+"_save_area_exports",
+"Simpan histogram luas koloni (PNG) dan CSV per-koloni dari CV_RESULT"
+],
+[
+"publish_hardware_command",
+""
+],
+[
+"get_client_ip",
+"IP asli pengguna di balik Cloudflare dan nginx. Header bisa dipalsukan kalau"
+],
+[
+"is_local_network",
+"Mengecek apakah IP user berasal dari jaringan lokal Jetson (Localhost/Private Subnet)."
+],
+[
+"ensure_pilot",
+"Lock Pilot di REST. Admin selalu boleh. Kalau kursi Pilot kosong (tidak ada klien"
+],
+[
+"_ram_percent",
+"'5.12/7.62 GB' -> 67.2. None kalau formatnya tidak terbaca."
+],
+[
+"edge_stats",
+""
+],
+[
+"get_telemetry_stats",
+""
+],
+[
+"_setting_float",
+"Baca SystemSetting angka. Nilai kosong, rusak, atau di bawah `minimum` memakai default."
+],
+[
+"save_setting",
+""
+],
+[
+"get_system_config",
+""
+],
+[
+"set_ai_config",
+""
+],
+[
+"set_autogather_defaults",
+"ADMIN: simpan nilai default parameter Auto-Gather. Frontend Image"
+],
+[
+"reset_config_default",
+""
+],
+[
+"perform_admin_action",
+""
+],
+[
+"move_motor",
+""
+],
+[
+"home_motor",
+""
+],
+[
+"unlock_motor",
+""
+],
+[
+"set_motor_position",
+"ADMIN: tulis ulang koordinat kerja (motor_position.json di Edge) tanpa"
+],
+[
+"restart_edge_service",
+"ADMIN: minta layanan kontrol Edge (proses Python di Jetson) me-restart"
+],
+[
+"apply_camera_settings",
+""
+],
+[
+"calibrate_flatfield",
+"ADMIN: ambil referensi flat-field di Edge. mode=flat: slide kosong, LED menyala;"
+],
+[
+"_current_cnc",
+""
+],
+[
+"_push_cnc",
+""
+],
+[
+"apply_cnc_settings",
+""
+],
+[
+"apply_soft_limits",
+"Kirim batas gerak (soft limit switch) ke Jetson. Jetson akan memotong"
+],
+[
+"_stitch_reset",
+""
+],
+[
+"_stitch_finish",
+""
+],
+[
+"_tile_name",
+"Nama file per POSISI GRID (bukan urutan scan) + prefix SESI unik."
+],
+[
+"_run_grid_scan",
+"Loop scan grid — dijalankan sebagai background task (BUKAN di dalam"
+],
+[
+"scan_grid",
+""
+],
+[
+"scan_status",
+"Polling untuk memulihkan progres kalau WebSocket sempat putus."
+],
+[
+"scan_cancel",
+"Batalkan grid scan yang sedang berjalan. Loop akan berhenti di tile"
+],
+[
+"delete_scan_session",
+"Hapus berkas kerja satu sesi scan di VPS dan Jetson, atas permintaan pengguna."
+],
+[
+"retake_grid_image",
+""
+],
+[
+"stitch_images",
+"Mulai tile stitching di Edge. ASINKRON: balas cepat, hasil dilaporkan"
+],
+[
+"stitch_status",
+"Status tile stitching untuk polling & resume setelah refresh halaman."
+],
+[
+"stitch_place_upload",
+"Mode 'Input Images': taruh satu gambar dari PERANGKAT user ke sel grid"
+],
+[
+"stitch_place_from_dataset",
+"Mode 'Input Images': taruh satu gambar dari DATABASE (dataset folder) ke"
+],
+[
+"stitch_place_folder",
+"Mode 'Input Images': isi SELURUH grid sekaligus dari satu folder dataset."
+],
+[
+"toggle_hardware_bus",
+""
+],
+[
+"hardware_websocket_endpoint",
+""
+],
+[
+"RoomManager",
+""
+],
+[
+"RoomManager.get_state_payload",
+""
+],
+[
+"RoomManager.broadcast_state",
+""
+],
+[
+"RoomManager.get_user_connection_count",
+""
+],
+[
+"RoomManager._reset_timers",
+""
+],
+[
+"RoomManager._send_role",
+""
+],
+[
+"RoomManager._fill_vacancies",
+"Isi kursi kosong: Pilot dari spectator terdepan, kalau tidak ada dari"
+],
+[
+"RoomManager.connect",
+""
+],
+[
+"RoomManager.disconnect",
+""
+],
+[
+"RoomManager.takeover",
+""
+],
+[
+"RoomManager.admin_action",
+""
+],
+[
+"RoomManager.get_role",
+""
+],
+[
+"RoomManager.update_activity",
+"Semua pesan memperbarui last_seen; hanya interaksi (active=True) yang"
+],
+[
+"RoomManager.idle_sweep",
+"Satu putaran pemeriksaan: buang koneksi hantu, turunkan Pilot yang diam."
+],
+[
+"RoomManager.idle_timeout_check",
+""
+],
+[
+"startup_event",
+""
+],
+[
+"_is_motion_command",
+"Perintah yang benar-benar menggerakkan motor. G90/G91/$X/SET_POSITION tidak."
+],
+[
+"check_motor_rate_limit",
+"True kalau perintah gerak boleh jalan, sekaligus mencatat waktunya. Persamaan (6)."
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/routers/logs.py",
+"lines": 41,
+"doc": "",
+"items": [
+[
+"get_logs",
+"Mengambil riwayat log terbaru (maks 100)."
+],
+[
+"create_log",
+"Menyimpan log baru ke dalam sistem."
+],
+[
+"clear_logs",
+"Menghapus seluruh riwayat log dari sistem (hanya Admin)."
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/schemas.py",
+"lines": 216,
+"doc": "========================================== HARDWARE & CNC SCHEMAS (hardware.py) ==========================================",
+"items": [
+[
+"MotorMovePayload",
+""
+],
+[
+"CameraSettingsPayload",
+""
+],
+[
+"HardwareBusTogglePayload",
+""
+],
+[
+"CncSettingsPayload",
+""
+],
+[
+"SoftLimitsPayload",
+""
+],
+[
+"GridScanPayload",
+""
+],
+[
+"StitchPayload",
+""
+],
+[
+"InputTileFromDataset",
+""
+],
+[
+"RetakePayload",
+""
+],
+[
+"AiConfigPayload",
+""
+],
+[
+"NetworkConfigPayload",
+""
+],
+[
+"AdminRoomActionPayload",
+""
+],
+[
+"SetPositionPayload",
+""
+],
+[
+"AutoGatherDefaults",
+""
+],
+[
+"PlaceFolderPayload",
+""
+],
+[
+"UserRegister",
+""
+],
+[
+"UserLogin",
+""
+],
+[
+"TokenData",
+""
+],
+[
+"RoleUpdate",
+""
+],
+[
+"PasswordChange",
+""
+],
+[
+"FolderCreate",
+""
+],
+[
+"FolderUpdate",
+""
+],
+[
+"FolderResponse",
+""
+],
+[
+"ImageCountIncrement",
+""
+],
+[
+"DeleteImagesPayload",
+""
+],
+[
+"ToolPayload",
+""
+],
+[
+"ReportPayload",
+""
+],
+[
+"LogCreate",
+""
+],
+[
+"LogResponse",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/services/auth_service.py",
+"lines": 38,
+"doc": "SECRET_KEY wajib dari environment. Tanpa nilai ini server menolak start, kecuali ENV=test, supaya rahasia tidak pernah kembali tertulis di kode sumber.",
+"items": [
+[
+"hash_password",
+""
+],
+[
+"verify_password",
+""
+],
+[
+"create_access_token",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/services/client_outbox.py",
+"lines": 51,
+"doc": "Antrean kirim per browser: pesan kontrol dikirim semua, video hanya frame terbaru.\n\nTanpa ini, setiap frame video diteruskan ke setiap browser secara berurutan.\nKalau koneksi browser lebih lambat dari kamera, frame menumpuk di server dan\ngambar yang dilihat makin tertinggal (terukur sampai 50+ detik) hingga koneksi\nputus. Dengan outbox ini frame lama yang belum sempat terkirim dibuang: browser\nlambat mendapat FPS lebih rendah tetapi gambar selalu terkini.",
+"items": [
+[
+"ClientOutbox",
+""
+],
+[
+"ClientOutbox.put",
+""
+],
+[
+"ClientOutbox.pending",
+""
+],
+[
+"ClientOutbox.run",
+"Kirim terus sampai dibatalkan atau send() gagal (koneksi tertutup)."
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/services/cv_bus.py",
+"lines": 32,
+"doc": "Jembatan status Computer Vision Edge (Jetson) <-> request HTTP Image Analysis.\n\nHandler WebSocket Jetson (routers/hardware.py) menulis ke sini saat menerima\nCV_RESULT / CV_FAILED; endpoint /api/analysis/{tool} (routers/analysis.py)\nmembacanya sambil menunggu, supaya kegagalan di Edge langsung dilaporkan ke\nbrowser (bukan menunggu timeout penuh).\n\nModul singleton — cukup kecil, tak perlu Redis.",
+"items": [
+[
+"mark_failed",
+""
+],
+[
+"clear",
+""
+],
+[
+"take_error",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/services/cv_service.py",
+"lines": 109,
+"doc": "",
+"items": [
+[
+"process_locally",
+"Memproses gambar secara lokal menggunakan OpenCV di server."
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/services/deps.py",
+"lines": 87,
+"doc": "",
+"items": [
+[
+"_unauthorized",
+""
+],
+[
+"_user_from_token",
+""
+],
+[
+"get_current_user",
+""
+],
+[
+"require_admin",
+""
+],
+[
+"edge_token_required",
+"Saat transisi, EDGE_TOKEN_REQUIRED=false membiarkan Jetson lama tetap tersambung."
+],
+[
+"edge_token_valid",
+""
+],
+[
+"get_media_user",
+"Untuk URL yang dibuka browser langsung (<video src>, <a href>), yang tidak"
+],
+[
+"get_user_or_edge",
+"Endpoint yang dipakai browser sekaligus vps_syncer di Jetson."
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/services/presence.py",
+"lines": 47,
+"doc": "Pelacakan kehadiran user (online/offline) untuk panel Admin.\n\nSumber kebenaran \"sedang login\" = koneksi WebSocket klien (client/ws) yang\ndikelola RoomManager. RoomManager memanggil mark_online/mark_offline; endpoint\n/api/auth/login mencatat record_login. Semua in-memory (dashboard live) —\nlast_login juga dipersist ke SystemSetting oleh pemanggil bila perlu.",
+"items": [
+[
+"mark_online",
+""
+],
+[
+"touch",
+""
+],
+[
+"mark_offline",
+""
+],
+[
+"is_online",
+""
+],
+[
+"online_usernames",
+""
+],
+[
+"record_login",
+""
+],
+[
+"get_last_login",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/services/safe_path.py",
+"lines": 35,
+"doc": "",
+"items": [
+[
+"safe_name",
+"Validasi satu komponen path dari input pengguna."
+],
+[
+"safe_join",
+"Gabungkan input pengguna ke `root` dan pastikan hasilnya tetap di dalamnya."
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/app/services/scan_planner.py",
+"lines": 53,
+"doc": "Rumus grid scan (persamaan 1-4 laporan). Fungsi murni supaya bisa diuji, dan dipakai\nulang oleh skrip uji ETA Hardware/Testing/t05_eta_scan.py.",
+"items": [
+[
+"plan_serpentine",
+"Urutan tile serpentine, persamaan (1)-(2). Label grid dibalik: tile di posisi AWAL"
+],
+[
+"compute_delay",
+"t_jeda = max(0,5; t_tempuh) + t_stab + t_baris*delta_baris, persamaan (3)-(4)."
+],
+[
+"estimate_scan_seconds",
+"Perkiraan durasi scan: jumlah jeda gerak tiap tile ditambah waktu capture tiap tile."
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/create_admin.py",
+"lines": 47,
+"doc": "Buat atau promosikan akun admin secara manual (registrasi publik selalu OPERATOR).\n\nPemakaian:\n    docker exec -it mikroskop_backend python create_admin.py <username>\nPassword diminta interaktif, atau lewat env ADMIN_PASSWORD untuk otomatisasi.",
+"items": [
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/main.py",
+"lines": 2,
+"doc": "",
+"items": []
+},
+{
+"repo": "Software",
+"path": "backend/pytest.ini",
+"lines": 11,
+"doc": "",
+"items": []
+},
+{
+"repo": "Software",
+"path": "backend/redis_test.py",
+"lines": 13,
+"doc": "",
+"items": [
+[
+"listen",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/test_doc.py",
+"lines": 3,
+"doc": "(parse gagal)",
+"items": []
+},
+{
+"repo": "Software",
+"path": "backend/tests/conftest.py",
+"lines": 49,
+"doc": "Lingkungan uji terisolasi: DB SQLite sementara dan folder kerja sementara.\n\nHarus dijalankan SEBELUM `app` di-import, karena modul app membaca env dan\nmembuat folder `static/` relatif terhadap folder kerja saat di-import. Dengan\nbegitu tes tidak pernah menyentuh microscopy.db maupun static/ milik pengembang.",
+"items": [
+[
+"pytest_sessionstart",
+""
+],
+[
+"pytest_collection_modifyitems",
+""
+],
+[
+"admin_token",
+""
+],
+[
+"operator_token",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/tests/helpers.py",
+"lines": 29,
+"doc": "Pembantu bersama untuk tes: buat akun langsung di DB, terbitkan token.",
+"items": [
+[
+"ensure_user",
+""
+],
+[
+"token_for",
+""
+],
+[
+"auth",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/tests/integration/test_api.py",
+"lines": 1074,
+"doc": "=============================================================\nFILE PENGUJIAN WHITE BOX - SISTEM MIKROSKOP DIGITAL\nMenggunakan: Pytest + FastAPI TestClient\n=============================================================\nCara menjalankan:\n    .\\venv\\Scripts\\python.exe -m pytest test_api.py -v\nDengan coverage:\n    .\\venv\\Scripts\\python.exe -m pytest test_api.py --cov=app --cov-report=term-missing --cov-branch -v",
+"items": [
+[
+"_make_test_image_bytes",
+"Membuat citra JPEG kecil secara in-memory (tanpa file fisik) untuk uji unggah/analisis."
+],
+[
+"_ensure_hardware_bus_enabled",
+""
+],
+[
+"test_unit_A1_hash_password_berubah",
+"A1: Password asli harus diubah menjadi string acak (hash) oleh bcrypt."
+],
+[
+"test_unit_A2_verify_password_cocok",
+"A2: Fungsi verify harus mengembalikan True jika password cocok dengan hash-nya."
+],
+[
+"test_unit_A3_verify_password_salah",
+"A3: Fungsi verify harus mengembalikan False jika password TIDAK cocok."
+],
+[
+"test_unit_A4_token_jwt_terbentuk",
+"A4: Fungsi create_access_token harus menghasilkan string JWT yang tidak kosong."
+],
+[
+"test_feature_B1_health_check",
+"B1: Root endpoint \"/\" harus merespons 200 OK dan status ONLINE."
+],
+[
+"test_feature_B2_login_kredensial_salah",
+"B2: Login dengan password salah harus ditolak (HTTP 401)."
+],
+[
+"test_feature_B3_registrasi_user_baru",
+"B3: Registrasi username baru harus berhasil (HTTP 201)."
+],
+[
+"test_feature_B4_registrasi_username_duplikat",
+"B4: Mendaftarkan username yang sudah ada harus gagal (HTTP 400)."
+],
+[
+"test_feature_C1_telemetry_stats_tersedia",
+"C1: Endpoint telemetri harus bisa diakses dan mengembalikan data statistik server."
+],
+[
+"test_feature_C2_hardware_bus_dinonaktifkan",
+"C2: Menonaktifkan hardware bus harus berhasil dan memblokir perintah motor."
+],
+[
+"test_feature_C3_scan_status_awal",
+"C3: Status grid scan di awal harus dalam kondisi tidak berjalan (running = False)."
+],
+[
+"test_feature_D01_create_folder_berhasil",
+"D01: Membuat folder dataset baru harus berhasil (201) dan tersimpan di DB."
+],
+[
+"test_feature_D02_create_folder_nama_duplikat",
+"D02: Membuat folder dengan nama yang sudah dipakai harus gagal (400)."
+],
+[
+"test_feature_D03_get_all_folders",
+"D03: Daftar folder harus dapat diambil dan memuat folder yang baru dibuat."
+],
+[
+"test_feature_D04_update_folder_metadata",
+"D04: Metadata folder (nama/tipe objek/operator) harus dapat diperbarui."
+],
+[
+"test_feature_D05_update_folder_tidak_ditemukan",
+"D05: Memperbarui folder dengan id yang tidak ada harus mengembalikan 404."
+],
+[
+"test_feature_D06_upload_files_ke_folder",
+"D06: Mengunggah citra ke folder harus menambah image_count folder tersebut."
+],
+[
+"test_feature_D07_get_folder_images",
+"D07: Daftar citra dalam folder harus memuat citra yang baru diunggah."
+],
+[
+"test_feature_D08_download_single_file",
+"D08: Mengunduh satu citra tertentu dari folder harus berhasil (200)."
+],
+[
+"test_feature_D09_get_storage_info",
+"D09: Info kapasitas penyimpanan harus tersedia dengan field yang benar."
+],
+[
+"test_feature_D10_get_vps_sync_index",
+"D10: Index sinkronisasi VPS<->Edge harus memuat folder yang ada."
+],
+[
+"test_feature_D11_download_folder_zip",
+"D11: Folder berisi citra harus dapat diunduh sebagai satu arsip ZIP."
+],
+[
+"test_feature_D12_delete_images_in_folder",
+"D12: Menghapus citra tertentu dari folder harus mengurangi image_count."
+],
+[
+"test_feature_D13_delete_folder",
+"D13: Menghapus folder dataset (beserta metadata & file fisiknya) harus berhasil."
+],
+[
+"test_feature_D14_delete_folder_tidak_ditemukan",
+"D14: Menghapus folder yang tidak ada harus mengembalikan 404."
+],
+[
+"test_feature_E01_upload_image_for_analysis",
+"E01: Mengunggah citra untuk dianalisis harus berhasil dan mengembalikan nama file server."
+],
+[
+"test_feature_E02_apply_tool_nama_tidak_dikenal",
+"E02: Memanggil tool analisis dengan nama tak dikenal harus gagal (400)."
+],
+[
+"test_feature_E03_apply_tool_adaptive_threshold_fallback_lokal",
+"E03: Tool adaptive-thresh harus berhasil diproses via fallback lokal (Edge offline)."
+],
+[
+"test_feature_E04_apply_tool_colony_count_fallback_lokal",
+"E04: Tool colony-count harus berhasil diproses via fallback lokal dan mengembalikan jumlah koloni."
+],
+[
+"test_feature_E05_apply_tool_file_tidak_ditemukan",
+"E05: Menerapkan tool pada file yang tidak ada di server harus mengembalikan 404."
+],
+[
+"test_feature_F00_setup_folder_untuk_laporan",
+"F00 (setup): Buat folder + unggah 1 citra khusus untuk pengujian laporan."
+],
+[
+"test_feature_F01_generate_report_word",
+"F01: Membuat laporan format Word harus menghasilkan file .docx (200)."
+],
+[
+"test_feature_F02_generate_report_excel",
+"F02: Membuat laporan format Excel harus menghasilkan file .xlsx (200)."
+],
+[
+"test_feature_F03_generate_report_ppt",
+"F03: Membuat laporan format PowerPoint harus menghasilkan file .pptx (200)."
+],
+[
+"test_feature_F04_generate_report_format_tidak_dikenal",
+"F04: Format laporan yang tidak dikenali harus ditolak (400)."
+],
+[
+"test_feature_F99_cleanup_folder_laporan",
+"F99 (cleanup): Hapus folder yang dipakai khusus untuk pengujian laporan."
+],
+[
+"test_feature_G01_get_system_config",
+"G01: Endpoint konfigurasi sistem tersimpan harus dapat diakses."
+],
+[
+"test_feature_G02_set_ai_config",
+"G02: Mengatur ambang keyakinan AI (confThreshold) harus tersimpan."
+],
+[
+"test_feature_G03_reset_config_default",
+"G03: Mereset konfigurasi section 'cnc' ke default harus berhasil."
+],
+[
+"test_feature_G04_apply_camera_settings",
+"G04: Menerapkan pengaturan kamera (shutter/ISO) saat hardware bus aktif harus berhasil."
+],
+[
+"test_feature_G05_apply_cnc_settings",
+"G05: Menerapkan pengaturan CNC (feed rate/backlash/dll) saat hardware bus aktif harus berhasil."
+],
+[
+"test_feature_G06_apply_soft_limits",
+"G06: Menerapkan batas gerak (soft limit) motor harus tersimpan dan diteruskan ke Edge."
+],
+[
+"test_feature_G07_motor_home",
+"G07: Perintah homing motor harus diterima API (respons 200) walau Edge offline."
+],
+[
+"test_feature_G08_motor_unlock",
+"G08: Perintah unlock GRBL harus diterima API (respons 200) walau Edge offline."
+],
+[
+"test_feature_G09_motor_set_position",
+"G09: Menulis ulang koordinat kerja (tanpa menggerakkan motor) harus berhasil."
+],
+[
+"test_feature_G10_edge_restart_jetson_offline",
+"G10: Merestart layanan Edge saat Jetson offline harus ditolak (409), bukan error senyap."
+],
+[
+"test_feature_G11_scan_grid_start_dan_cancel",
+"G11: Memulai grid scan harus langsung merespons STARTED, lalu dapat dibatalkan."
+],
+[
+"test_feature_G11b_scan_hanya_pemilik_yang_bisa_batal",
+"G11b: Scan mencatat pemiliknya. Operator lain (bukan Pilot) hanya menonton dan ditolak"
+],
+[
+"test_feature_G12b_stitch_mencatat_pemilik",
+"G12b: Status stitching menyebut siapa yang memulainya, untuk tampilan penonton."
+],
+[
+"test_feature_G12c_stitch_hanya_pilot_atau_admin",
+"G12c: Stitching memakai GPU Jetson bersama, jadi Spectator ditolak (409) seperti grid scan."
+],
+[
+"test_feature_G14_cnc_parsial_tidak_menimpa_nilai_lain",
+"G14: Mengubah feed rate saja (slider Admin Control) tidak menimpa backlash, akselerasi,"
+],
+[
+"test_feature_G15_reset_cnc_kembali_ke_bawaan",
+"G15: Reset CNC menghapus nilai tersimpan, sehingga pengaturan berikutnya memakai bawaan."
+],
+[
+"test_feature_G12_stitch_start_dan_status",
+"G12: Memulai proses stitching harus merespons STARTED dan status dapat dipantau."
+],
+[
+"test_feature_G13_room_admin_action_sesi_tidak_ada",
+"G13: Aksi admin (mis. KICK) pada connection id yang tidak ada harus mengembalikan 404."
+],
+[
+"test_feature_H01_lifecycle_rbac_operator",
+"H01: Siklus penuh manajemen operator: registrasi, ganti password mandiri,"
+],
+[
+"test_feature_H02_ganti_password_sendiri_salah",
+"H02: Ganti password sendiri dengan password lama yang salah harus ditolak (401)."
+],
+[
+"test_feature_I01_create_log",
+"I01: Mencatat entri log aktivitas baru secara manual harus berhasil (200)."
+],
+[
+"_login_get_token",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/tests/security/test_path_traversal.py",
+"lines": 87,
+"doc": "M10-M12 (A13): nama file/folder tidak boleh keluar dari folder tujuan.",
+"items": [
+[
+"_folder",
+""
+],
+[
+"test_M10_upload_nama_traversal_ditolak",
+""
+],
+[
+"test_M11_delete_nama_traversal_ditolak",
+""
+],
+[
+"test_M12_video_traversal_ditolak",
+""
+],
+[
+"test_M12b_stitch_dan_analisis_menolak_traversal",
+""
+],
+[
+"test_nama_dataset_lama_tetap_diterima",
+""
+],
+[
+"test_nama_berbahaya_ditolak",
+""
+],
+[
+"test_safe_join_menolak_symlink_keluar",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/tests/security/test_security.py",
+"lines": 192,
+"doc": "M01-M04: autentikasi dan otorisasi REST (A2).",
+"items": [
+[
+"test_M01_tanpa_token_401",
+""
+],
+[
+"test_M01b_health_check_tetap_publik",
+""
+],
+[
+"test_M02_operator_ke_endpoint_admin_403",
+""
+],
+[
+"test_M03_token_kedaluwarsa_401",
+""
+],
+[
+"test_M03b_token_palsu_dan_user_terhapus_401",
+""
+],
+[
+"test_M04_registrasi_username_admin_tetap_operator",
+""
+],
+[
+"test_ganti_password_memakai_username_dari_token",
+""
+],
+[
+"test_media_url_menerima_token_query",
+""
+],
+[
+"test_syncer_jetson_memakai_header_edge_token",
+""
+],
+[
+"test_transisi_edge_token_required_false",
+""
+],
+[
+"test_M05_ws_edge_tanpa_token_valid_ditutup_4003",
+""
+],
+[
+"test_M05b_ws_edge_token_benar_terdaftar",
+""
+],
+[
+"test_M05c_transisi_jetson_lama_tanpa_token",
+""
+],
+[
+"test_M06_bukan_pilot_ditolak_409",
+""
+],
+[
+"test_M06b_pilot_dan_admin_boleh_lewat_guard",
+""
+],
+[
+"test_M06c_tanpa_pilot_operator_tetap_boleh",
+""
+],
+[
+"test_redis_mati_tidak_diganti_mock_kalau_redis_url_diisi",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/tests/unit/test_client_outbox.py",
+"lines": 77,
+"doc": "Outbox per browser: kontrol dikirim semua, video hanya frame terbaru.",
+"items": [
+[
+"_run",
+""
+],
+[
+"test_slow_client_gets_latest_frame_not_backlog",
+""
+],
+[
+"test_control_messages_never_dropped_under_limit",
+""
+],
+[
+"test_control_backlog_is_bounded",
+""
+],
+[
+"test_send_failure_ends_run",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/tests/unit/test_formulas.py",
+"lines": 132,
+"doc": "N01-N04: rumus persamaan (1)-(6) laporan.",
+"items": [
+[
+"test_N01_serpentine_3x3",
+""
+],
+[
+"test_N01b_label_grid_dibalik_dan_titik_awal",
+""
+],
+[
+"test_N01c_serpentine_properti",
+""
+],
+[
+"test_N02_delay_jarak_pendek_memakai_batas_minimum",
+""
+],
+[
+"test_N02b_delay_jarak_jauh_memakai_waktu_tempuh",
+""
+],
+[
+"test_N02c_tanpa_gerak_dan_jeda_ganti_baris",
+""
+],
+[
+"test_N02d_delay_selalu_di_atas_komponennya",
+""
+],
+[
+"test_N02e_estimasi_scan_memakai_rumus_yang_sama",
+""
+],
+[
+"test_N02b_eta_includes_capture_per_tile",
+"Persamaan (5): tiap tile menambah waktu capture, terukur 0,43 s pada uji t05."
+],
+[
+"test_N03_rate_limit_rest_per_user",
+""
+],
+[
+"test_N03b_sumbu_tidak_valid_ditolak",
+""
+],
+[
+"test_N04_bandwidth_persamaan_5",
+""
+],
+[
+"test_A9_feed_rate_dan_jeda_baris_dari_database",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/tests/unit/test_room_manager.py",
+"lines": 238,
+"doc": "R01-R13: aturan kursi Pilot / Spectator / Antrean (RoomManager), tanpa jaringan.",
+"items": [
+[
+"FakeWS",
+""
+],
+[
+"FakeWS.send_text",
+""
+],
+[
+"FakeWS.close",
+""
+],
+[
+"FakeWS.roles",
+""
+],
+[
+"run",
+""
+],
+[
+"_room",
+""
+],
+[
+"_age",
+""
+],
+[
+"_now",
+""
+],
+[
+"test_R01_penempatan_awal",
+""
+],
+[
+"test_R02_kaskade_sampai_habis",
+""
+],
+[
+"test_R03_spectator_diisi_dari_antrean",
+""
+],
+[
+"test_R04_promosi_mereset_timer",
+""
+],
+[
+"test_R05_spectator_menonton_30_menit_tetap_aman",
+""
+],
+[
+"test_R06_antrean_tidak_dikeluarkan_karena_diam",
+""
+],
+[
+"test_R07_pilot_diam_diturunkan_kalau_ada_yang_menunggu",
+""
+],
+[
+"test_R08_pilot_diam_tetap_pilot_kalau_sendirian",
+""
+],
+[
+"test_R09_pilot_diam_masuk_antrean_kalau_spectator_penuh",
+""
+],
+[
+"test_R10_koneksi_hantu_dibersihkan",
+""
+],
+[
+"test_R11_heartbeat_bukan_interaksi",
+""
+],
+[
+"test_R12_maksimal_3_perangkat_per_akun",
+""
+],
+[
+"test_R13_make_queue_admin_tidak_langsung_dipromosikan_lagi",
+""
+],
+[
+"test_R14_sambung_ulang_setelah_hp_tidur_mewarisi_kursi_pilot",
+"HP tidur: koneksi lama tidak lagi mengirim heartbeat. Saat halaman menyambung ulang,"
+],
+[
+"test_R15_perangkat_lain_yang_masih_hidup_tidak_dilepas",
+"Akun yang sama di dua perangkat aktif: perangkat kedua tidak menendang yang pertama."
+],
+[
+"test_R16_sambung_ulang_berulang_tidak_kena_batas_3_perangkat",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "backend/tests/unit/test_ws_guard.py",
+"lines": 188,
+"doc": "M07-M09 (A3b): perintah browser lewat WebSocket wajib lolos guard sebelum ke Jetson.",
+"items": [
+[
+"FakePubSub",
+""
+],
+[
+"FakePubSub.subscribe",
+""
+],
+[
+"FakePubSub.unsubscribe",
+""
+],
+[
+"FakePubSub.close",
+""
+],
+[
+"FakePubSub.listen",
+""
+],
+[
+"FakeRedis",
+""
+],
+[
+"FakeRedis.publish",
+""
+],
+[
+"FakeRedis.pubsub",
+""
+],
+[
+"FakeRedis.close",
+""
+],
+[
+"redis",
+""
+],
+[
+"_url",
+""
+],
+[
+"_commands",
+""
+],
+[
+"_until",
+""
+],
+[
+"test_M07_spectator_tidak_bisa_menggerakkan_motor",
+""
+],
+[
+"test_M08_bus_mati_menolak_move_motor",
+""
+],
+[
+"test_M09_dua_perintah_kurang_dari_setengah_detik",
+""
+],
+[
+"test_pesan_rusak_tidak_diteruskan_dan_koneksi_tetap_hidup",
+""
+],
+[
+"_check",
+""
+],
+[
+"test_gcode_dari_frontend_lolos",
+""
+],
+[
+"test_gcode_berbahaya_ditolak",
+""
+],
+[
+"test_gcode_properti_tidak_ada_baris_baru_yang_lolos",
+""
+],
+[
+"test_set_position_lewat_ws_hanya_admin",
+""
+],
+[
+"test_admin_boleh_walau_bukan_pilot_dan_spectator_boleh_kamera",
+""
+],
+[
+"test_mode_g90_tidak_kena_rate_limit",
+""
+],
+[
+"test_set_fps_divalidasi",
+""
+],
+[
+"test_rate_limit_ws_seperempat_detik_rest_setengah_detik",
+""
+],
+[
+"test_kamera_hanya_pilot_start_stream_boleh_spectator",
+""
+],
+[
+"test_cnc_offline_ditolak_setelah_rate_limit",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "docker-compose.yml",
+"lines": 94,
+"doc": "Log kontainer dibatasi. Tanpa ini, log uvicorn tumbuh tanpa batas di disk VPS.",
+"items": []
+},
+{
+"repo": "Software",
+"path": "docs/hasil/build.py",
+"lines": 419,
+"doc": "Bangun artifact Hasil Pengujian dari berkas di Software/qa/results (bukan angka ketikan).",
+"items": [
+[
+"fig",
+""
+],
+[
+"num",
+""
+],
+[
+"bar",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "docs/hasil/build_excel.py",
+"lines": 582,
+"doc": "Gabungkan seluruh data pengujian ke satu workbook Excel (satu sheet per uji).\n\n    python3 Software/docs/hasil/build_excel.py\n\nKeluaran: Software/qa/results/Data_Pengujian_Mikroskop_Digital.xlsx\nWaktu nanodetik (19 digit) tidak muat di presisi Excel (15 digit), jadi disimpan sebagai\nmilidetik relatif terhadap awal tiap sesi; selisihnya dihitung dengan rumus Excel.",
+"items": [
+[
+"rows_csv",
+""
+],
+[
+"sheet",
+""
+],
+[
+"header",
+""
+],
+[
+"put",
+""
+],
+[
+"stats_block",
+"Blok statistik dengan rumus: n, rata-rata, sd, p50, p95, maks."
+],
+[
+"walk",
+""
+],
+[
+"slope_formula",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "docs/uml/build.py",
+"lines": 287,
+"doc": "",
+"items": [
+[
+"diagram",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "docs/uml/diagrams.py",
+"lines": 1380,
+"doc": "Sumber Mermaid untuk artifact UML revisi. Satu sumber dipakai untuk gambar dan kotak salin.",
+"items": []
+},
+{
+"repo": "Software",
+"path": "frontend/Dockerfile",
+"lines": 20,
+"doc": "Batasi heap V8 supaya GC agresif (VPS RAM kecil) -> hindari OOM saat vite build.",
+"items": []
+},
+{
+"repo": "Software",
+"path": "frontend/e2e/microscope.spec.ts",
+"lines": 614,
+"doc": "JPEG kecil (64x64) yang valid secara biner -- dipakai untuk skenario Image Analysis yang butuh unggah berkas citra sungguhan (bukan byte acak), supaya decode OpenCV di backend (fallback lokal saat Edge offline) tidak gagal. Tunggu response API registrasi selesai (bukan cuma klik) sebelum lanjut, karena AuthPage mereset field password secara async setelah sukses -- mengisi form login terlalu cepat akan tertimpa reset tsb (race condition).",
+"items": [
+[
+"TEST_JPEG_BASE64",
+""
+],
+[
+"uniqueUsername",
+""
+],
+[
+"registerAndLogin",
+""
+],
+[
+"loginOnly",
+""
+],
+[
+"getAdminToken",
+""
+],
+[
+"api",
+""
+],
+[
+"registerAndPromoteAdmin",
+""
+],
+[
+"deleteOperatorViaApi",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/eslint.config.js",
+"lines": 23,
+"doc": "",
+"items": []
+},
+{
+"repo": "Software",
+"path": "frontend/lighthouse-tests/run-lighthouse.mjs",
+"lines": 126,
+"doc": "Performance testing (4a/4b/4c) — Lighthouse audit of the login page and the authenticated dashboard. Auth is bypassed by injecting the token/role/username that AuthPage.tsx stores in localStorage after a real /api/auth/login call, so Lighthouse audits the real dashboard instead of only the login screen.",
+"items": [
+[
+"APP_URL",
+""
+],
+[
+"API_URL",
+""
+],
+[
+"CHROME_PATH",
+""
+],
+[
+"REPORT_DIR",
+""
+],
+[
+"CATEGORIES",
+""
+],
+[
+"uniqueUsername",
+""
+],
+[
+"registerAndLogin",
+""
+],
+[
+"runAudit",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/nginx.conf",
+"lines": 31,
+"doc": "Konfigurasi nginx di dalam kontainer frontend (menyajikan hasil build Vite). Header keamanan dipasang nginx terluar (../nginx/default.conf), bukan di sini. Jangan tampilkan versi nginx di halaman error (ZAP 10009). File hasil build Vite bernama hash (index-AbC123.js): isinya tidak pernah berubah, aman di-cache lama oleh browser dan Cloudflare. Service worker PWA dan manifest harus selalu dicek ulang. Kalau ter-cache, browser bisa tertahan di versi aplikasi lama setelah deploy. index.html selalu dicek ulang supaya deploy baru langsung terpakai.",
+"items": []
+},
+{
+"repo": "Software",
+"path": "frontend/playwright.config.ts",
+"lines": 20,
+"doc": "",
+"items": []
+},
+{
+"repo": "Software",
+"path": "frontend/src/App.tsx",
+"lines": 417,
+"doc": "",
+"items": [
+[
+"LiveStreamTab",
+""
+],
+[
+"DatabaseTab",
+""
+],
+[
+"ImageGatheringTab",
+""
+],
+[
+"ImageAnalysisTab",
+""
+],
+[
+"DocumentationTab",
+""
+],
+[
+"AdminControlTab",
+""
+],
+[
+"App",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/AdminControlTab.tsx",
+"lines": 774,
+"doc": "",
+"items": [
+[
+"AdminControlTab",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/AuthPage.tsx",
+"lines": 248,
+"doc": "import type { ElementType } from 'react'; Definisikan bentuk tipe respons JWT backend kita",
+"items": [
+[
+"AuthPage",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/DatabaseTab.tsx",
+"lines": 742,
+"doc": "",
+"items": [
+[
+"TouchDropdown",
+""
+],
+[
+"DatabaseTab",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/DocumentationTab.tsx",
+"lines": 437,
+"doc": "",
+"items": [
+[
+"DocumentationTab",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/GuidedTour.tsx",
+"lines": 282,
+"doc": "Panduan langkah demi langkah untuk pengguna baru. Tiap langkah boleh pindah tab dan menyorot satu bagian layar. Target dicari lewat atribut data-tour; kalau tidak ketemu (mis. panel belum dimuat), kartu tampil di tengah layar tanpa sorotan.",
+"items": [
+[
+"STEPS",
+""
+],
+[
+"visible",
+""
+],
+[
+"findTarget",
+""
+],
+[
+"GuidedTour",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/ImageAnalysisTab.tsx",
+"lines": 816,
+"doc": "Luas koloni dari mask YOLO (dihitung di Jetson, colony_counting.py).",
+"items": [
+[
+"API_BASE_URL",
+""
+],
+[
+"fmtArea",
+""
+],
+[
+"ImageAnalysisTab",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/ImageGatheringTab.tsx",
+"lines": 1902,
+"doc": "",
+"items": [
+[
+"STITCH_MODELS",
+""
+],
+[
+"ImageGatheringTab",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/LiveStreamTab.tsx",
+"lines": 1176,
+"doc": "Set canvas internal resolution only once or if it doesn't match the image's aspect ratio It's better to just set it to the native image resolution and let CSS handle the scaling",
+"items": [
+[
+"StreamCanvas",
+""
+],
+[
+"LiveStreamTab",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/Login.tsx",
+"lines": 88,
+"doc": "",
+"items": [
+[
+"Login",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/VirtualKeyboard.tsx",
+"lines": 138,
+"doc": "=== 1. DEFINISIKAN TIPE KONTRAK LAYOUT YANG KOKOH UNTUK TYPESCRIPT ===",
+"items": [
+[
+"VirtualKeyboard",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/layout/Header.tsx",
+"lines": 239,
+"doc": "Import logos (adjust path as necessary relative to App.tsx)",
+"items": [
+[
+"Header",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/layout/NavigationTabs.tsx",
+"lines": 75,
+"doc": "",
+"items": [
+[
+"NavigationTabs",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/layout/StatusBar.tsx",
+"lines": 56,
+"doc": "",
+"items": [
+[
+"StatusBar",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/profile/UserProfileModal.tsx",
+"lines": 121,
+"doc": "",
+"items": [
+[
+"UserProfileModal",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/components/tourStorage.ts",
+"lines": 3,
+"doc": "Kunci localStorage penanda panduan sudah dilihat, per pengguna.",
+"items": [
+[
+"tourStorageKey",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/context/GlobalContext.tsx",
+"lines": 146,
+"doc": "",
+"items": [
+[
+"GlobalContext",
+""
+],
+[
+"GlobalProvider",
+""
+],
+[
+"useGlobalContext",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/hooks/useHardwareSocket.test.ts",
+"lines": 144,
+"doc": "",
+"items": [
+[
+"MockWebSocket",
+""
+],
+[
+"setup",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/hooks/useHardwareSocket.ts",
+"lines": 289,
+"doc": "",
+"items": [
+[
+"useHardwareSocket",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/hooks/useTranslation.ts",
+"lines": 17,
+"doc": "Membaca translasi berdasarkan key Kita bisa mengekstrak properti bertingkat jika diperlukan, tapi saat ini translations adalah objek dictionary flat 1 level.",
+"items": [
+[
+"useTranslation",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/i18n.ts",
+"lines": 325,
+"doc": "",
+"items": [
+[
+"translations",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/main.tsx",
+"lines": 27,
+"doc": "FORCE UNREGISTER ALL SERVICE WORKERS & CLEAR CACHE TO FIX STUCK PWA if ('serviceWorker' in navigator) { navigator.serviceWorker.getRegistrations().then(function(registrations) { for(let registration of registrations) { registration.unregister(); } }); if (window.caches) { caches.keys().then((names) => { for (let name of names) caches.delete(name); }); } }",
+"items": []
+},
+{
+"repo": "Software",
+"path": "frontend/src/types/auth.ts",
+"lines": 6,
+"doc": "",
+"items": []
+},
+{
+"repo": "Software",
+"path": "frontend/src/types/dataset.ts",
+"lines": 8,
+"doc": "",
+"items": []
+},
+{
+"repo": "Software",
+"path": "frontend/src/utils/api.test.ts",
+"lines": 17,
+"doc": "",
+"items": []
+},
+{
+"repo": "Software",
+"path": "frontend/src/utils/api.ts",
+"lines": 29,
+"doc": "Konfigurasi instance Axios pusat Interceptor untuk menyuntikkan Token JWT secara otomatis ke setiap request <video src> dan <a href> tidak bisa membawa header Authorization, jadi URL yang dibuka langsung oleh browser membawa token lewat query string.",
+"items": [
+[
+"api",
+""
+],
+[
+"withToken",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/utils/logger.ts",
+"lines": 19,
+"doc": "Mencatat log aktivitas sistem (Audit Trail) ke backend secara otomatis. Selalu mengambil nama operator aktif dari sesi login (localStorage.getItem('username')).",
+"items": [
+[
+"logSystemAction",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/src/utils/toast.ts",
+"lines": 10,
+"doc": "",
+"items": [
+[
+"showToast",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "frontend/vite.config.ts",
+"lines": 61,
+"doc": "https://vite.dev/config/",
+"items": []
+},
+{
+"repo": "Software",
+"path": "frontend/vitest.config.ts",
+"lines": 12,
+"doc": "",
+"items": []
+},
+{
+"repo": "Software",
+"path": "nginx/default.conf",
+"lines": 52,
+"doc": "Meningkatkan batas upload payload Base64/Dataset dari AI (50 MB) Header keamanan. Diwarisi semua location di bawah karena tidak ada yang mendefinisikan add_header. CSP sengaja belum dipasang: perlu diuji dulu terhadap WebSocket, gambar base64, dan Vite. Mengarahkan request frontend ke container react Dukungan WebSocket untuk Vite HMR (opsional jika development)",
+"items": []
+},
+{
+"repo": "Software",
+"path": "qa/blackbox_table.py",
+"lines": 306,
+"doc": "Susun tabel pengujian black box dari hasil Playwright dan Newman yang sebenarnya.\n\n    python3 qa/blackbox_table.py\n\nMembaca frontend/e2e-results.json (Playwright) dan qa/results/newman.json (Newman).\nKolom \"Hasil Pengujian\" dan \"Kesimpulan\" diisi dari status tes, bukan diketik manual.\nKeluaran: qa/results/BLACKBOX.md dan qa/results/blackbox.tsv (bisa ditempel ke Word/Excel).",
+"items": [
+[
+"playwright_status",
+""
+],
+[
+"newman_status",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "qa/fungsional/cakupan_endpoint.py",
+"lines": 104,
+"doc": "Cakupan per endpoint: gabungkan Newman dan uji fungsional, petakan ke pola route.\n\n    python3 qa/fungsional/cakupan_endpoint.py qa/hasil_2026-11-26\n\nDaftar endpoint diambil dari qa/postman/daftar_endpoint.tsv (58 REST + 2 WebSocket). Setiap\nrequest dipetakan ke satu pola route, lalu dikelompokkan:\n  fungsional = pernah dijalankan sampai berhasil (2xx/206) dan hasilnya diperiksa\n  penolakan  = hanya diuji jalur penolakannya (401/403, validasi 400/422, atau 404)\nKeluaran: <dir>/cakupan_endpoint.json",
+"items": [
+[
+"load_routes",
+""
+],
+[
+"match",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "qa/fungsional/susun_laporan.py",
+"lines": 505,
+"doc": "Susun laporan pengujian lengkap (Excel + Markdown) dari hasil uji satu hari.\n\n    python3 qa/fungsional/susun_laporan.py qa/hasil_2026-11-26 ../Hardware/test_results_2026-11-26\n\nSemua angka dibaca dari berkas hasil (junit XML, coverage XML, JSON Playwright/Newman, hasil\nuji fungsional, summary.json analisis hardware). Tidak ada angka yang diketik manual, kecuali\nhasil ZAP 11 November (tidak diulang hari ini) yang disalin dari qa/results/RINGKASAN.md.",
+"items": [
+[
+"j",
+""
+],
+[
+"fmt",
+""
+],
+[
+"junit",
+""
+],
+[
+"backend_split",
+"Jumlah tes per marker, dari keluaran pytest yang dijalankan per marker hari ini."
+],
+[
+"coverage_modules",
+""
+],
+[
+"coverage_total_text",
+""
+],
+[
+"vitest",
+""
+],
+[
+"radon",
+""
+],
+[
+"bandit",
+""
+],
+[
+"playwright",
+""
+],
+[
+"blackbox_rows",
+""
+],
+[
+"ws_qos",
+""
+],
+[
+"newman_requests",
+""
+],
+[
+"sheet",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "qa/fungsional/uji_fungsional_live.py",
+"lines": 887,
+"doc": "Uji fungsional endpoint ke situs live dengan Jetson, CNC, dan kamera sungguhan.\n\n    source ~/.qa_env; BASE_URL=https://e-eye.cloud python3 qa/fungsional/uji_fungsional_live.py\n\nMelengkapi Newman: endpoint yang di Newman hanya diuji penolakan aksesnya di sini dijalankan\nsampai berhasil, lalu efeknya diperiksa (posisi motor dari telemetri, berkas di Jetson,\nkonfigurasi tersimpan, dan sebagainya).\n\nAturan keamanan:\n- Tidak ada homing. Gerak motor maksimal 0,5 mm per perintah, total grid di bawah 1 mm, dan\n  motor dikembalikan ke titik awal di akhir.\n- Konfigurasi (kamera, CNC, soft limit, AI, Auto Gather) dibaca dulu, lalu dikembalikan ke nilai\n  aslinya. set-position memakai koordinat saat in",
+"items": [
+[
+"edge_token",
+""
+],
+[
+"Case",
+"Satu baris hasil: endpoint, skenario, harapan, hasil nyata, waktu, lulus/gagal."
+],
+[
+"Case.http",
+""
+],
+[
+"Case.done",
+""
+],
+[
+"Case.skip",
+""
+],
+[
+"Api",
+""
+],
+[
+"Api.call",
+""
+],
+[
+"Api.get",
+""
+],
+[
+"Pilot",
+"Koneksi WebSocket Pilot (Admin mengambil alih kursi) + telemetri terakhir."
+],
+[
+"Pilot.open",
+""
+],
+[
+"Pilot._connect",
+""
+],
+[
+"Pilot.reader",
+""
+],
+[
+"Pilot.heartbeat",
+""
+],
+[
+"Pilot.send",
+""
+],
+[
+"Pilot.close",
+""
+],
+[
+"Pilot.pos",
+""
+],
+[
+"Pilot.wait",
+""
+],
+[
+"Pilot.wait_idle_at",
+""
+],
+[
+"Pilot.goto",
+""
+],
+[
+"make_test_media",
+"Dua JPG dan satu MP4 kecil, dibuat dari tile contoh."
+],
+[
+"run",
+""
+],
+[
+"motor_tests",
+""
+],
+[
+"bus_tests",
+""
+],
+[
+"camera_tests",
+""
+],
+[
+"cnc_tests",
+""
+],
+[
+"config_tests",
+""
+],
+[
+"room_tests",
+""
+],
+[
+"wait_scan",
+""
+],
+[
+"scan_tests",
+""
+],
+[
+"dataset_tests",
+""
+],
+[
+"stitch_tests",
+""
+],
+[
+"analysis_tests",
+""
+],
+[
+"edge_restart_test",
+""
+],
+[
+"cleanup",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "qa/fungsional/uji_fungsional_lokal.py",
+"lines": 141,
+"doc": "Uji fungsional endpoint penghapus massal di backend LOKAL (bukan situs live).\n\n    python3 qa/fungsional/uji_fungsional_lokal.py\n\npurge-all, purge-cache, DELETE /api/logs, dan storage/export mengubah atau membaca SELURUH data,\njadi tidak dijalankan ke e-eye.cloud. Skrip ini menjalankan backend yang sama (uvicorn) di folder\nsementara dengan database SQLite baru, tanpa REDIS_URL (broker di memori, tidak tersambung ke\nJetson atau VPS), mengisi data contoh, menjalankan endpoint, lalu memeriksa efeknya di disk dan\ndi database. Folder sementara dihapus di akhir.\nKeluaran: qa/hasil_<tanggal>/fungsional_lokal.json",
+"items": [
+[
+"free_port",
+""
+],
+[
+"record",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "qa/lighthouse/run_lighthouse.mjs",
+"lines": 92,
+"doc": "Audit Lighthouse: tiap tab x desktop/mobile x 5 run, median ke qa/results/lighthouse_summary.csv. cd frontend   (lighthouse dan puppeteer-core terpasang di sini) BASE_URL=http://localhost:5173 TEST_USER=... TEST_PASS=... CHROME_PATH=/path/chrome \\ node ../qa/lighthouse/run_lighthouse.mjs [--runs 5] [--tabs \"Live Stream,Database\"] [--modes desktop]",
+"items": [
+[
+"here",
+""
+],
+[
+"frontendRequire",
+""
+],
+[
+"load",
+""
+],
+[
+"lighthouse",
+""
+],
+[
+"puppeteer",
+""
+],
+[
+"BASE_URL",
+""
+],
+[
+"CHROME_PATH",
+""
+],
+[
+"runsArg",
+""
+],
+[
+"RUNS",
+""
+],
+[
+"ALL_TABS",
+""
+],
+[
+"tabsArg",
+""
+],
+[
+"TABS",
+""
+],
+[
+"modesArg",
+""
+],
+[
+"MODES",
+""
+],
+[
+"OUT",
+""
+],
+[
+"RAW",
+""
+],
+[
+"login",
+""
+],
+[
+"session",
+""
+],
+[
+"median",
+""
+],
+[
+"rows",
+""
+],
+[
+"browser",
+""
+],
+[
+"port",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "qa/postman/build_collection.py",
+"lines": 329,
+"doc": "Bangun koleksi Postman untuk API Mikroskop Digital.\n\n    python3 qa/postman/build_collection.py\n\nKeluaran: qa/postman/Digital_Microscopy_API_QoS.postman_collection.json\n(bisa di-import ke Postman, atau dijalankan Newman lewat scripts/run_all_tests.sh).\n\nAman untuk situs live: endpoint yang menggerakkan CNC, memulai scan/stitching,\nmengubah konfigurasi, me-restart Edge, atau menghapus data massal hanya diuji\npenolakan aksesnya (401 tanpa token, 403 untuk operator non-admin, 422 untuk body\nsalah). Data yang dibuat koleksi ini (satu akun operator dan satu folder dataset\nbernama \"Newman Uji <waktu>\") dihapus lagi di akhir.",
+"items": [
+[
+"_url",
+""
+],
+[
+"req",
+"expect: kode status yang diterima (int atau list)."
+],
+[
+"folder",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "qa/postman/build_endpoint_table.py",
+"lines": 90,
+"doc": "Tabel endpoint API (Markdown dan TSV untuk ditempel ke Word/Excel).",
+"items": []
+},
+{
+"repo": "Software",
+"path": "qa/postman/summarize_newman.py",
+"lines": 51,
+"doc": "Ringkas qa/results/newman.json menjadi tabel Markdown (qa/results/newman_ringkas.md).",
+"items": [
+[
+"walk",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "qa/security/nmap_scan.sh",
+"lines": 9,
+"doc": "Pemindaian port VPS. Pemakaian: qa/security/nmap_scan.sh 202.10.44.52 Jalankan hanya ke sistem milik sendiri. Yang diharapkan: 8000 tertutup dari luar.",
+"items": []
+},
+{
+"repo": "Software",
+"path": "qa/security/zap_baseline.sh",
+"lines": 10,
+"doc": "Pemindaian pasif OWASP ZAP. Pemakaian: qa/security/zap_baseline.sh https://e-eye.cloud Jalankan hanya ke sistem milik sendiri.",
+"items": []
+},
+{
+"repo": "Software",
+"path": "qa/ws_qos.py",
+"lines": 103,
+"doc": "QoS WebSocket klien: Hz telemetri, jitter antar-telemetri, FPS, dan reconnect.\n\nContoh:\n    BASE_URL=https://e-eye.cloud TEST_USER=... TEST_PASS=... python3 qa/ws_qos.py --duration 600\nKeluaran: qa/results/ws_qos.csv dan ringkasan di terminal.",
+"items": [
+[
+"login",
+""
+],
+[
+"percentile",
+""
+],
+[
+"heartbeat",
+""
+],
+[
+"collect",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Software",
+"path": "scripts/run_all_tests.sh",
+"lines": 36,
+"doc": "Jalankan semua pengujian software. Hasil di qa/results/. Playwright jalan kalau E2E_ADMIN_USER diisi (butuh stack hidup, lihat README). Newman, ws_qos, dan lainnya jalan kalau BASE_URL, TEST_USER, TEST_PASS diisi.",
+"items": []
+},
+{
+"repo": "Hardware",
+"path": ".env.example",
+"lines": 45,
+"doc": "Harus sama dengan EDGE_DEVICE_TOKEN di .env VPS. Detik tanpa pesan dari VPS sebelum motor ditahan. Soft limit aktif secara default. Isi dari hasil ukur rentang mekanis mesin (mm, Z dalam step sesuai $102). Sumbu yang dikosongkan tidak dibatasi. Logging data uji Bab IV (lihat Testing/README.md). Nilai $102 GRBL yang diharapkan. Peringatan di log kalau berbeda saat start.",
+"items": []
+},
+{
+"repo": "Hardware",
+"path": "Backend_Connector/vps_bridge.py",
+"lines": 365,
+"doc": "Impor driver inti dari folder Hardware",
+"items": [
+[
+"_edge_ws_url",
+""
+],
+[
+"LinkState",
+"Status link VPS untuk watchdog. Watchdog baru aktif (armed) setelah PING pertama"
+],
+[
+"LinkState.age_ms",
+""
+],
+[
+"_set_link_ok",
+""
+],
+[
+"_log_watchdog",
+""
+],
+[
+"_hold_motor",
+"Motor berhenti saat link hilang. Tidak pernah resume otomatis: gerak berikutnya"
+],
+[
+"receive_handler",
+"TASK 1: Fokus membaca pesan masuk dari VPS. Tidak mengeksekusi apa pun di sini,"
+],
+[
+"command_worker",
+"Mengeksekusi perintah dari VPS satu per satu, sesuai urutan datangnya."
+],
+[
+"watchdog_task",
+"Tahan motor kalau tidak ada pesan dari VPS selama WATCHDOG_TIMEOUT detik."
+],
+[
+"send_stream_task",
+"TASK 2: Membaca frame JPEG dari hardware Edge Camera secara asinkron lalu disiarkan ke VPS."
+],
+[
+"telemetry_sender",
+"TASK 3: Mengirim data telemetri posisi nyata XYZ ke VPS untuk disiarkan ke Redis Pub/Sub."
+],
+[
+"hardware_control_loop",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Backend_Connector/vps_syncer.py",
+"lines": 192,
+"doc": "",
+"items": [
+[
+"_edge_headers",
+"Endpoint dataset di VPS mewajibkan autentikasi; Jetson memakai device token."
+],
+[
+"sync_datasets",
+""
+],
+[
+"run_daemon",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/SIFT_BFM.py",
+"lines": 2723,
+"doc": "Tile Stitching Pipeline -- SIFT + BFMatcher Variant\n=====================================================\nFeature extraction             : SIFT  (OpenCV)\nFeature matching               : BFMatcher  (brute-force, Lowe's ratio test)\nTranslation estimation         : 2-DOF median of match displacements, with a\n                                  stage-prior pre-filter and a nominal-shift\n                                  fallback for pairs that fail registration\n                                  entirely (see correction.txt) -- not RANSAC\n                                  affine, since this rig has no rotation/scale.\nReprojection error             : calculate_reprojection_error (unchanged)\nNCC eva",
+"items": [
+[
+"PerformanceTracker",
+"Tracks runtime duration and memory consumption (RAM & GPU VRAM)."
+],
+[
+"PerformanceTracker.record_step",
+""
+],
+[
+"PerformanceTracker._get_ram_usage",
+""
+],
+[
+"PerformanceTracker._get_gpu_usage",
+""
+],
+[
+"PerformanceTracker.print_summary",
+""
+],
+[
+"_tile_is_empty",
+"True if *gray* looks like featureless background (e.g. outside a"
+],
+[
+"_registration_gray",
+"Single-channel uint8 image the shift search runs on. The colour image in"
+],
+[
+"estimate_flatfield",
+"Per-pixel median across a random sample of tiles, heavily blurred."
+],
+[
+"_photometric_correct",
+"Apply the flat-field correction if it is enabled+prepared."
+],
+[
+"prepare_photometric_correction",
+"Build the flat-field once, before the load loop."
+],
+[
+"solve_tile_gains",
+"One multiplicative gain per tile (per channel), solved over the whole"
+],
+[
+"_shading_cell_index",
+"Map tile-local pixel coords to a flat coarse-grid control-point index."
+],
+[
+"solve_overlap_shading",
+"Solve one shading field shared by all tiles, from overlap disagreement."
+],
+[
+"_LazyTile",
+"Drop-in replacement for the eager {'image', 'image_gray', 'filename'}"
+],
+[
+"_LazyTile._decode",
+""
+],
+[
+"_LazyTile.get",
+""
+],
+[
+"load_image",
+"Load all tile images from *folder_path*."
+],
+[
+"_normalise_axes",
+"Guarantee axes is always a list-of-lists, regardless of grid shape."
+],
+[
+"visualize_grid_preview",
+""
+],
+[
+"calculate_overlap",
+""
+],
+[
+"visualize_overlap_regions",
+""
+],
+[
+"select_descriptor",
+"Extract SIFT features via OpenCV. Always returns (keypoints, descriptors)"
+],
+[
+"_adjust_keypoints",
+""
+],
+[
+"extract_overlap_features",
+""
+],
+[
+"keypoints_matching",
+"Perform keypoint matching using SIFT descriptors."
+],
+[
+"match_overlap_features",
+""
+],
+[
+"_print_matching_summary",
+""
+],
+[
+"calculate_homography",
+"Estimate a pure 2-DOF translation from matched keypoints."
+],
+[
+"calculate_homographies_batch",
+""
+],
+[
+"_print_translation_stats",
+"Print the measured tx/ty spread per direction (correction.txt step 1)."
+],
+[
+"calculate_reprojection_error",
+"Calculate reprojection error for matched keypoints using homography."
+],
+[
+"evaluate_homography_reprojection",
+""
+],
+[
+"_print_reprojection_summary",
+""
+],
+[
+"add_nominal_fallback_edges",
+"For every geometrically-expected adjacent pair (from calculate_overlap())"
+],
+[
+"build_transformation_graph",
+""
+],
+[
+"_find_path_bfs",
+"BFS shortest path. Uses deque for O(1) popleft (vs O(N) list.pop(0))."
+],
+[
+"_calculate_transform_to_reference",
+""
+],
+[
+"select_reference_image",
+"Select reference tile."
+],
+[
+"calculate_all_transforms",
+""
+],
+[
+"_ga_pair_direction",
+"'horizontal' if the two tiles share a grid row (differ in x only),"
+],
+[
+"_ga_connected_component",
+""
+],
+[
+"_adaptive_tol",
+"Robust per-axis tolerance from the median absolute deviation, instead"
+],
+[
+"reject_grid_outliers",
+"Fixed-stage prior: every horizontal pair should report the same"
+],
+[
+"_ga_select_reference",
+"Most-connected tile, tie-broken by proximity to the grid centre --"
+],
+[
+"solve_global_translations",
+"Least-squares solve for every tile's pure-translation transform into the"
+],
+[
+"calculate_optimal_canvas",
+""
+],
+[
+"_to_gray_for_ncc",
+""
+],
+[
+"calculate_overlap_ncc",
+"Calculate normalized cross-correlation (NCC) inside the overlap region"
+],
+[
+"_to_gray",
+""
+],
+[
+"normalize_intensity",
+"Normalize intensity of two images before metric computation."
+],
+[
+"compute_psnr",
+""
+],
+[
+"compute_ssim",
+""
+],
+[
+"compute_rmse",
+""
+],
+[
+"_tile_bbox",
+"Warped bounding box of one tile under T_adj, clamped to the canvas."
+],
+[
+"detect_pairwise_overlap",
+"Windowed warp: both tiles are warped into the union of their own"
+],
+[
+"evaluate_overlap_metrics",
+"Compute PSNR, SSIM, RMSE, NCC for overlapping tile pairs."
+],
+[
+"_save_csv",
+""
+],
+[
+"_print_metric_summary",
+""
+],
+[
+"blend_panorama",
+"Warp and feather-blend all reachable tiles onto a single canvas."
+],
+[
+"visualize_blending_debug",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/SIFT_LG.py",
+"lines": 3054,
+"doc": "Tile Stitching Pipeline -- SIFT + LightGlue Variant\n=====================================================\nFeature extraction             : SIFT  (OpenCV cv2.SIFT_create -- identical detector\n                                  config to SIFT_BFM.py, so keypoint counts are\n                                  directly comparable between the two variants)\nFeature matching               : LightGlue  (features='sift')\nTranslation estimation         : 2-DOF median of match displacements, with a\n                                  stage-prior pre-filter and a nominal-shift\n                                  fallback for pairs that fail registration\n                                  entirely (see correctio",
+"items": [
+[
+"PerformanceTracker",
+"Tracks runtime duration and memory consumption (RAM & GPU VRAM)."
+],
+[
+"PerformanceTracker.record_step",
+""
+],
+[
+"PerformanceTracker._get_ram_usage",
+""
+],
+[
+"PerformanceTracker._get_gpu_usage",
+""
+],
+[
+"PerformanceTracker.print_summary",
+""
+],
+[
+"build_matcher",
+"Instantiate the LightGlue (sift) matcher using LOCAL pretrained weights"
+],
+[
+"_tile_is_empty",
+"True if *gray* looks like featureless background (e.g. outside a"
+],
+[
+"_registration_gray",
+"Single-channel uint8 image the shift search runs on. The colour image in"
+],
+[
+"estimate_flatfield",
+"Per-pixel median across a random sample of tiles, heavily blurred."
+],
+[
+"_photometric_correct",
+"Apply the flat-field correction if it is enabled+prepared."
+],
+[
+"prepare_photometric_correction",
+"Build the flat-field once, before the load loop."
+],
+[
+"solve_tile_gains",
+"One multiplicative gain per tile (per channel), solved over the whole"
+],
+[
+"_shading_cell_index",
+"Map tile-local pixel coords to a flat coarse-grid control-point index."
+],
+[
+"solve_overlap_shading",
+"Solve one shading field shared by all tiles, from overlap disagreement."
+],
+[
+"_LazyTile",
+"Drop-in replacement for the eager {'image', 'image_gray', 'filename'}"
+],
+[
+"_LazyTile._decode",
+""
+],
+[
+"_LazyTile.get",
+""
+],
+[
+"load_image",
+"Load all tile images from *folder_path*."
+],
+[
+"_normalise_axes",
+"Guarantee axes is always a list-of-lists, regardless of grid shape."
+],
+[
+"visualize_grid_preview",
+""
+],
+[
+"calculate_overlap",
+"Enumerate all adjacent tile pairs and compute the expected overlap ROI"
+],
+[
+"visualize_overlap_regions",
+""
+],
+[
+"_sift_to_rootsift",
+"L1-normalize, sqrt, then L2-normalize each descriptor row (RootSIFT)."
+],
+[
+"_extract_region",
+"Run SIFT extraction (OpenCV) on one ROI crop -- the exact same"
+],
+[
+"extract_overlap_features",
+"Run SIFT extraction on every overlap ROI."
+],
+[
+"visualize_overlap_features",
+"Visualize extracted SIFT keypoints overlaid on each tile."
+],
+[
+"_pack_for_lightglue",
+"Pack SIFT features into the dict format LightGlue expects."
+],
+[
+"match_overlap_features",
+"Run LightGlue (sift mode) on every extracted pair."
+],
+[
+"visualize_lightglue_matches",
+"Side-by-side visualization of the top-N and bottom-N matched pairs."
+],
+[
+"_homography_from_pts",
+"Estimate a pure 2-DOF translation between point sets."
+],
+[
+"calculate_homographies_batch",
+"Run 2-DOF translation estimation for every matched pair."
+],
+[
+"_print_translation_stats",
+"Print the measured tx/ty spread per direction (correction.txt step 1)."
+],
+[
+"calculate_reprojection_error",
+"Project pts1 through H and measure Euclidean distance to pts2."
+],
+[
+"evaluate_homography_reprojection",
+"Compute and report reprojection error for every successful pair."
+],
+[
+"_print_reprojection_summary",
+""
+],
+[
+"add_nominal_fallback_edges",
+"For every geometrically-expected adjacent pair (from calculate_overlap())"
+],
+[
+"build_transformation_graph",
+""
+],
+[
+"_find_path_bfs",
+"BFS shortest path. Uses deque for O(1) popleft (vs O(N) list.pop(0))."
+],
+[
+"_calculate_transform_to_reference",
+""
+],
+[
+"select_reference_image",
+"Select reference tile."
+],
+[
+"calculate_all_transforms",
+"Build global transforms from every tile to the reference tile."
+],
+[
+"_ga_pair_direction",
+"'horizontal' if the two tiles share a grid row (differ in x only),"
+],
+[
+"_ga_connected_component",
+""
+],
+[
+"_adaptive_tol",
+"Robust per-axis tolerance from the median absolute deviation, instead"
+],
+[
+"reject_grid_outliers",
+"Fixed-stage prior: every horizontal pair should report the same"
+],
+[
+"_ga_select_reference",
+"Most-connected tile, tie-broken by proximity to the grid centre --"
+],
+[
+"solve_global_translations",
+"Least-squares solve for every tile's pure-translation transform into the"
+],
+[
+"calculate_optimal_canvas",
+"Compute the canvas size that fits all warped tiles without clipping."
+],
+[
+"_to_gray_for_ncc",
+""
+],
+[
+"calculate_overlap_ncc",
+"Compute NCC inside the warped overlap region between two tiles."
+],
+[
+"_to_gray",
+""
+],
+[
+"normalize_intensity",
+"Normalize intensity of two images before metric computation."
+],
+[
+"compute_psnr",
+""
+],
+[
+"compute_ssim",
+""
+],
+[
+"compute_rmse",
+""
+],
+[
+"_tile_bbox",
+"Warped bounding box of one tile under T_adj, clamped to the canvas."
+],
+[
+"detect_pairwise_overlap",
+"Windowed warp: both tiles are warped into the union of their own"
+],
+[
+"evaluate_overlap_metrics",
+"Compute PSNR, SSIM, RMSE, NCC for overlapping tile pairs."
+],
+[
+"_save_csv",
+""
+],
+[
+"_print_metric_summary",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/SP_LG.py",
+"lines": 3715,
+"doc": "Tile Stitching Pipeline -- SuperPoint + LightGlue Variant\n==========================================================\nFeature extraction             : SuperPoint  (ETH CVG LightGlue repo)\nFeature matching               : LightGlue  (features='superpoint')\nTranslation estimation         : 2-DOF median of match displacements, with a\n                                  stage-prior pre-filter and a nominal-shift\n                                  fallback for pairs that fail registration\n                                  entirely (see correction.txt) -- not RANSAC\n                                  affine, since this rig has no rotation/scale.\nReprojection error             : calculate_reprojection_e",
+"items": [
+[
+"PerformanceTracker",
+"Tracks runtime duration and memory consumption (RAM & GPU VRAM)."
+],
+[
+"PerformanceTracker.record_step",
+""
+],
+[
+"PerformanceTracker._query_nvidia_smi_mem",
+"Per-process GPU memory (MB) via `nvidia-smi`, sampled at each"
+],
+[
+"PerformanceTracker._get_ram_usage",
+""
+],
+[
+"PerformanceTracker._get_gpu_usage",
+""
+],
+[
+"PerformanceTracker.print_summary",
+""
+],
+[
+"build_extractor_matcher",
+"Instantiate SuperPoint extractor and LightGlue matcher"
+],
+[
+"build_onnx_sessions",
+"Instantiate ONNX Runtime sessions for SuperPoint + LightGlue, exported by"
+],
+[
+"_TRTOutputAllocator",
+"TensorRT 10.x callback used during execute_async_v3: called once per"
+],
+[
+"_TRTOutputAllocator.reallocate_output",
+""
+],
+[
+"_TRTOutputAllocator.notify_shape",
+""
+],
+[
+"TRTEngine",
+"Loads one serialized .engine and runs it via TensorRT 10's"
+],
+[
+"TRTEngine.infer",
+"inputs: {name: contiguous torch.cuda.Tensor}. Returns {name: torch.cuda.Tensor}"
+],
+[
+"build_tensorrt_sessions",
+"Load the SuperPoint + LightGlue TensorRT engines built by"
+],
+[
+"build_pipeline",
+"Dispatch on cfg['backend'] and return a uniform pipeline dict consumed by"
+],
+[
+"_tile_is_empty",
+"True if *gray* looks like featureless background (e.g. outside a"
+],
+[
+"_registration_gray",
+"Single-channel uint8 image the shift search runs on. The colour image in"
+],
+[
+"estimate_flatfield",
+"Per-pixel median across a random sample of tiles, heavily blurred."
+],
+[
+"_photometric_correct",
+"Apply the flat-field correction if it is enabled+prepared."
+],
+[
+"prepare_photometric_correction",
+"Build the flat-field once, before the load loop."
+],
+[
+"solve_tile_gains",
+"One multiplicative gain per tile (per channel), solved over the whole"
+],
+[
+"_shading_cell_index",
+"Map tile-local pixel coords to a flat coarse-grid control-point index."
+],
+[
+"solve_overlap_shading",
+"Solve one shading field shared by all tiles, from overlap disagreement."
+],
+[
+"_LazyTile",
+"Drop-in replacement for the eager {'image', 'image_gray', 'filename'}"
+],
+[
+"_LazyTile._decode",
+""
+],
+[
+"_LazyTile.get",
+""
+],
+[
+"load_image",
+"Load all tile images from *folder_path*."
+],
+[
+"_normalise_axes",
+"Guarantee axes is always a list-of-lists, regardless of grid shape."
+],
+[
+"visualize_grid_preview",
+""
+],
+[
+"calculate_overlap",
+"Enumerate all adjacent tile pairs and compute the expected overlap ROI"
+],
+[
+"visualize_overlap_regions",
+""
+],
+[
+"_image_to_tensor",
+"SuperPoint extractor expects float32 tensor in [0, 1] with shape (1, 1, H, W)."
+],
+[
+"_extract_region_pytorch",
+"SuperPoint via the official `lightglue` package. `.extract()` applies"
+],
+[
+"_resize_pad_for_superpoint",
+"Long-side resize to *resize_size*, then bottom/right zero-pad so neither"
+],
+[
+"_extract_region_onnx",
+"SuperPoint via ONNX Runtime. Manually replicates the resize=1024 +"
+],
+[
+"_extract_region_tensorrt",
+"SuperPoint via the raw TensorRT engine. Same resize/rescale-back and"
+],
+[
+"_extract_region",
+"Run SuperPoint (pytorch or onnx backend, per `pipeline['type']`) on one"
+],
+[
+"extract_overlap_features",
+"Run SuperPoint on every overlap ROI (pytorch or onnx, per `pipeline['type']`)."
+],
+[
+"visualize_overlap_features",
+"Visualize extracted SuperPoint keypoints overlaid on each tile."
+],
+[
+"visualize_overlap_features_pair",
+"ALL SuperPoint keypoints detected in ONE overlap pair's two ROIs --"
+],
+[
+"_pack_for_lightglue",
+"Pack SuperPoint features into the dict format LightGlue expects."
+],
+[
+"_normalize_keypoints_onnx",
+"Same formula LightGlue applies internally to pixel keypoints before"
+],
+[
+"_match_overlap_features_pytorch",
+""
+],
+[
+"_match_overlap_features_onnx",
+""
+],
+[
+"_match_overlap_features_tensorrt",
+""
+],
+[
+"match_overlap_features",
+"Run LightGlue (superpoint mode) on every extracted pair, via the"
+],
+[
+"visualize_lightglue_matches",
+"Side-by-side visualization of the top-N and bottom-N matched pairs."
+],
+[
+"_homography_from_pts",
+"Estimate a pure 2-DOF translation between point sets."
+],
+[
+"calculate_homographies_batch",
+"Run 2-DOF translation estimation for every matched pair."
+],
+[
+"_print_translation_stats",
+"Print the measured tx/ty spread per direction (correction.txt step 1)."
+],
+[
+"calculate_reprojection_error",
+"Project pts1 through H and measure Euclidean distance to pts2."
+],
+[
+"evaluate_homography_reprojection",
+"Compute and report reprojection error for every successful pair."
+],
+[
+"_print_reprojection_summary",
+""
+],
+[
+"add_nominal_fallback_edges",
+"For every geometrically-expected adjacent pair (from calculate_overlap())"
+],
+[
+"build_transformation_graph",
+""
+],
+[
+"_find_path_bfs",
+"BFS shortest path. Uses deque for O(1) popleft (vs O(N) list.pop(0))."
+],
+[
+"_calculate_transform_to_reference",
+""
+],
+[
+"select_reference_image",
+"Select reference tile."
+],
+[
+"calculate_all_transforms",
+"Build global transforms from every tile to the reference tile."
+],
+[
+"_ga_pair_direction",
+"'horizontal' if the two tiles share a grid row (differ in x only),"
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/automate.py",
+"lines": 133,
+"doc": "End-to-end automation: tile stitching -> colony counting\n=============================================================\nRuns one of the tile-stitching pipelines (SIFT_BFM / SIFT_LG / SP_LG) as a\nfresh subprocess against the given tile folder, locates the stitched\npanorama it saves (by parsing the \"Saved: <path>\" line each script already\nprints -- see their respective __main__ blocks), then feeds that image into\ncolony_counting.py's YOLO-based counter.\n\nA fresh subprocess per stitching run (rather than importing and calling the\npipeline in-process) mirrors benchmark_trials.py's approach: it gives each\nrun a clean CUDA/TensorRT context and doesn't require SIFT_BFM.py/SIFT_LG.py\nto be refactored",
+"items": [
+[
+"run_tile_stitching",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/brute_force.py",
+"lines": 2927,
+"doc": "Tile Stitching Pipeline -- Brute-Force Subtraction Variant\n=========================================================\nFeature extraction/matching    : N/A -- direct pixel-difference search.\n                                  For each overlap region the two ROI crops\n                                  are turned into float matrices and one is\n                                  slid over the other across every integer\n                                  (dx, dy) offset in a search window. At each\n                                  offset the overlapping sub-matrices are\n                                  scored (CONFIG['search_metric']):\n                                    'sad' -- mean |a - b|   (sub",
+"items": [
+[
+"PerformanceTracker",
+"Tracks runtime duration and memory consumption (RAM)."
+],
+[
+"PerformanceTracker.record_step",
+""
+],
+[
+"PerformanceTracker._get_ram_usage",
+""
+],
+[
+"PerformanceTracker.print_summary",
+""
+],
+[
+"_tile_is_empty",
+"True if *gray* looks like featureless background (e.g. outside a"
+],
+[
+"_registration_gray",
+"Single-channel uint8 image the shift search runs on. The colour image in"
+],
+[
+"estimate_flatfield",
+"Per-pixel median across a random sample of tiles, heavily blurred."
+],
+[
+"_photometric_correct",
+"Apply the flat-field correction if it is enabled+prepared."
+],
+[
+"prepare_photometric_correction",
+"Build the flat-field once, before the load loop."
+],
+[
+"_LazyTile",
+"Drop-in replacement for the eager {'image', 'image_gray', 'filename'}"
+],
+[
+"_LazyTile._decode",
+""
+],
+[
+"_LazyTile.get",
+""
+],
+[
+"load_image",
+"Load all tile images from *folder_path*."
+],
+[
+"_normalise_axes",
+"Guarantee axes is always a list-of-lists, regardless of grid shape."
+],
+[
+"visualize_grid_preview",
+""
+],
+[
+"calculate_overlap",
+""
+],
+[
+"visualize_overlap_regions",
+""
+],
+[
+"to_float_gray",
+"Single-channel float32 view of an ROI crop."
+],
+[
+"_preprocess_roi",
+"Condition an ROI crop ONCE so that the slide-and-score actually reaches"
+],
+[
+"_pair_cost",
+"Score one aligned window pair as a COST (0 == perfect match, lower wins)."
+],
+[
+"_sweep",
+"One single-scale sweep of *b* over *a* across every integer (sx, sy) in"
+],
+[
+"_brute_force_shift",
+"Coarse-to-fine registration of *roi2* against *roi1* -- slide-and-score,"
+],
+[
+"_parabolic_offset",
+"Sub-pixel correction from a parabola through the error minimum and its"
+],
+[
+"register_overlap_pairs",
+"Brute-force-subtract every overlap ROI crop against its counterpart."
+],
+[
+"_print_registration_summary",
+""
+],
+[
+"enforce_grid_consistency",
+"Fixed-stage prior: every horizontal pair should report the same dx and"
+],
+[
+"solve_tile_gains",
+"One multiplicative gain per tile (per channel), solved over the whole"
+],
+[
+"_translation_homography",
+"Build the 3x3 translation-only matrix mapping a pixel in coord1's full"
+],
+[
+"calculate_homographies_batch",
+"Build a translation-only 3x3 transform directly from each pair's measured"
+],
+[
+"_print_translation_stats",
+"Print the measured tx/ty spread per direction (correction.txt)."
+],
+[
+"add_nominal_fallback_edges",
+"For every geometrically-expected adjacent pair (from calculate_overlap())"
+],
+[
+"build_transformation_graph",
+""
+],
+[
+"_find_path_bfs",
+"BFS shortest path. Uses deque for O(1) popleft (vs O(N) list.pop(0))."
+],
+[
+"_calculate_transform_to_reference",
+""
+],
+[
+"select_reference_image",
+"Select reference tile."
+],
+[
+"calculate_all_transforms",
+""
+],
+[
+"_shading_cell_index",
+"Map tile-local pixel coords to a flat coarse-grid control-point index."
+],
+[
+"solve_overlap_shading",
+"Solve one shading field shared by all tiles, from overlap disagreement."
+],
+[
+"_ga_pair_direction",
+"'horizontal' if the two tiles share a grid row (differ in x only),"
+],
+[
+"_ga_connected_component",
+""
+],
+[
+"_adaptive_tol",
+"Robust per-axis tolerance from the median absolute deviation, instead"
+],
+[
+"reject_grid_outliers",
+"Fixed-stage prior: every horizontal pair should report the same"
+],
+[
+"_ga_select_reference",
+"Most-connected tile, tie-broken by proximity to the grid centre --"
+],
+[
+"solve_global_translations",
+"Least-squares solve for every tile's pure-translation transform into the"
+],
+[
+"calculate_optimal_canvas",
+""
+],
+[
+"_to_gray_for_ncc",
+""
+],
+[
+"calculate_overlap_ncc",
+"Normalized cross-correlation (NCC) inside the overlap region between"
+],
+[
+"_to_gray",
+""
+],
+[
+"normalize_intensity",
+"Normalize intensity of two images before metric computation."
+],
+[
+"compute_psnr",
+""
+],
+[
+"compute_ssim",
+""
+],
+[
+"compute_rmse",
+""
+],
+[
+"_tile_bbox",
+"Warped bounding box of one tile under T_adj, clamped to the canvas."
+],
+[
+"detect_pairwise_overlap",
+"Windowed warp: both tiles are warped into the union of their own"
+],
+[
+"evaluate_overlap_metrics",
+"Compute PSNR, SSIM, RMSE, NCC for overlapping tile pairs."
+],
+[
+"_save_csv",
+""
+],
+[
+"_print_metric_summary",
+""
+],
+[
+"blend_panorama",
+"Warp and feather-blend all reachable tiles onto a single canvas."
+],
+[
+"visualize_blending_debug",
+""
+],
+[
+"_build_height_matrix_vectorized",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/colony_counting.py",
+"lines": 465,
+"doc": "Colony counting via YOLO (Ultralytics)\n=========================================\nRuns a trained YOLO model on a single image and reports a colony count plus\nan annotated visualization. Handles detect, obb, and segment task\ncheckpoints generically -- Ultralytics' Results object exposes the detections\nunder .boxes (detect), .obb (oriented boxes), or .masks (segment) depending\non how the model was trained; this picks whichever is populated.\n\nModel format: anything Ultralytics' YOLO() can load -- .pt (PyTorch, embeds\ntask/class-name metadata), .onnx, or .engine (TensorRT; export one from your\n.pt with `YOLO(\"model.pt\").export(format=\"engine\", half=True)`). Dispatch is\nautomatic based on the file",
+"items": [
+[
+"_chunked_process_mask",
+""
+],
+[
+"_is_oom",
+""
+],
+[
+"_predict_safe",
+"predict() dengan pemulihan OOM GPU (memori Jetson dibagi CPU/GPU dan"
+],
+[
+"_masks_xy_chunked",
+"Sama dengan result.masks.xy (poligon tiap mask, koordinat citra asli)"
+],
+[
+"_mask_pixel_areas",
+"Luas tiap mask dalam piksel CITRA ASLI, dari jumlah piksel mask."
+],
+[
+"compute_colony_areas",
+"Per-koloni: luas, diameter ekuivalen, keliling, sirkularitas, centroid."
+],
+[
+"summarize_areas",
+""
+],
+[
+"_fmt",
+""
+],
+[
+"save_area_histogram",
+""
+],
+[
+"save_area_csv",
+""
+],
+[
+"_extract_detections",
+"Pull count/confidences/classes/boxes/mask-polygons out of a Results"
+],
+[
+"count_colonies",
+"Run YOLO inference on one image and count detected objects (colonies)."
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/compare_backends.py",
+"lines": 156,
+"doc": "Compare SP_LG.py's pytorch backend against the onnx backend\n==============================================================\nRuns the full tile-stitching pipeline twice on the same tile folder --\nonce per backend -- and reports where they agree/diverge: keypoint counts,\nmatch counts/quality, homography inlier ratios, overlap image-quality\nmetrics (PSNR/SSIM/RMSE/NCC), stitched-panorama similarity, and wall-clock\ntiming per stage.\n\nExpected, NOT a bug (see SP_LG.py CONFIG comments and onnx_export/):\n  - onnx match counts are typically LOWER than pytorch's, because\n    SP_LG.py's pytorch backend runs LightGlue with adaptive early-exit\n    (depth_confidence=0.95) and point pruning (width_confiden",
+"items": [
+[
+"_summarize_run",
+""
+],
+[
+"_print_table",
+""
+],
+[
+"compare_panoramas",
+"SSIM between the two backends' final stitched panoramas. Canvas size"
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/onnx_export/build_tensorrt_engines.py",
+"lines": 253,
+"doc": "Build TensorRT engines from the exported ONNX models\n========================================================\nWraps `trtexec` to build .engine files for superpoint.onnx and\nsuperpoint_lightglue.onnx (produced by export_to_onnx.py) at each precision\nin SP_LG.CONFIG['trt_precisions']. Same pattern as export_to_onnx.py: all\nknobs (keypoint cap, resize, shape profile) come from SP_LG.CONFIG, not\nduplicated constants, so there is one place to change them.\n\nShape profiles\n--------------\nONNX Runtime resolves dynamic shapes at every call; TensorRT instead compiles\na fixed kernel plan ahead of time and needs an explicit min/opt/max range per\ndynamic input up front:\n  - superpoint 'image' (1,1,H,W): ",
+"items": [
+[
+"_shapes",
+""
+],
+[
+"superpoint_profile",
+""
+],
+[
+"lightglue_profile",
+""
+],
+[
+"build_engine",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/onnx_export/export_to_onnx.py",
+"lines": 177,
+"doc": "Export SuperPoint + LightGlue (superpoint variant) to ONNX\n============================================================\nUses the vendored, ONNX-traceable reimplementation in ./lightglue_onnx\n(fabio-sim/LightGlue-ONNX v1.0.0, Apache-2.0) instead of the official\n`lightglue` package, because the official LightGlue's adaptive\ndepth/width pruning (early-exit) is data-dependent control flow that\ndoes not trace to a static ONNX graph. The vendored version hardcodes\nthat pruning off and always runs the full 9-layer transformer, but\nloads the exact same pretrained weights (cvg/LightGlue release v0.1_arxiv)\nas SP_LG.py, so keypoints/descriptors/matches are architecturally\nequivalent modulo the disable",
+"items": [
+[
+"_load_roi_tensor",
+"Mirrors SP_LG.py's _extract_region preprocessing: grayscale -> CLAHE -> [0,1] tensor."
+],
+[
+"resize_long_side",
+"Same resize `lightglue.utils.ImagePreprocessor` applies inside `.extract()`."
+],
+[
+"build_models",
+"Instantiate SuperPoint + LightGlue from local weights (no internet)."
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/onnx_export/lightglue_onnx/__init__.py",
+"lines": 9,
+"doc": "Vendored from fabio-sim/LightGlue-ONNX v1.0.0 (Apache-2.0), trimmed to the SuperPoint+LightGlue path used by SP_LG.py. Same state-dict keys and pretrained weights as cvg/LightGlue; adaptive depth/width pruning is hardcoded off (do_early_stop / do_point_pruning) so the graph traces statically for ONNX/TensorRT export.",
+"items": []
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/onnx_export/lightglue_onnx/end2end.py",
+"lines": 54,
+"doc": "",
+"items": [
+[
+"LightGlueEnd2End",
+""
+],
+[
+"LightGlueEnd2End.forward",
+""
+],
+[
+"normalize_keypoints",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/onnx_export/lightglue_onnx/lightglue.py",
+"lines": 403,
+"doc": "",
+"items": [
+[
+"normalize_keypoints",
+""
+],
+[
+"LearnableFourierPositionalEncoding",
+""
+],
+[
+"LearnableFourierPositionalEncoding.forward",
+"encode position vector"
+],
+[
+"TokenConfidence",
+""
+],
+[
+"TokenConfidence.forward",
+"get confidence tokens"
+],
+[
+"Attention",
+""
+],
+[
+"Attention.forward",
+""
+],
+[
+"SelfBlock",
+""
+],
+[
+"SelfBlock.forward",
+""
+],
+[
+"SelfBlock.rotate_half",
+""
+],
+[
+"SelfBlock.apply_cached_rotary_emb",
+""
+],
+[
+"CrossBlock",
+""
+],
+[
+"CrossBlock.forward",
+""
+],
+[
+"TransformerLayer",
+""
+],
+[
+"TransformerLayer.forward",
+""
+],
+[
+"sigmoid_log_double_softmax",
+"create the log assignment matrix from logits and similarity"
+],
+[
+"MatchAssignment",
+""
+],
+[
+"MatchAssignment.forward",
+"build assignment matrix from descriptors"
+],
+[
+"MatchAssignment.get_matchability",
+""
+],
+[
+"filter_matches",
+"obtain matches from a log assignment matrix [BxMxN]"
+],
+[
+"LightGlue",
+""
+],
+[
+"LightGlue.forward",
+""
+],
+[
+"LightGlue.confidence_threshold",
+"scaled confidence threshold"
+],
+[
+"LightGlue.get_pruning_mask",
+"mask points which should be removed"
+],
+[
+"LightGlue.check_if_stop",
+"evaluate stopping condition"
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/onnx_export/lightglue_onnx/superpoint.py",
+"lines": 236,
+"doc": "%BANNER_BEGIN% --------------------------------------------------------------------- %COPYRIGHT_BEGIN%  Magic Leap, Inc. (\"COMPANY\") CONFIDENTIAL  Unpublished Copyright (c) 2020 Magic Leap, Inc., All Rights Reserved.  NOTICE:  All information contained herein is, and remains the property of COMPANY. The intellectual and technical concepts contained herein are proprietary to COMPANY and may be covered by U.S. and Foreign",
+"items": [
+[
+"simple_nms",
+"Fast Non-maximum suppression to remove nearby points"
+],
+[
+"top_k_keypoints",
+""
+],
+[
+"sample_descriptors",
+"Interpolate descriptors at keypoint locations"
+],
+[
+"SuperPoint",
+"SuperPoint Convolutional Detector and Descriptor"
+],
+[
+"SuperPoint.forward",
+"Compute keypoints, scores, descriptors for image"
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/onnx_export/lightglue_onnx/utils.py",
+"lines": 107,
+"doc": "",
+"items": [
+[
+"read_image",
+"Read an image from path as RGB or grayscale"
+],
+[
+"numpy_image_to_torch",
+"Normalize the image tensor and reorder the dimensions."
+],
+[
+"resize_image",
+"Resize an image to a fixed size, or according to max or min edge."
+],
+[
+"load_image",
+""
+],
+[
+"rgb_to_grayscale",
+"Convert an RGB image to grayscale."
+],
+[
+"match_pair",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/onnx_export/validate_onnx.py",
+"lines": 244,
+"doc": "Validate the exported ONNX graphs against their PyTorch source.\n==================================================================\nTwo checks, on a real overlap-ROI-sized crop the exported models have\nnever seen during tracing (different tile pair, different crop shape\nthan export_to_onnx.py used):\n\n  1. Numerical equivalence: ONNX Runtime (CPU EP) output vs the\n     vendored PyTorch lightglue_onnx model that produced the export.\n     This is the check that actually proves the export is correct.\n\n  2. Sanity cross-check against SP_LG.py's production path (the\n     official `lightglue` package). Keypoint/match COUNTS will differ\n     somewhat because production runs with depth_confidence=0.95",
+"items": [
+[
+"run_extractor_checks",
+""
+],
+[
+"run_lightglue_checks",
+""
+],
+[
+"run_production_sanity_check",
+"Compare against SP_LG.py's actual PyTorch path (official `lightglue`"
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Quantize_model/run_all_stitching.py",
+"lines": 258,
+"doc": "Run all 4 tile-stitching methods back to back and collect their outputs\n========================================================================\nMethods: brute_force, sift_bfm, sift_lg, sp_lg\n\nFor one tile folder, each method's script is launched as a fresh subprocess\n(clean CUDA/TensorRT context per method). Two combined files are produced:\n\n  <output-dir>/all_outputs.txt   full console output (stdout+stderr) of every\n                                 method, plus a short summary table at the top\n  <output-dir>/<method>/*.csv   the individual CSVs (each method runs with\n                                 this folder as cwd, so the old CSVs next to\n                                 the scripts a",
+"items": [
+[
+"run_method",
+"Run one method (cwd=work_dir, so its CSVs land there), streaming output live."
+],
+[
+"csv_type_of",
+""
+],
+[
+"write_combined_csv",
+"Merge every per-method CSV into one long table (union of columns)."
+],
+[
+"summary_table",
+""
+],
+[
+"write_combined_txt",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Tile_Stitching/SIFT_BFMatcher.py",
+"lines": 1275,
+"doc": "",
+"items": [
+[
+"PerformanceTracker",
+"Tracks runtime duration and memory consumption (RAM & GPU VRAM)."
+],
+[
+"PerformanceTracker.record_step",
+""
+],
+[
+"PerformanceTracker._get_ram_usage",
+""
+],
+[
+"PerformanceTracker._get_gpu_usage",
+""
+],
+[
+"PerformanceTracker.print_summary",
+""
+],
+[
+"load_image",
+""
+],
+[
+"visualize_grid_preview",
+""
+],
+[
+"_normalise_axes",
+"Guarantee axes is always a list-of-lists, regardless of grid shape."
+],
+[
+"select_descriptor",
+"Returns (keypoints, descriptors)."
+],
+[
+"calculate_overlap",
+""
+],
+[
+"_adjust_keypoints",
+""
+],
+[
+"extract_overlap_features",
+""
+],
+[
+"_build_matcher",
+"Create the right BFMatcher for the given descriptor type."
+],
+[
+"keypoints_matching",
+""
+],
+[
+"match_overlap_features",
+""
+],
+[
+"_print_matching_summary",
+""
+],
+[
+"calculate_homography",
+"Estimate transformation from matched keypoints."
+],
+[
+"calculate_homographies_batch",
+""
+],
+[
+"evaluate_homography_reprojection",
+""
+],
+[
+"build_transformation_graph",
+""
+],
+[
+"find_path_bfs",
+"BFS shortest path. Uses deque for O(1) popleft (vs O(N) list.pop(0))."
+],
+[
+"calculate_transform_to_reference",
+""
+],
+[
+"select_reference_image",
+"Select reference tile."
+],
+[
+"calculate_all_transforms",
+""
+],
+[
+"calculate_optimal_canvas",
+""
+],
+[
+"blend_panorama",
+"Warp and feather-blend all reachable tiles onto a single canvas."
+],
+[
+"_build_height_matrix_vectorized",
+"Build height matrix using vectorized row operations -- O(rows*cols) in NumPy."
+],
+[
+"largest_rectangle_in_histogram",
+""
+],
+[
+"find_roi",
+""
+],
+[
+"extract_roi",
+""
+],
+[
+"normalize_intensity",
+"Normalize intensity of two images. Returns uint8 pair."
+],
+[
+"_to_gray",
+""
+],
+[
+"compute_psnr",
+""
+],
+[
+"compute_ssim",
+""
+],
+[
+"compute_rmse",
+""
+],
+[
+"calculate_reprojection_error",
+"Calculate reprojection error for matched keypoints using homography."
+],
+[
+"calculate_overlap_ncc",
+"Calculate normalized cross-correlation (NCC) inside the overlap region"
+],
+[
+"detect_pairwise_overlap",
+""
+],
+[
+"evaluate_overlap_metrics",
+"Compute PSNR, SSIM, RMSE, NCC for overlapping tile pairs."
+],
+[
+"_show_overlap_comparison",
+""
+],
+[
+"_save_csv",
+""
+],
+[
+"_print_metric_summary",
+""
+],
+[
+"visualize_overlap_regions",
+""
+],
+[
+"visualize_blending_debug",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Tile_Stitching/SIFT_LightGlue_Stitching.py",
+"lines": 1530,
+"doc": "Tile Stitching Pipeline -- SIFT + LightGlue Variant\n=====================================================\nFeature extraction             : SIFT  (LightGlue's built-in re-implementation)\nFeature matching               : LightGlue  (features='sift')\nHomography + RANSAC            : cv2.findHomography  (unchanged)\nReprojection error             : calculate_reprojection_error (unchanged)\nNCC evaluation                 : compute_ncc / calculate_overlap_ncc (unchanged)\nOverlap quality metrics        : PSNR, SSIM, RMSE, NCC (unchanged)\nFeather blending               : blend_panorama (unchanged)\nROI crop                       : find_roi / extract_roi (unchanged)\n\nWhy SIFT + LightGlue over SIFT + BFM",
+"items": [
+[
+"build_extractor_matcher",
+"Instantiate LightGlue's SIFT extractor and LightGlue matcher."
+],
+[
+"load_image",
+"Load all tile images from *folder_path*."
+],
+[
+"_normalise_axes",
+"Guarantee axes is always list-of-lists regardless of grid shape."
+],
+[
+"visualize_grid_preview",
+""
+],
+[
+"calculate_overlap",
+"Enumerate all adjacent tile pairs and compute the expected overlap ROI"
+],
+[
+"visualize_overlap_regions",
+""
+],
+[
+"_image_to_tensor",
+"LightGlue SIFT extractor expects float32 tensor in [0, 1]"
+],
+[
+"_extract_region",
+"Run SIFT extraction on one ROI crop."
+],
+[
+"extract_overlap_features",
+"Run LightGlue SIFT on every overlap ROI."
+],
+[
+"visualize_overlap_features",
+"Visualize extracted SIFT keypoints overlaid on each tile."
+],
+[
+"_pack_for_lightglue",
+"Pack SIFT features into the dict format LightGlue expects."
+],
+[
+"match_overlap_features",
+"Run LightGlue (sift mode) on every extracted pair."
+],
+[
+"visualize_lightglue_matches",
+"Side-by-side visualization of the top-N and bottom-N matched pairs."
+],
+[
+"_homography_from_pts",
+"Estimate transformation between point sets."
+],
+[
+"calculate_homographies_batch",
+"Run RANSAC homography estimation for every matched pair."
+],
+[
+"calculate_reprojection_error",
+"Project pts1 through H and measure Euclidean distance to pts2."
+],
+[
+"evaluate_homography_reprojection",
+"Compute and report reprojection error for every successful pair."
+],
+[
+"build_transformation_graph",
+""
+],
+[
+"_find_path_bfs",
+"BFS shortest path. Uses deque for O(1) popleft (vs O(N) list.pop(0))."
+],
+[
+"_calculate_transform_to_reference",
+""
+],
+[
+"select_reference_image",
+"Select reference tile."
+],
+[
+"calculate_all_transforms",
+"Build global transforms from every tile to the reference tile."
+],
+[
+"calculate_optimal_canvas",
+"Compute the canvas size that fits all warped tiles without clipping."
+],
+[
+"_to_gray_for_ncc",
+""
+],
+[
+"compute_ncc",
+"NCC in [-1, 1] between two same-shape image regions."
+],
+[
+"calculate_overlap_ncc",
+"Compute NCC inside the warped overlap region between two tiles."
+],
+[
+"_to_gray",
+""
+],
+[
+"normalize_intensity",
+"Normalize intensity of two images before metric computation."
+],
+[
+"compute_psnr",
+""
+],
+[
+"compute_ssim",
+""
+],
+[
+"compute_rmse",
+""
+],
+[
+"detect_pairwise_overlap",
+"Warp both tiles to canvas space and extract the overlapping region."
+],
+[
+"evaluate_overlap_metrics",
+"Compute PSNR, SSIM, RMSE, NCC for overlapping tile pairs."
+],
+[
+"_save_csv",
+""
+],
+[
+"_print_metric_summary",
+""
+],
+[
+"blend_panorama",
+"Warp and feather-blend all reachable tiles onto a single canvas."
+],
+[
+"visualize_blending_debug",
+""
+],
+[
+"_build_height_matrix_vectorized",
+""
+],
+[
+"largest_rectangle_in_histogram",
+""
+],
+[
+"find_roi",
+"Find the largest axis-aligned rectangle free of black borders."
+],
+[
+"extract_roi",
+"Crop ROI from *image* with optional *padding* on all sides."
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/Tile_Stitching/SuperPoint_LightGlue_Stitching.py",
+"lines": 1510,
+"doc": "Tile Stitching Pipeline -- SuperPoint + LightGlue Variant\n==========================================================\nFeature extraction             : SuperPoint  (ETH CVG LightGlue repo)\nFeature matching               : LightGlue  (features='superpoint')\nHomography + RANSAC            : cv2.findHomography  (unchanged)\nReprojection error             : calculate_reprojection_error (unchanged)\nNCC evaluation                 : compute_ncc / calculate_overlap_ncc (unchanged)\nOverlap quality metrics        : PSNR, SSIM, RMSE, NCC (unchanged)\nFeather blending               : blend_panorama (unchanged)\nROI crop                       : find_roi / extract_roi (unchanged)\n\nWhy SuperPoint + LightGlue ov",
+"items": [
+[
+"build_extractor_matcher",
+"Instantiate SuperPoint extractor and LightGlue matcher."
+],
+[
+"load_image",
+"Load all tile images from *folder_path*."
+],
+[
+"_normalise_axes",
+"Guarantee axes is always list-of-lists regardless of grid shape."
+],
+[
+"visualize_grid_preview",
+""
+],
+[
+"calculate_overlap",
+"Enumerate all adjacent tile pairs and compute the expected overlap ROI"
+],
+[
+"visualize_overlap_regions",
+""
+],
+[
+"_image_to_tensor",
+"SuperPoint extractor expects float32 tensor in [0, 1] with shape (1, 1, H, W)."
+],
+[
+"_extract_region",
+"Run SuperPoint on one ROI crop."
+],
+[
+"extract_overlap_features",
+"Run SuperPoint on every overlap ROI."
+],
+[
+"visualize_overlap_features",
+"Visualize extracted SuperPoint keypoints overlaid on each tile."
+],
+[
+"_pack_for_lightglue",
+"Pack SuperPoint features into the dict format LightGlue expects."
+],
+[
+"match_overlap_features",
+"Run LightGlue (superpoint mode) on every extracted pair."
+],
+[
+"visualize_lightglue_matches",
+"Side-by-side visualization of the top-N and bottom-N matched pairs."
+],
+[
+"_homography_from_pts",
+"Estimate transformation between point sets."
+],
+[
+"calculate_homographies_batch",
+"Run RANSAC homography estimation for every matched pair."
+],
+[
+"calculate_reprojection_error",
+"Project pts1 through H and measure Euclidean distance to pts2."
+],
+[
+"evaluate_homography_reprojection",
+"Compute and report reprojection error for every successful pair."
+],
+[
+"build_transformation_graph",
+""
+],
+[
+"_find_path_bfs",
+"BFS shortest path. Uses deque for O(1) popleft (vs O(N) list.pop(0))."
+],
+[
+"_calculate_transform_to_reference",
+""
+],
+[
+"select_reference_image",
+"Select reference tile."
+],
+[
+"calculate_all_transforms",
+"Build global transforms from every tile to the reference tile."
+],
+[
+"calculate_optimal_canvas",
+"Compute the canvas size that fits all warped tiles without clipping."
+],
+[
+"_to_gray_for_ncc",
+""
+],
+[
+"compute_ncc",
+"NCC in [-1, 1] between two same-shape image regions."
+],
+[
+"calculate_overlap_ncc",
+"Compute NCC inside the warped overlap region between two tiles."
+],
+[
+"_to_gray",
+""
+],
+[
+"normalize_intensity",
+"Normalize intensity of two images before metric computation."
+],
+[
+"compute_psnr",
+""
+],
+[
+"compute_ssim",
+""
+],
+[
+"compute_rmse",
+""
+],
+[
+"detect_pairwise_overlap",
+"Warp both tiles to canvas space and extract the overlapping region."
+],
+[
+"evaluate_overlap_metrics",
+"Compute PSNR, SSIM, RMSE, NCC for overlapping tile pairs."
+],
+[
+"_save_csv",
+""
+],
+[
+"_print_metric_summary",
+""
+],
+[
+"blend_panorama",
+"Warp and feather-blend all reachable tiles onto a single canvas."
+],
+[
+"visualize_blending_debug",
+""
+],
+[
+"_build_height_matrix_vectorized",
+""
+],
+[
+"largest_rectangle_in_histogram",
+""
+],
+[
+"find_roi",
+"Find the largest axis-aligned rectangle free of black borders."
+],
+[
+"extract_roi",
+"Crop ROI from *image* with optional *padding* on all sides."
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/classic_cv_edit.py",
+"lines": 238,
+"doc": "Classic (non-AI) Computer Vision editor — runs ON THE JETSON EDGE DEVICE.\n=======================================================================\nEvery method here is pure OpenCV/NumPy and is invoked by\nHardware/Handlers/ai_handler.py in response to CV_* commands coming from the\nVPS. The VPS never runs these itself when the Edge is online — it only ships\nthe input image (base64 / URL) and reads back the annotated result.\n\nContract for each method:\n    method(image_path: str, params: dict | None) -> str            # writes 1 file, returns its basename\n    calculate_morphology(image_path, params) -> (str, dict)         # + stats dict\n\nOutput goes to `self.output_dir` (a Jetson-local scratch fo",
+"items": [
+[
+"_p",
+"Ambil params[key] dengan aman -> cast; kalau kosong/aneh pakai default."
+],
+[
+"ClassicCVImageEditor",
+""
+],
+[
+"ClassicCVImageEditor._save",
+""
+],
+[
+"ClassicCVImageEditor.apply_brightness_contrast",
+""
+],
+[
+"ClassicCVImageEditor.apply_adaptive_threshold",
+""
+],
+[
+"ClassicCVImageEditor.extract_and_draw_contours",
+""
+],
+[
+"ClassicCVImageEditor.apply_sobel_edge",
+""
+],
+[
+"ClassicCVImageEditor.calculate_morphology",
+""
+],
+[
+"ClassicCVImageEditor.auto_roi_crop",
+""
+],
+[
+"ClassicCVImageEditor.draw_scale_calibration",
+""
+],
+[
+"ClassicCVImageEditor.split_color_channels",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/colony_counter.py",
+"lines": 127,
+"doc": "",
+"items": [
+[
+"DeepLearningColonyCounter",
+""
+],
+[
+"DeepLearningColonyCounter._load_yolo_model",
+"Memuat arsitektur model YOLO ONNX langsung ke GPU CUDA Jetson Orin Nano."
+],
+[
+"DeepLearningColonyCounter.analyze_image",
+"Memproses gambar cawan petri hasil stitching, mendeteksi koordinat bakteri,"
+],
+[
+"DeepLearningColonyCounter._execute_mock_detection",
+"Simulasi hitung sel jika berkas model .onnx belum siap/luring di laptop."
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/image_scale.py",
+"lines": 159,
+"doc": "Skala fisik citra (µm per piksel) untuk perhitungan luas koloni\n===============================================================\nAsumsi kalibrasi: piksel PERSEGI 7.0 µm/px pada tile kamera 900 x 506 px,\njadi satu tile mencakup 6.3 x 3.542 mm (900*7 µm x 506*7 µm) dan\nluas_µm² = luas_px * 7.0². Frame kamera dengan resolusi lain (rasio aspek\nsama, mis. 1800x1012) diskalakan dari lebarnya: µm/px = 7.0 * 900 / lebar.\nField x/y tetap disimpan terpisah (keduanya sama) supaya format data tidak\nberubah bila suatu saat kalibrasi per-sumbu dibutuhkan.\n\nSkala yang sama tidak berlaku untuk panorama hasil stitching: pipeline\nmengecilkan tile dulu (CONFIG['resize_factor'] = 0.5, dan untuk grid besar\njuga S",
+"items": [
+[
+"_env_float",
+""
+],
+[
+"_ref_px",
+""
+],
+[
+"tile_scale_for_dims",
+"µm/px untuk frame kamera mentah berukuran w x h, atau None bila rasio"
+],
+[
+"_segments",
+"Yield (marker, start, end) untuk tiap segmen sebelum SOS. end = indeks"
+],
+[
+"read_scale",
+"(sx, sy, source) dari segmen COM, atau None."
+],
+[
+"write_scale",
+"Tanam/ganti skala di JPEG (in place). Return True bila berhasil."
+],
+[
+"copy_scale",
+"Salin tag skala src -> dst (untuk olahan yang tidak mengubah geometri)."
+],
+[
+"resolve_scale",
+"Return dict {um_per_px_x, um_per_px_y, source} atau None (tak terkalibrasi)."
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Computer_Vision/tile_stitching.py",
+"lines": 98,
+"doc": "Jaminan folder output tersedia",
+"items": [
+[
+"DeepLearningTileStitcher",
+""
+],
+[
+"DeepLearningTileStitcher._load_dl_model",
+"Memuat model DL ekstraktor fitur menggunakan OpenCV DNN Module dengan backend CUDA TensorRT."
+],
+[
+"DeepLearningTileStitcher.extract_deep_features",
+"Mengumpankan gambar ke jaringan saraf tiruan (DL) untuk mendapatkan keypoint descriptor."
+],
+[
+"DeepLearningTileStitcher.stitch_with_deep_learning",
+"Menggabungkan potongan matriks grid gambar mikroskop berdasarkan "
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Devices/camera.py",
+"lines": 418,
+"doc": "",
+"items": [
+[
+"IMX477CameraCore",
+""
+],
+[
+"IMX477CameraCore.open",
+"Membuka lensa hardware kamera secara eksklusif dan menyalakan background thread."
+],
+[
+"IMX477CameraCore._gst_command",
+""
+],
+[
+"IMX477CameraCore._spawn_gst_pipeline",
+"Jalankan gst-launch dan kembalikan frame JPEG pertama (atau None)."
+],
+[
+"IMX477CameraCore._kill_gst_proc",
+"Hentikan proses gst-launch milik instance ini. SIGINT dulu (EOS bersih),"
+],
+[
+"IMX477CameraCore._reset_nvargus_daemon",
+"Best-effort restart nvargus-daemon untuk melepas sensor yang 'bocor'."
+],
+[
+"IMX477CameraCore._read_one_multipart_frame",
+"Membaca satu frame JPEG dari multipart/x-mixed-replace stream."
+],
+[
+"IMX477CameraCore._update_loop_gst",
+"Loop internal thread: terus membaca frame JPEG dari GStreamer pipe."
+],
+[
+"IMX477CameraCore._update_loop_opencv",
+"Loop internal thread untuk OpenCV VideoCapture (Windows)."
+],
+[
+"IMX477CameraCore.capture_frame",
+"Mengambil satu frame teranyar sebagai numpy array BGR."
+],
+[
+"IMX477CameraCore.is_alive",
+"True kalau kamera benar-benar masih menghasilkan frame baru."
+],
+[
+"IMX477CameraCore.reopen",
+""
+],
+[
+"IMX477CameraCore.capture_jpeg_bytes",
+"Mengambil JPEG bytes langsung (tanpa perlu decode ke numpy)."
+],
+[
+"IMX477CameraCore.apply_settings",
+"Terapkan shutter (µs) dan ISO apa adanya; reset=True = otomatis. Kalau pipeline"
+],
+[
+"IMX477CameraCore.capture_to_bytes",
+"Mengembalikan JPEG bytes untuk kompatibilitas backward."
+],
+[
+"IMX477CameraCore.save_snapshot",
+"Menyimpan gambar fisik resolusi tinggi untuk kebutuhan pengumpulan dataset."
+],
+[
+"IMX477CameraCore.close",
+"Melepas sensor kamera dan mematikan background thread dengan aman."
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Devices/motor.py",
+"lines": 606,
+"doc": "",
+"items": [
+[
+"_mock_allowed",
+""
+],
+[
+"_env_limit",
+""
+],
+[
+"GRBLMotorCore",
+""
+],
+[
+"GRBLMotorCore._save_position",
+""
+],
+[
+"GRBLMotorCore._persist_if_changed",
+"Tulis last_known_pos ke motor_position.json, hanya jika berubah sejak"
+],
+[
+"GRBLMotorCore._track_position_from_gcode",
+"Perbarui last_known_pos dari perintah G0/G1 (absolut, atau relatif saat"
+],
+[
+"GRBLMotorCore._load_position",
+""
+],
+[
+"GRBLMotorCore._find_hardware_port",
+"Mencari port fisik USB-Serial Arduino CNC Shield dengan proteksi link Bluetooth."
+],
+[
+"GRBLMotorCore.open",
+"Membuka jalur serial port murni menuju kontroler mesin."
+],
+[
+"GRBLMotorCore._check_z_resolution",
+"Di mesin ini 1 unit Z G-code = 1 step, disetel di firmware ($102), bukan di kode."
+],
+[
+"GRBLMotorCore.send_command",
+"Mengirimkan G-Code dan membaca semua baris respon dari GRBL hingga tuntas."
+],
+[
+"GRBLMotorCore.set_soft_limits",
+"limits: {\"X\":[min,max], \"Y\":[...], \"Z\":[...]}. Nilai None/\"\" -> tak dibatasi."
+],
+[
+"GRBLMotorCore._clamp_axis",
+"Kembalikan (nilai_terbatas, kena_batas: -1 min / +1 max / 0 tidak)."
+],
+[
+"GRBLMotorCore.limit_flags",
+"Flag sumbu yang sedang menyentuh batas (untuk telemetri UI)."
+],
+[
+"GRBLMotorCore.apply_motion_settings",
+""
+],
+[
+"GRBLMotorCore.jog_relative",
+""
+],
+[
+"GRBLMotorCore.feed_hold",
+"Hentikan motor sekarang juga (byte realtime GRBL '!', tanpa newline)."
+],
+[
+"GRBLMotorCore.jog_cancel",
+"Batalkan jog $J= yang sedang berjalan (byte realtime GRBL 0x85)."
+],
+[
+"GRBLMotorCore.clear_hold",
+"Keluar dari Hold TANPA melanjutkan gerak lama. '~' (resume) tidak dipakai:"
+],
+[
+"GRBLMotorCore.jog_from_gcode",
+""
+],
+[
+"GRBLMotorCore.get_status",
+"Mengirimkan perintah real-time query '?' ke GRBL tanpa mengganggu pergerakan."
+],
+[
+"GRBLMotorCore.move_xyz",
+"Fungsi pembantu berlevel tinggi khusus untuk pergerakan interpolasi linier."
+],
+[
+"GRBLMotorCore.set_position",
+"ADMIN: tulis ulang koordinat kerja TANPA menggerakkan motor."
+],
+[
+"GRBLMotorCore._motor_available",
+""
+],
+[
+"GRBLMotorCore.homing",
+""
+],
+[
+"GRBLMotorCore.unlock",
+""
+],
+[
+"GRBLMotorCore.close",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Handlers/ai_handler.py",
+"lines": 824,
+"doc": "",
+"items": [
+[
+"_downscale_dir",
+"Salin semua tile dari src_dir ke dst_dir dengan ukuran diperkecil `scale`."
+],
+[
+"_parse_coord_token",
+"'1_5' -> 1.5, '-2' -> -2.0 (kebalikan dari str(coord).replace('.','_'))."
+],
+[
+"_fmt_coord",
+"Angka -> string yang cocok regex SP_LG 'Focused_(-?\\d+(?:\\.\\d+)?)'"
+],
+[
+"_safe_session",
+"ID sesi -> nama folder aman (samakan dengan Handlers/camera_handler.py)."
+],
+[
+"_resolve_tile_source",
+"Kembalikan path lokal ke gambar tile. Urutan:"
+],
+[
+"_stage_tiles_from_coords",
+"Stage tile memakai info eksplisit dari backend. Prioritas nama:"
+],
+[
+"_stage_tiles_for_sp_lg",
+"SP_LG.load_image() hanya mengenali nama file 'Focused_<x>_<y>.jpg' atau"
+],
+[
+"_run_colony_count",
+"Jalankan model YOLO segmentation nyata (YOLO_SEG_MODEL = besttt_FP16.engine) lewat"
+],
+[
+"_colony_area_payload",
+"Field tambahan CV_RESULT untuk luas koloni: statistik ringkas + histogram"
+],
+[
+"_morphology_stats",
+"Statistik morfologi dari koloni hasil segmentasi YOLO (colony_counting)."
+],
+[
+"_script_resize_factor",
+"CONFIG['resize_factor'] dari skrip stitching (dibaca dari sumbernya"
+],
+[
+"_first_tile_name",
+"Nama tile pertama di folder -- BUKAN hasil stitching. Skrip stitching"
+],
+[
+"_image_dims",
+""
+],
+[
+"_tag_panorama_scale",
+"Tanam µm/px panorama ke JPEG-nya. Skala = µm/px tile asli (FOV kamera /"
+],
+[
+"_fetch_analysis_input",
+"Path lokal ke gambar input analisis di Jetson. Urutan:"
+],
+[
+"_send_cv_result",
+""
+],
+[
+"_send_cv_failed",
+""
+],
+[
+"_pause_edge_for_stitch",
+"Bebaskan RAM/CPU sebelum subprocess stitching berat: matikan stream,"
+],
+[
+"_resume_edge_after_stitch",
+""
+],
+[
+"_run_stitch_job",
+"Seluruh proses tile stitching, DIJALANKAN SEBAGAI TASK BACKGROUND supaya"
+],
+[
+"handle_ai_action",
+"Router untuk instruksi Computer Vision dan AI"
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Handlers/camera_handler.py",
+"lines": 315,
+"doc": "",
+"items": [
+[
+"_safe_session",
+""
+],
+[
+"_transcode_to_h264",
+"MJPG AVI -> H.264 MP4 dengan moov di depan, supaya bisa diputar dan di-seek di browser."
+],
+[
+"_finalize_recording",
+"Hasil konversi baru muncul dengan nama final setelah utuh, supaya syncer tidak"
+],
+[
+"_apply_flatfield",
+""
+],
+[
+"_encode_preview",
+"JPEG preview lebar maks 900 px; kalau gagal, kirim berkas aslinya."
+],
+[
+"handle_camera_action",
+"Router untuk instruksi dan konfigurasi Kamera"
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Handlers/motor_handler.py",
+"lines": 82,
+"doc": "",
+"items": [
+[
+"_result_status",
+""
+],
+[
+"handle_motor_action",
+"Router untuk instruksi mekanika CNC/Motor."
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/analyze_hw.py",
+"lines": 376,
+"doc": "analyze_hw.py — Analisis data uji hardware Smart Digital Microscope.\n\nMembaca CSV di folder data (default: ../test_logs) yang dihasilkan skrip\nTesting/t0x_*.py dan logger Utils/test_logger.py, lalu menghasilkan:\n  - grafik PNG (300 dpi) di <out>/figures/\n  - tabel metrik  <out>/summary.md  (siap tempel ke Bab IV) dan summary.json\n\nSkema CSV (WAJIB sama dengan yang ditulis skrip pengumpul; lihat\nINSTRUKSI_HARDWARE.md Bagian 6). File yang tidak ada akan dilewati.\n\n  positioning.csv   axis,target_mm,run,direction,measured_mm,valid,score\n  cmd_local.csv     cmd_id,t_sent_ns,t_ok_ns\n  cmd_client.csv    cmd_id,path,t_sent_ns                (dari laptop)\n  cmd.csv           cmd_id,gcode,t_rx_ns,t_o",
+"items": [
+[
+"_read",
+""
+],
+[
+"_stats",
+""
+],
+[
+"_save",
+""
+],
+[
+"positioning",
+""
+],
+[
+"command_latency",
+""
+],
+[
+"video",
+""
+],
+[
+"eta",
+""
+],
+[
+"ratelimit",
+""
+],
+[
+"telemetry",
+""
+],
+[
+"watchdog",
+""
+],
+[
+"settle",
+"Ketajaman (variance of Laplacian) vs jeda setelah gerak. Jeda yang cukup ="
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/common.py",
+"lines": 148,
+"doc": "Pembantu bersama skrip uji. Aman di-import di laptop (tanpa kamera, tanpa GRBL).",
+"items": [
+[
+"append_row",
+"Tambah satu baris ke <log_dir>/<name>.csv. Tidak pernah menimpa data lama."
+],
+[
+"percentile",
+""
+],
+[
+"require_env",
+""
+],
+[
+"login",
+"Login lewat /api/auth/login dengan BASE_URL, TEST_USER, TEST_PASS. Mengembalikan (base, token)."
+],
+[
+"auth_headers",
+""
+],
+[
+"client_ws_url",
+""
+],
+[
+"heartbeat_loop",
+""
+],
+[
+"ensure_exclusive_hardware",
+"t01, t02, dan t05b memakai serial dan kamera langsung: main.py harus mati."
+],
+[
+"open_motor",
+"Buka GRBL fisik. Mode simulasi ditolak: datanya tidak bermakna untuk Bab IV."
+],
+[
+"wait_idle",
+"Tunggu GRBL benar-benar berhenti. Balasan 'ok' hanya berarti perintah masuk antrean."
+],
+[
+"fresh_frame",
+"Frame baru setelah jeda settle. Beberapa frame dibuang karena buffer kamera bisa"
+],
+[
+"connect_as_pilot",
+"Buka WebSocket klien dengan peran PILOT. Akun ADMIN otomatis mengambil alih kursi."
+],
+[
+"open_camera",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/t00_check_clock.py",
+"lines": 72,
+"doc": "Cek selisih jam terhadap server NTP, prasyarat uji latensi satu arah (D3, D4).\n\nJalankan di Jetson DAN di laptop dengan server NTP yang sama: selisih jam keduanya paling\nbesar sama dengan jumlah offset yang dilaporkan. Memakai NTP karena VPS tidak punya endpoint\nyang mengembalikan waktu presisi. Exit 1 kalau offset melebihi batas.",
+"items": [
+[
+"_to_seconds",
+""
+],
+[
+"ntp_query",
+"Satu kueri SNTP. Mengembalikan (offset_ms, rtt_ms)."
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/t01_positioning.py",
+"lines": 350,
+"doc": "t01_positioning.py — Uji akurasi & repeatability posisi X/Y memakai stage micrometer\n(adaptasi ISO 230-2). Dijalankan di JETSON saat main.py MATI.\n\nMetode \"kasar + halus\":\n  - KASAR : posisi satu penanda unik (angka skala) dilacak dengan template matching.\n            Unik -> tidak ambigu, tapi kurang presisi.\n  - HALUS : fase garis-garis kecil micrometer (periodik) dari profil intensitas.\n            Presisi sub-piksel, tapi ambigu kelipatan periode P.\n  - GABUNG: d = P*round((d_kasar - d_halus)/P) + d_halus   (syarat: |error kasar| < P/2)\n\nSubperintah:\n  calibrate  : hitung um/px, sudut garis, arah gerak sumbu di citra, simpan calib_<axis>.json\n  run        : jalankan uji dua arah, tulis p",
+"items": [
+[
+"preprocess",
+"Kanal hijau (SNR tertinggi pada kamera ini) + flat-field sederhana."
+],
+[
+"ruler_geometry",
+"Cari frekuensi spasial dominan garis kecil dengan FFT 2D."
+],
+[
+"ruler_geometry_near",
+"Arah & periode GARIS KECIL di sekitar penanda (ROI)."
+],
+[
+"refine_period",
+"Cari periode presisi di sekitar p0 pada pita garis selebar citra."
+],
+[
+"_rotate_to_u",
+"Putar citra supaya arah u menjadi sumbu +x (garis penggaris jadi vertikal)."
+],
+[
+"band_rows",
+"Baris-baris yang berisi garis periodik (energi tinggi pada frekuensi 1/P)."
+],
+[
+"fine_phase",
+"Fase (radian) pola periodik sepanjang u di pita baris 'rows'."
+],
+[
+"coarse_position",
+"Posisi (x, y) piksel template di citra, dengan penyempurnaan parabola sub-piksel."
+],
+[
+"Tracker",
+"Mengukur pergeseran (piksel, sepanjang u) relatif terhadap citra referensi."
+],
+[
+"Tracker.displacement",
+""
+],
+[
+"selftest",
+""
+],
+[
+"calib_path",
+""
+],
+[
+"calibrate",
+""
+],
+[
+"_save_preview",
+""
+],
+[
+"run",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/t01b_image_displacement.py",
+"lines": 114,
+"doc": "Akurasi dan repeatability gerak CNC dari pergeseran citra. Jalankan di Jetson saat main.py mati.\n\nPengganti t01 bila stage micrometer tidak tersedia saat uji. Sampel bertekstur (mis. koloni\npada agar) dipakai sebagai penanda; pergeseran citra diukur dengan phase correlation, lalu\ndiubah ke mm memakai skala kamera yang diukur dari foto slide kalibrasi (--px-per-mm, untuk\nlebar frame --scale-width piksel).\n\nTiap ulangan: ke titik A (selalu didekati dari arah yang sama), potret referensi, gerak +d,\npotret, kembali ke A, potret. Dari situ diperoleh:\n  - galat posisi      = pergeseran terukur - d\n  - galat kembali     = pergeseran citra A_kembali terhadap A_awal (repeatability)\nKeluaran: position",
+"items": [
+[
+"gray",
+""
+],
+[
+"averaged",
+""
+],
+[
+"shift_px",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/t02_cmd_latency_local.py",
+"lines": 42,
+"doc": "Latensi perintah lokal Jetson ke GRBL. Jalankan di Jetson saat main.py mati.\n\nKeluaran: cmd_local.csv (cmd_id,t_sent_ns,t_ok_ns).",
+"items": [
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/t03_cmd_latency_client.py",
+"lines": 65,
+"doc": "Latensi perintah dari klien. Jalankan di LAPTOP, main.py di Jetson jalan dengan TEST_LOGGING=1.\n\nEnv: BASE_URL, TEST_USER, TEST_PASS. Keluaran: cmd_client.csv (cmd_id,path,t_sent_ns).\nPasangannya cmd.csv ditulis Jetson, lalu keduanya digabung lewat cmd_id oleh analyze_hw.py.\n\nGerak memakai \"G1 X0.05 F250\" (jog relatif di Jetson). Gabungan \"G91 G1 ...\" ditolak server,\nkarena membuat GRBL diam-diam tetap di mode relatif.",
+"items": [
+[
+"run",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/t04_video_client.py",
+"lines": 57,
+"doc": "Latensi video dan FPS. Jalankan di LAPTOP.\n\nEnv: BASE_URL, TEST_USER, TEST_PASS. Keluaran: video.csv (frame_id,t_cap_ns,t_recv_ns,bytes).\nJalankan untuk cloud dan LAN dengan --log-dir berbeda (test_logs/cloud, test_logs/lan).",
+"items": [
+[
+"run",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/t05_eta_scan.py",
+"lines": 157,
+"doc": "Validasi ETA grid scan, persamaan (3)-(4). Jalankan di LAPTOP dengan akun Pilot atau Admin.\n\nEnv: BASE_URL, TEST_USER, TEST_PASS. Keluaran: eta.csv (grid,run,n_tiles,predicted_s,actual_s).\nUji termal dijalankan bersamaan dengan grid 10x10: telemetry.csv terekam otomatis kalau\nmain.py jalan dengan TEST_LOGGING=1.",
+"items": [
+[
+"plan_serpentine",
+""
+],
+[
+"compute_delay",
+""
+],
+[
+"predict_seconds",
+""
+],
+[
+"run_scan",
+""
+],
+[
+"PilotLink",
+"Satu koneksi Pilot selama seluruh uji: scan/grid dan gerak kembali mewajibkan kursi Pilot."
+],
+[
+"PilotLink.reader",
+""
+],
+[
+"PilotLink.position",
+""
+],
+[
+"PilotLink.return_to",
+"Kembali ke titik awal dengan gerak absolut biasa (mesin tanpa limit switch homing)."
+],
+[
+"main",
+""
+],
+[
+"run_all",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/t05b_settle_sharpness.py",
+"lines": 64,
+"doc": "Pembuktian jeda stabilisasi (A14). Jalankan di Jetson saat main.py mati.\n\nUntuk tiap jeda, ambil citra setelah gerak dalam baris dan setelah pindah baris, lalu hitung\nketajaman variance of Laplacian (Pech-Pacheco dkk., ICPR 2000). Pilih jeda saat ketajaman\nsudah mendatar. Keluaran: settle.csv (move_type,delay_s,rep,sharpness).",
+"items": [
+[
+"sharpness",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/t06_ratelimit_burst.py",
+"lines": 108,
+"doc": "Validasi rate-limit, persamaan (6). Jalankan di LAPTOP dengan akun yang sedang jadi Pilot.\n\nKirim 20 perintah per detik selama 10 detik lewat REST, lalu lewat WebSocket.\nEnv: BASE_URL, TEST_USER, TEST_PASS. Keluaran: ratelimit.csv (t_send_ns,channel,result).",
+"items": [
+[
+"burst_rest",
+"Kirim tepat `rate` request per detik secara paralel. Menunggu balasan satu per satu"
+],
+[
+"burst_ws",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/t07_watchdog_auto.py",
+"lines": 168,
+"doc": "t07 otomatis: putus koneksi Jetson saat motor bergerak, lewat `nmcli radio wifi off/on`.\n\nJalankan DI JETSON, dengan main.py hidup (TEST_LOGGING=1 TEST_TELEMETRY_INTERVAL=0.05).\nEnv: BASE_URL, TEST_USER, TEST_PASS.\n\nTiap percobaan (lihat t07_watchdog_protocol.md):\n 1. Dari titik awal A, kirim jog panjang (default 3 mm, F30, kira-kira 6 detik) sebagai Pilot.\n 2. Setelah 0,8 detik (motor sedang bergerak), matikan Wi-Fi Jetson.\n 3. Tunggu --off-s detik, nyalakan Wi-Fi, tunggu Edge dan klien tersambung lagi.\n 4. Catat posisi berhenti. Motor harus berhenti sebelum jog selesai (watchdog FEED_HOLD).\n 5. Kirim jog kecil 0,1 mm: motor harus bergerak 0,1 mm saja, tanpa melanjutkan sisa jog lama.\n 6. K",
+"items": [
+[
+"wifi",
+""
+],
+[
+"wait_online",
+""
+],
+[
+"Link",
+""
+],
+[
+"Link.connect",
+""
+],
+[
+"Link.reader",
+""
+],
+[
+"Link.drop",
+""
+],
+[
+"Link.send",
+""
+],
+[
+"Link.pos",
+""
+],
+[
+"Link.idle",
+""
+],
+[
+"run",
+""
+],
+[
+"main",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/unit/conftest.py",
+"lines": 20,
+"doc": "Tes unit Jetson. Modul di-import sebagai paket `Hardware`, jadi folder repo harus bernama Hardware.",
+"items": [
+[
+"_handle_ai_action",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/unit/test_camera_settings.py",
+"lines": 54,
+"doc": "Pengaturan kamera: nilai dipakai apa adanya, reset = otomatis, dan kamera tidak dibiarkan mati\nkalau pipeline gagal start dengan nilai baru (sebelumnya perlu restart main.py).",
+"items": [
+[
+"_fake_camera",
+""
+],
+[
+"test_nilai_dipakai_apa_adanya",
+""
+],
+[
+"test_reset_kembali_ke_otomatis",
+""
+],
+[
+"test_gagal_start_kembali_ke_nilai_lama",
+""
+],
+[
+"test_kamera_mati_dibuka_lagi_saat_terapkan",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/unit/test_capture_name.py",
+"lines": 32,
+"doc": "B6: nama file capture tidak boleh keluar dari folder tujuan.",
+"items": [
+[
+"cam",
+""
+],
+[
+"test_nama_valid_dipakai_apa_adanya",
+""
+],
+[
+"test_nama_tidak_valid_diganti_nama_otomatis",
+""
+],
+[
+"test_traversal_hanya_memakai_basename",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/unit/test_flatfield.py",
+"lines": 57,
+"doc": "B9: flat-field correction.",
+"items": [
+[
+"_vignette",
+""
+],
+[
+"test_koreksi_meratakan_pola",
+""
+],
+[
+"test_piksel_tanpa_informasi_tidak_meledak",
+""
+],
+[
+"test_capture_reference_rata_rata",
+""
+],
+[
+"test_kamera_mati_dan_mode_salah",
+""
+],
+[
+"test_default_mati",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/unit/test_image_scale.py",
+"lines": 71,
+"doc": "Skala µm/px untuk luas koloni: FOV tile kamera, tag JPEG, dan olahan CV klasik.",
+"items": [
+[
+"_jpg",
+""
+],
+[
+"test_tile_kamera_900x506_piksel_persegi_7um",
+""
+],
+[
+"test_frame_kamera_resolusi_lain_diskalakan_dari_lebar",
+""
+],
+[
+"test_gambar_bukan_frame_kamera_tidak_terkalibrasi",
+""
+],
+[
+"test_tag_jpeg_bolak_balik_dan_gambar_tetap_terbaca",
+""
+],
+[
+"test_tag_ditimpa_bukan_digandakan",
+""
+],
+[
+"test_urutan_resolve_override_tag_fov",
+""
+],
+[
+"test_bukan_jpeg_tidak_rusak",
+""
+],
+[
+"test_olahan_cv_klasik_mempertahankan_skala",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/unit/test_motor_hold.py",
+"lines": 135,
+"doc": "B2: feed hold dan pelepasannya, memakai serial palsu.",
+"items": [
+[
+"FakeSerial",
+""
+],
+[
+"FakeSerial.write",
+""
+],
+[
+"FakeSerial.readline",
+""
+],
+[
+"FakeSerial.sent_lines",
+""
+],
+[
+"motor",
+""
+],
+[
+"test_feed_hold_mengirim_byte_realtime_tanpa_newline",
+""
+],
+[
+"test_jog_cancel_mengirim_0x85",
+""
+],
+[
+"test_feed_hold_tidak_menunggu_serial_lock",
+""
+],
+[
+"test_tidak_pernah_resume_otomatis",
+""
+],
+[
+"test_perintah_baru_melepas_hold_lewat_soft_reset",
+""
+],
+[
+"test_tanpa_hold_tidak_ada_soft_reset",
+""
+],
+[
+"test_mode_mock_tidak_butuh_serial",
+""
+],
+[
+"test_B4_cmd_csv_mencatat_waktu",
+""
+],
+[
+"test_tanpa_grbl_tidak_ada_simulasi_diam_diam",
+""
+],
+[
+"test_simulasi_hanya_kalau_diminta",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/unit/test_purge_cache.py",
+"lines": 70,
+"doc": "Purge di Jetson: hanya menghapus yang semestinya.",
+"items": [
+[
+"edge",
+""
+],
+[
+"_run",
+""
+],
+[
+"test_purge_cache_membersihkan_tmp_tetapi_tidak_menyentuh_dataset",
+""
+],
+[
+"test_purge_all_membersihkan_tmp_dan_dataset",
+""
+],
+[
+"test_purge_folder_hanya_folder_itu",
+""
+],
+[
+"test_purge_session_hanya_sesi_itu",
+""
+],
+[
+"test_purge_session_tanpa_nama_tidak_menghapus",
+""
+],
+[
+"test_purge_session_traversal_tidak_keluar",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/unit/test_purge_files.py",
+"lines": 43,
+"doc": "B7: PURGE_DATASET_FILES hanya menghapus berkas yang diminta.",
+"items": [
+[
+"_purge",
+""
+],
+[
+"test_tidak_menghapus_tile_lain",
+""
+],
+[
+"test_nama_kosong_diabaikan",
+""
+],
+[
+"test_varian_timestamp_dan_marker_ikut_terhapus",
+""
+],
+[
+"test_traversal_hanya_basename",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/unit/test_recording.py",
+"lines": 70,
+"doc": "Rekaman: MJPG dikonversi ke H.264 MP4, file final baru muncul setelah utuh.",
+"items": [
+[
+"_avi",
+""
+],
+[
+"test_hasil_final_h264_baseline_dan_sumber_terhapus",
+""
+],
+[
+"test_konversi_gagal_rekaman_mentah_tetap_ada",
+""
+],
+[
+"test_rekaman_kosong_dibuang",
+""
+],
+[
+"test_kamera_dengan_frame_basi_dianggap_mati",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/unit/test_soft_limit.py",
+"lines": 76,
+"doc": "B3 dan B8: soft limit.",
+"items": [
+[
+"_motor",
+""
+],
+[
+"test_default_aktif_tanpa_batas_tidak_memotong",
+""
+],
+[
+"test_batas_dari_env_dan_flag_mati",
+""
+],
+[
+"test_B8_gerak_relatif_dua_sumbu_dipotong",
+""
+],
+[
+"test_B8_gerak_relatif_dalam_batas_tidak_berubah",
+""
+],
+[
+"test_jog_tetap_dipotong_satu_kali",
+""
+],
+[
+"test_C6_cek_nilai_102",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/unit/test_syncer.py",
+"lines": 86,
+"doc": "vps_syncer: nama dari server disaring, index kosong tidak menghapus dataset lokal.",
+"items": [
+[
+"Resp",
+""
+],
+[
+"Resp.json",
+""
+],
+[
+"_run",
+""
+],
+[
+"_old_folder",
+""
+],
+[
+"test_index_kosong_tidak_menghapus_dataset",
+""
+],
+[
+"test_folder_yatim_tetap_dibersihkan_kalau_index_berisi",
+""
+],
+[
+"test_nama_folder_traversal_dari_server_tidak_keluar",
+""
+],
+[
+"test_sync_disabled",
+""
+],
+[
+"_Up",
+""
+],
+[
+"_dataset",
+""
+],
+[
+"test_folder_kerja_berawalan_garis_bawah_dilewati",
+""
+],
+[
+"test_folder_404_berhenti_setelah_satu_percobaan",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/unit/test_testing_scripts.py",
+"lines": 107,
+"doc": "Skrip uji: --help jalan tanpa perangkat keras, CSV sesuai skema, rumus posisi benar.",
+"items": [
+[
+"test_help_jalan_tanpa_perangkat_keras",
+""
+],
+[
+"test_append_row_menambah_tanpa_menimpa",
+""
+],
+[
+"test_salinan_rumus_t05_sama_dengan_backend",
+""
+],
+[
+"_slide",
+"Citra sintetis micrometer: pita garis periodik, angka unik, dan vignetting."
+],
+[
+"test_t01_selftest_memulihkan_pergeseran_sintetis",
+""
+],
+[
+"_csv",
+""
+],
+[
+"test_analyze_hw_cocok_dengan_csv_skrip_ini",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Testing/unit/test_watchdog.py",
+"lines": 116,
+"doc": "B2: watchdog koneksi di vps_bridge, tanpa jaringan.",
+"items": [
+[
+"setup",
+""
+],
+[
+"_events",
+""
+],
+[
+"_run_watchdog",
+""
+],
+[
+"test_memicu_hold_kalau_ping_berhenti",
+""
+],
+[
+"test_belum_armed_tidak_memicu_hold",
+""
+],
+[
+"test_ping_rutin_tidak_memicu_hold",
+""
+],
+[
+"FakeSocket",
+""
+],
+[
+"test_reader_memisahkan_ping_dari_perintah",
+""
+],
+[
+"test_ping_sama_persis_dengan_kiriman_server",
+""
+],
+[
+"test_logger_mati_secara_default",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Utils/edge_state.py",
+"lines": 16,
+"doc": "Bendera status ringan yang dibagi antar-modul di perangkat tepi (Jetson).\n\nDipakai untuk 'menenangkan' subsistem lain selama tile stitching gambar\nbanyak — proses berat CPU/RAM yang sebelumnya membuat main.py 'bridge error'.\nSaat `stitching` True:\n  - vps_bridge.send_stream_task  -> lewati capture/encode/kirim frame video\n  - vps_bridge.telemetry_sender  -> kirim telemetri lebih jarang\n  - vps_syncer.sync_datasets     -> lewati satu siklus sinkronisasi\nKamera fisik ditutup sementara oleh ai_handler untuk memberi ruang RAM, lalu\ndibuka lagi setelah stitching selesai (sukses atau gagal).",
+"items": []
+},
+{
+"repo": "Hardware",
+"path": "Utils/flatfield.py",
+"lines": 60,
+"doc": "Flat-field correction (B9). Default mati: mengubah warna input YOLO bisa menurunkan\nakurasi colony count, jadi aktifkan FLATFIELD_ENABLED=1 hanya setelah disepakati dengan\nsubsistem pengolahan citra.\n\nRumus: correct(img) = clip((img - dark) / (flat - dark) * mean(flat - dark)), per kanal.",
+"items": [
+[
+"enabled",
+""
+],
+[
+"capture_reference",
+"Rata-ratakan frame referensi. mode='flat': slide kosong, LED menyala, fokus dan"
+],
+[
+"correct",
+""
+],
+[
+"load_reference",
+"(flat, dark), atau None kalau kalibrasi belum dilakukan."
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Utils/telemetry.py",
+"lines": 58,
+"doc": "thermal_zone0 biasanya CPU",
+"items": [
+[
+"get_jetson_temperatures",
+""
+],
+[
+"get_jetson_memory_stats",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "Utils/test_logger.py",
+"lines": 33,
+"doc": "Logger CSV untuk data uji Bab IV. Nama file dan kolom dibaca Testing/analyze_hw.py.",
+"items": [
+[
+"enabled",
+""
+],
+[
+"log",
+"Tambah satu baris ke test_logs/<name>.csv. Aktif kalau TEST_LOGGING=1,"
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "deploy/smart-microscope-edge.service",
+"lines": 27,
+"doc": "Layanan systemd: menjalankan Hardware/main.py otomatis saat Jetson menyala dan menyalakannya lagi kalau berhenti. Cara pasang: lihat deploy/README.md. Tunggu jaringan dan layanan kamera Jetson siap. Jangan berhenti mencoba walau gagal berkali-kali (mis. Wi-Fi belum tersambung). main.py menangkap SIGTERM lalu menutup kamera dan port serial dengan rapi.",
+"items": []
+},
+{
+"repo": "Hardware",
+"path": "main.py",
+"lines": 109,
+"doc": "====================================================================\nMAIN ENTRY POINT - EDGE HARDWARE CORE SYSTEM (JETSON ORIN NANO)\n====================================================================\nFile ini berfungsi sebagai gerbang utama untuk menyalakan seluruh \nsubsistem mekatronika, driver device, dan jembatan data internet (VPS).",
+"items": [
+[
+"print_banner",
+"Mencetak identitas sistem saat startup di terminal Jetson Orin Nano."
+],
+[
+"shutdown_system",
+"Memastikan pemutusan koneksi fisik dan pembersihan memori berjalan steril."
+],
+[
+"_handle_termination",
+"Tangkap SIGTERM/SIGINT/SIGHUP agar sensor kamera & port serial SELALU"
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "tools/coba.py",
+"lines": 21,
+"doc": "Pipeline yang benar untuk OpenCV",
+"items": []
+},
+{
+"repo": "Hardware",
+"path": "tools/diagnose_stream.py",
+"lines": 114,
+"doc": "DIAGNOSTIK STREAM VIDEO - Menguji seluruh rantai komunikasi\ndari kamera -> vps_bridge -> VPS Redis -> Frontend",
+"items": [
+[
+"test_ws",
+""
+]
+]
+},
+{
+"repo": "Hardware",
+"path": "tools/test_camera.py",
+"lines": 33,
+"doc": "",
+"items": []
+},
+{
+"repo": "Hardware",
+"path": "tools/ws_test.py",
+"lines": 12,
+"doc": "",
+"items": [
+[
+"test",
+""
+]
+]
+}
+]

@@ -106,10 +106,12 @@ export function useHardwareSocket({
               return;
             }
             if (res.reason === 'IDLE') {
-              const message = res.role === 'SPECTATOR'
-                ? 'Anda tidak aktif lebih dari 10 menit. Anda kini Spectator.'
-                : 'Anda tidak aktif lebih dari 10 menit. Anda kini masuk antrean.';
-              window.dispatchEvent(new CustomEvent('show-toast', { detail: { message, type: 'info' } }));
+              // Pilot yang diam 10 menit (dan ada yang menunggu) dikeluarkan ke halaman login,
+              // supaya kursinya tidak dipegang perangkat yang sudah ditinggal.
+              alert('Anda tidak aktif lebih dari 10 menit, sehingga kursi Pilot diberikan ke pengguna lain. '
+                + 'Anda akan dikeluarkan dan kembali ke halaman login.');
+              window.dispatchEvent(new CustomEvent('force-logout', { detail: { reason: 'IDLE' } }));
+              return;
             }
             setStreamRole(res.role as 'PILOT' | 'SPECTATOR' | 'QUEUED');
           }

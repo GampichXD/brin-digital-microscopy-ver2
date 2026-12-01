@@ -41,8 +41,13 @@ export default function Header({
       <header className={`px-4 py-2 flex flex-col md:flex-row items-center justify-between border-b shrink-0 gap-3 md:gap-4 ${isDarkMode ? 'border-gray-800 bg-gray-900' : 'border-gray-200 bg-white'}`}>
         {/* ROW 1 (Mobile) / CENTER (Desktop) */}
         <div className="flex-1 text-center min-w-0 w-full md:w-auto md:order-2">
-          <h1 className="text-sm sm:text-base font-black bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400 truncate tracking-wider uppercase">
-            Digital Microscopy {currentUserRole === 'ADMIN' && <span className="text-red-500 text-xs font-black ml-1">[ADMIN]</span>}
+          <h1 className="flex items-center justify-center gap-2 min-w-0 leading-none">
+            <span className={`font-display font-bold uppercase truncate text-base sm:text-lg lg:text-xl tracking-[0.14em] bg-clip-text text-transparent bg-gradient-to-r ${isDarkMode ? 'from-sky-400 via-blue-400 to-emerald-400' : 'from-blue-700 via-blue-600 to-emerald-600'}`}>
+              Digital Microscopy
+            </span>
+            {currentUserRole === 'ADMIN' && (
+              <span className="shrink-0 font-display text-[10px] font-semibold tracking-wider px-1.5 py-0.5 rounded-md border border-red-500/40 bg-red-500/10 text-red-500">ADMIN</span>
+            )}
           </h1>
         </div>
 

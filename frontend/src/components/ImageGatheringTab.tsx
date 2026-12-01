@@ -1152,8 +1152,8 @@ export default function ImageGatheringTab({
       {/* PANEL KANAN */}
       <div className="w-full lg:w-[45%] lg:h-full overflow-y-visible lg:overflow-y-auto pr-1 flex flex-col gap-3" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
         <div data-tour="ig-modes" className={`flex rounded-xl border p-1 shrink-0 ${theme.panel}`}>
-          <button onClick={() => setGatherMode('AUTO')} className={`flex-1 py-2 text-[11px] font-bold rounded-lg transition-colors ${gatherMode === 'AUTO' ? 'bg-blue-600 text-white shadow' : theme.textMuted}`}>{t('autoGather')}</button>
-          <button onClick={() => setGatherMode('MANUAL')} className={`flex-1 py-2 text-[11px] font-bold rounded-lg transition-colors ${gatherMode === 'MANUAL' ? 'bg-blue-600 text-white shadow' : theme.textMuted}`}>{t('manualGather')}</button>
+          <button onClick={() => setGatherMode('AUTO')} className={`flex-1 py-2 text-[11px] font-bold rounded-lg transition-colors flex items-center justify-center gap-1 ${gatherMode === 'AUTO' ? 'bg-blue-600 text-white shadow' : theme.textMuted}`}><Scan size={13}/> {t('autoGather')}</button>
+          <button onClick={() => setGatherMode('MANUAL')} className={`flex-1 py-2 text-[11px] font-bold rounded-lg transition-colors flex items-center justify-center gap-1 ${gatherMode === 'MANUAL' ? 'bg-blue-600 text-white shadow' : theme.textMuted}`}><Camera size={13}/> {t('manualGather')}</button>
           <button onClick={() => setGatherMode('INPUT')} className={`flex-1 py-2 text-[11px] font-bold rounded-lg transition-colors flex items-center justify-center gap-1 ${gatherMode === 'INPUT' ? 'bg-blue-600 text-white shadow' : theme.textMuted}`}><Boxes size={13}/> INPUT IMAGES</button>
         </div>
 

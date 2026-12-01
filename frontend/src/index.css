@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Font judul aplikasi (dibundel lewat @fontsource, tanpa permintaan ke pihak ketiga). */
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
 @keyframes slideIn {
   0% { transform: translateY(1rem) scale(0.95); opacity: 0; }
   100% { transform: translateY(0) scale(1); opacity: 1; }
