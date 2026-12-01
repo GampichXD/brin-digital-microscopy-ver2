@@ -1,0 +1,2 @@
+REST: 17 diterima, 183 ditolak
+WS: 40 diterima, 160 ditolak

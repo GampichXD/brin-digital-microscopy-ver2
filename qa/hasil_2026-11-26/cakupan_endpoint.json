@@ -1,0 +1,943 @@
+{
+ "endpoint": [
+  {
+   "no": "1",
+   "metode": "GET",
+   "path": "/",
+   "fungsi": "Health check backend (hanya dari dalam VPS; di situs live \"/\" menampilkan halaman web)",
+   "akses": "Publik",
+   "newman_ok": 1,
+   "newman_tolak": 0,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "2",
+   "metode": "GET",
+   "path": "/api/version",
+   "fungsi": "Mengambil versi build backend",
+   "akses": "Publik",
+   "newman_ok": 1,
+   "newman_tolak": 0,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "3",
+   "metode": "POST",
+   "path": "/api/auth/login",
+   "fungsi": "Login dengan username dan password, menghasilkan token JWT",
+   "akses": "Publik",
+   "newman_ok": 4,
+   "newman_tolak": 2,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "4",
+   "metode": "POST",
+   "path": "/api/auth/register",
+   "fungsi": "Mendaftarkan akun baru (selalu berperan Operator)",
+   "akses": "Publik",
+   "newman_ok": 1,
+   "newman_tolak": 1,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "5",
+   "metode": "GET",
+   "path": "/api/auth/operators",
+   "fungsi": "Mengambil daftar operator beserta status online dan login terakhir",
+   "akses": "Admin",
+   "newman_ok": 1,
+   "newman_tolak": 2,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "6",
+   "metode": "PUT",
+   "path": "/api/auth/operators/{user_id}/role",
+   "fungsi": "Mengubah peran operator",
+   "akses": "Admin",
+   "newman_ok": 1,
+   "newman_tolak": 3,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "7",
+   "metode": "DELETE",
+   "path": "/api/auth/operators/{user_id}",
+   "fungsi": "Menghapus akun operator",
+   "akses": "Admin",
+   "newman_ok": 1,
+   "newman_tolak": 2,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "8",
+   "metode": "PUT",
+   "path": "/api/auth/reset-password",
+   "fungsi": "Mereset password operator ke bawaan",
+   "akses": "Admin",
+   "newman_ok": 1,
+   "newman_tolak": 2,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "9",
+   "metode": "PUT",
+   "path": "/api/auth/profile/password",
+   "fungsi": "Mengganti password akun yang sedang login",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 2,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "10",
+   "metode": "POST",
+   "path": "/api/dataset/folders",
+   "fungsi": "Membuat folder dataset",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 2,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "11",
+   "metode": "GET",
+   "path": "/api/dataset/folders",
+   "fungsi": "Mengambil daftar folder dataset",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 3,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "12",
+   "metode": "PUT",
+   "path": "/api/dataset/folders/{folder_id}",
+   "fungsi": "Mengubah nama, jenis objek, dan operator folder dataset",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 1,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "13",
+   "metode": "DELETE",
+   "path": "/api/dataset/folders/{folder_id}",
+   "fungsi": "Menghapus folder dataset (juga salinan di Jetson)",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 2,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "14",
+   "metode": "PUT",
+   "path": "/api/dataset/folders/{folder_id}/add-images",
+   "fungsi": "Memindahkan gambar hasil scan ke folder dataset",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 1,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "15",
+   "metode": "GET",
+   "path": "/api/dataset/folders/{folder_id}/images",
+   "fungsi": "Mengambil daftar gambar dan video dalam folder",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 1,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "16",
+   "metode": "POST",
+   "path": "/api/dataset/folders/{folder_id}/files",
+   "fungsi": "Mengunggah file ke folder (dari browser atau sinkronisasi Jetson)",
+   "akses": "Login atau token Edge",
+   "newman_ok": 1,
+   "newman_tolak": 1,
+   "fungsional": 2,
+   "fungsional_lulus": 2,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "17",
+   "metode": "GET",
+   "path": "/api/dataset/folders/{folder_id}/files/{filename}/download",
+   "fungsi": "Mengunduh satu file dari folder",
+   "akses": "Login atau token Edge",
+   "newman_ok": 1,
+   "newman_tolak": 3,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "18",
+   "metode": "DELETE",
+   "path": "/api/dataset/folders/{folder_id}/images",
+   "fungsi": "Menghapus gambar tertentu dari folder (juga salinan di Jetson)",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 2,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "19",
+   "metode": "GET",
+   "path": "/api/dataset/folders/{folder_id}/download",
+   "fungsi": "Mengunduh folder sebagai zip, opsional format YOLO (token boleh lewat ?token=)",
+   "akses": "Login",
+   "newman_ok": 3,
+   "newman_tolak": 1,
+   "fungsional": 2,
+   "fungsional_lulus": 2,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "20",
+   "metode": "GET",
+   "path": "/api/dataset/video/{folder_id}/{filename}",
+   "fungsi": "Memutar video rekaman dengan dukungan Range (token boleh lewat ?token=)",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "21",
+   "metode": "GET",
+   "path": "/api/dataset/storage-info",
+   "fungsi": "Mengambil kapasitas dan pemakaian penyimpanan",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 1,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "22",
+   "metode": "GET",
+   "path": "/api/dataset/vps/sync-index",
+   "fungsi": "Mengambil indeks file VPS untuk sinkronisasi Jetson",
+   "akses": "Login atau token Edge",
+   "newman_ok": 1,
+   "newman_tolak": 2,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "23",
+   "metode": "GET",
+   "path": "/api/dataset/storage/export",
+   "fungsi": "Mengunduh cadangan seluruh dataset (zip)",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional lokal",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "24",
+   "metode": "DELETE",
+   "path": "/api/dataset/storage/purge-cache",
+   "fungsi": "Menghapus file sementara (cache unggahan, hasil analisis, zip) tanpa menyentuh dataset",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional lokal",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "25",
+   "metode": "DELETE",
+   "path": "/api/dataset/storage/purge-all",
+   "fungsi": "Menghapus seluruh dataset dan metadatanya",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 3,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional lokal",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "26",
+   "metode": "GET",
+   "path": "/api/hardware/telemetry/stats",
+   "fungsi": "Mengambil statistik CPU, RAM, dan suhu server serta Edge",
+   "akses": "Publik",
+   "newman_ok": 1,
+   "newman_tolak": 0,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "27",
+   "metode": "GET",
+   "path": "/api/hardware/config",
+   "fungsi": "Mengambil konfigurasi sistem yang tersimpan",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 1,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "28",
+   "metode": "PUT",
+   "path": "/api/hardware/config/ai",
+   "fungsi": "Mengubah ambang keyakinan AI penghitung koloni",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 2,
+   "fungsional_lulus": 2,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "29",
+   "metode": "PUT",
+   "path": "/api/hardware/config/autogather",
+   "fungsi": "Menyimpan nilai bawaan Auto Gather",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 2,
+   "fungsional_lulus": 2,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "30",
+   "metode": "POST",
+   "path": "/api/hardware/config/{section}/default",
+   "fungsi": "Mengembalikan satu bagian konfigurasi ke nilai bawaan",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 3,
+   "fungsional_lulus": 3,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "31",
+   "metode": "POST",
+   "path": "/api/hardware/room/admin_action",
+   "fungsi": "Tindakan admin terhadap sesi pengguna (kick, jadikan pilot, dll.)",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 3,
+   "fungsional_lulus": 3,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "32",
+   "metode": "POST",
+   "path": "/api/hardware/motor/move",
+   "fungsi": "Menggerakkan motor CNC (harus Pilot)",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 5,
+   "fungsional_lulus": 2,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "33",
+   "metode": "POST",
+   "path": "/api/hardware/motor/home",
+   "fungsi": "Homing motor CNC (harus Pilot)",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 1,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "penolakan saja"
+  },
+  {
+   "no": "34",
+   "metode": "POST",
+   "path": "/api/hardware/motor/unlock",
+   "fungsi": "Membuka kunci alarm GRBL (harus Pilot)",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 1,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "35",
+   "metode": "POST",
+   "path": "/api/hardware/motor/set-position",
+   "fungsi": "Menetapkan koordinat posisi motor saat ini",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "36",
+   "metode": "POST",
+   "path": "/api/hardware/edge/restart",
+   "fungsi": "Me-restart layanan Edge di Jetson",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "37",
+   "metode": "POST",
+   "path": "/api/hardware/camera/settings",
+   "fungsi": "Menerapkan pengaturan kamera (shutter, ISO)",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 2,
+   "fungsional_lulus": 2,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "38",
+   "metode": "POST",
+   "path": "/api/hardware/camera/flatfield",
+   "fungsi": "Kalibrasi flat-field atau dark-frame kamera",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 3,
+   "fungsional": 2,
+   "fungsional_lulus": 2,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "39",
+   "metode": "POST",
+   "path": "/api/hardware/cnc/settings",
+   "fungsi": "Menerapkan pengaturan CNC (feed rate, backlash, akselerasi)",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 2,
+   "fungsional_lulus": 2,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "40",
+   "metode": "POST",
+   "path": "/api/hardware/cnc/soft-limits",
+   "fungsi": "Mengatur batas gerak (soft limit) CNC",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 3,
+   "fungsional": 2,
+   "fungsional_lulus": 2,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "41",
+   "metode": "POST",
+   "path": "/api/hardware/scan/grid",
+   "fungsi": "Memulai grid scan otomatis (harus Pilot)",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "42",
+   "metode": "GET",
+   "path": "/api/hardware/scan/status",
+   "fungsi": "Mengambil status dan progres grid scan",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 1,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "43",
+   "metode": "POST",
+   "path": "/api/hardware/scan/cancel",
+   "fungsi": "Membatalkan grid scan",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 1,
+   "fungsional": 2,
+   "fungsional_lulus": 2,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "44",
+   "metode": "DELETE",
+   "path": "/api/hardware/scan/session/{session_id}",
+   "fungsi": "Menghapus hasil satu sesi scan",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 2,
+   "fungsional_lulus": 2,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "45",
+   "metode": "POST",
+   "path": "/api/hardware/scan/retake",
+   "fungsi": "Mengambil ulang (retake) satu tile",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 1,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "46",
+   "metode": "POST",
+   "path": "/api/hardware/stitch",
+   "fungsi": "Memulai stitching citra menjadi mosaik",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 1,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "47",
+   "metode": "GET",
+   "path": "/api/hardware/stitch/status",
+   "fungsi": "Mengambil status stitching",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 1,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "48",
+   "metode": "POST",
+   "path": "/api/hardware/stitch/place",
+   "fungsi": "Menempatkan tile hasil unggah ke grid stitching",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 1,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "49",
+   "metode": "POST",
+   "path": "/api/hardware/stitch/place-from-dataset",
+   "fungsi": "Menempatkan tile dari dataset ke grid stitching",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 1,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "50",
+   "metode": "POST",
+   "path": "/api/hardware/stitch/place-folder",
+   "fungsi": "Menempatkan seluruh isi satu folder dataset ke grid stitching",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 1,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "51",
+   "metode": "POST",
+   "path": "/api/hardware/bus/toggle",
+   "fungsi": "Mengaktifkan atau menonaktifkan hardware bus (fail-safe)",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 2,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "52",
+   "metode": "POST",
+   "path": "/api/analysis/upload",
+   "fungsi": "Mengunggah citra untuk dianalisis",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 1,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "53",
+   "metode": "POST",
+   "path": "/api/analysis/{tool_name}",
+   "fungsi": "Menjalankan alat analisis citra (colony-count, adaptive-thresh, contour, morphology, sobel, roi, calibrate, color-split)",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 2,
+   "fungsional": 8,
+   "fungsional_lulus": 8,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "54",
+   "metode": "GET",
+   "path": "/api/analysis/status",
+   "fungsi": "Mengambil status dan hasil analisis citra",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 1,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "55",
+   "metode": "POST",
+   "path": "/api/documentation/generate",
+   "fungsi": "Membuat laporan otomatis (WORD, EXCEL, atau PPT)",
+   "akses": "Login",
+   "newman_ok": 3,
+   "newman_tolak": 2,
+   "fungsional": 3,
+   "fungsional_lulus": 3,
+   "sumber": [
+    "Fungsional live",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "56",
+   "metode": "GET",
+   "path": "/api/logs",
+   "fungsi": "Mengambil riwayat log aktivitas",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 1,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "57",
+   "metode": "POST",
+   "path": "/api/logs",
+   "fungsi": "Mencatat log aktivitas",
+   "akses": "Login",
+   "newman_ok": 1,
+   "newman_tolak": 1,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "58",
+   "metode": "DELETE",
+   "path": "/api/logs",
+   "fungsi": "Menghapus seluruh log aktivitas",
+   "akses": "Admin",
+   "newman_ok": 0,
+   "newman_tolak": 2,
+   "fungsional": 1,
+   "fungsional_lulus": 1,
+   "sumber": [
+    "Fungsional lokal",
+    "Newman"
+   ],
+   "kategori": "fungsional"
+  },
+  {
+   "no": "59",
+   "metode": "WS",
+   "path": "/api/hardware/ws",
+   "fungsi": "WebSocket Jetson: telemetri, perintah hardware, video, scan, stitching, analisis (token edge di ?device_token=)",
+   "akses": "Token Edge",
+   "newman_ok": 0,
+   "newman_tolak": 0,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [],
+   "kategori": "WebSocket (ws_qos, t03, t04, t07, uji fungsional)"
+  },
+  {
+   "no": "60",
+   "metode": "WS",
+   "path": "/api/hardware/client/ws",
+   "fungsi": "WebSocket browser: telemetri, video, status room, dan perintah Pilot (JWT di ?token=)",
+   "akses": "Login",
+   "newman_ok": 0,
+   "newman_tolak": 0,
+   "fungsional": 0,
+   "fungsional_lulus": 0,
+   "sumber": [],
+   "kategori": "WebSocket (ws_qos, t03, t04, t07, uji fungsional)"
+  }
+ ],
+ "tidak_terpetakan": []
+}

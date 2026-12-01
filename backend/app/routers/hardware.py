@@ -790,6 +790,8 @@ async def stitch_images(payload: StitchPayload, user: models.User = Depends(get_
     scan, supaya tidak kena batas waktu proxy untuk mosaik besar."""
     if not hardware_bus_enabled:
         raise HTTPException(status_code=503, detail="Hardware bus sedang nonaktif.")
+    # Stitching memakai GPU Jetson bersama: sama seperti scan, hanya Pilot (atau Admin).
+    ensure_pilot(user)
 
     model = (payload.model or "sp_lg_tensorrt").lower()
     if model not in STITCH_MODELS:

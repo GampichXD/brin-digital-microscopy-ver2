@@ -1,0 +1,52 @@
+........................................................................ [ 30%]
+........................................................................ [ 61%]
+........................................................................ [ 91%]
+...................                                                      [100%]
+=============================== warnings summary ===============================
+venv/lib/python3.10/site-packages/pydantic/_internal/_config.py:334
+  /home/brin-microscope/Documents/Tugas-Akhir/Software/backend/venv/lib/python3.10/site-packages/pydantic/_internal/_config.py:334: UserWarning: Valid config keys have changed in V2:
+  * 'orm_mode' has been renamed to 'from_attributes'
+    warnings.warn(message, UserWarning)
+
+tests/integration/test_api.py::test_feature_E06_fallback_lokal_ditandai_source
+  /home/brin-microscope/Documents/Tugas-Akhir/Software/backend/app/services/cv_service.py:36: RuntimeWarning: invalid value encountered in divide
+    magnitude = np.clip(magnitude / magnitude.max() * 255, 0, 255).astype(np.uint8)
+
+tests/integration/test_api.py::test_feature_E06_fallback_lokal_ditandai_source
+  /home/brin-microscope/Documents/Tugas-Akhir/Software/backend/app/services/cv_service.py:36: RuntimeWarning: invalid value encountered in cast
+    magnitude = np.clip(magnitude / magnitude.max() * 255, 0, 255).astype(np.uint8)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/brin-microscope/Documents/Tugas-Akhir/Software/qa/hasil_2026-11-26/pytest_backend.xml -
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.10.12-final-0 _______________
+
+Name                            Stmts   Miss Branch BrPart  Cover
+-----------------------------------------------------------------
+app/database.py                    15      1      2      1    88%
+app/hardware/__init__.py            0      0      0      0   100%
+app/hardware/camera_driver.py      17      5      2      0    63%
+app/hardware/motor_driver.py       41     15      6      1    62%
+app/main.py                        39     11      4      1    67%
+app/models.py                      27      0      0      0   100%
+app/redis_mock.py                  55      4     16      3    90%
+app/routers/analysis.py           129     27     36      9    77%
+app/routers/auth.py                84      6     16      4    90%
+app/routers/dataset.py            328     87    104     20    71%
+app/routers/documentation.py      451     53    124     28    86%
+app/routers/hardware.py          1109    326    410     60    67%
+app/routers/logs.py                27      5      0      0    81%
+app/schemas.py                    155      0      0      0   100%
+app/services/auth_service.py       26      3      4      1    80%
+app/services/client_outbox.py      31      0      8      0   100%
+app/services/cv_bus.py             12      5      4      0    44%
+app/services/cv_service.py         86     44     34      9    46%
+app/services/deps.py               50      0     14      0   100%
+app/services/presence.py           22      1      6      3    86%
+app/services/safe_path.py          12      0      4      0   100%
+app/services/scan_planner.py       23      0      6      0   100%
+-----------------------------------------------------------------
+TOTAL                            2739    593    800    140    75%
+Coverage HTML written to dir ../qa/hasil_2026-11-26/coverage_backend
+Coverage XML written to file ../qa/hasil_2026-11-26/coverage_backend.xml
+235 passed, 3 warnings in 71.53s (0:01:11)

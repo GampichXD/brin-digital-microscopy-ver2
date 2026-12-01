@@ -1,0 +1,58 @@
+{
+ "waktu": "2026-11-26T10:10:38",
+ "base": "backend lokal",
+ "hasil": [
+  {
+   "no": 1,
+   "kelompok": "Penyimpanan",
+   "metode": "GET",
+   "endpoint": "/api/dataset/storage/export",
+   "skenario": "Unduh cadangan seluruh dataset (2 folder × 3 gambar)",
+   "harapan": "200; zip berisi 6 gambar dari 2 folder, zip sementara di server dihapus setelah terkirim",
+   "hasil": "200; zip 13 entri (6 gambar), zip sementara terhapus",
+   "status_http": 200,
+   "waktu_ms": 25.8,
+   "lulus": true,
+   "catatan": "Backend lokal (SQLite sementara, Redis tiruan), bukan situs live"
+  },
+  {
+   "no": 2,
+   "kelompok": "Penyimpanan",
+   "metode": "DELETE",
+   "endpoint": "/api/dataset/storage/purge-cache",
+   "skenario": "Bersihkan cache (upload dan _temp_)",
+   "harapan": "200; berkas cache dan _temp_ hilang, 6 gambar dataset dan 2 folder tetap ada",
+   "hasil": "200; cache hilang, dataset utuh, 2 folder",
+   "status_http": 200,
+   "waktu_ms": 25.7,
+   "lulus": true,
+   "catatan": "Backend lokal (SQLite sementara, Redis tiruan), bukan situs live"
+  },
+  {
+   "no": 3,
+   "kelompok": "Log",
+   "metode": "DELETE",
+   "endpoint": "/api/logs",
+   "skenario": "Hapus seluruh log (5 entri)",
+   "harapan": "200; GET /api/logs kosong",
+   "hasil": "200; 5 log berhasil dihapus.; sisa 0 log",
+   "status_http": 200,
+   "waktu_ms": 40.3,
+   "lulus": true,
+   "catatan": "Backend lokal (SQLite sementara, Redis tiruan), bukan situs live"
+  },
+  {
+   "no": 4,
+   "kelompok": "Penyimpanan",
+   "metode": "DELETE",
+   "endpoint": "/api/dataset/storage/purge-all",
+   "skenario": "Hapus seluruh dataset",
+   "harapan": "200; folder dataset di disk dan daftar folder di database kosong; akun tetap bisa login",
+   "hasil": "200; 0 folder di disk, 0 di database, login admin masih bisa",
+   "status_http": 200,
+   "waktu_ms": 451.7,
+   "lulus": true,
+   "catatan": "Backend lokal (SQLite sementara, Redis tiruan), bukan situs live"
+  }
+ ]
+}

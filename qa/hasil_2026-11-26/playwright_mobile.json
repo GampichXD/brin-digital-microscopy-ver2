@@ -1,0 +1,1311 @@
+{
+  "config": {
+    "argv": [
+      "/home/brin-microscope/.nvm/versions/node/v24.18.0/bin/node",
+      "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/node_modules/.bin/playwright",
+      "test",
+      "--project=Mobile Chrome",
+      "--reporter=line,json,html"
+    ],
+    "configFile": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/playwright.config.ts",
+    "rootDir": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Mobile Chrome",
+        "name": "Mobile Chrome",
+        "testDir": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ],
+      [
+        "html"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "microscope.spec.ts",
+      "file": "microscope.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Autentikasi",
+          "file": "microscope.spec.ts",
+          "line": 44,
+          "column": 6,
+          "specs": [
+            {
+              "title": "login gagal dengan kredensial salah menampilkan pesan error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1626,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:14:11.140Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-a280daad0c6f974b4989",
+              "file": "microscope.spec.ts",
+              "line": 45,
+              "column": 3
+            },
+            {
+              "title": "registrasi operator baru lalu login berhasil masuk ke dashboard",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3025,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:14:13.040Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-c99fd3bc4970dd0c448c",
+              "file": "microscope.spec.ts",
+              "line": 55,
+              "column": 3
+            },
+            {
+              "title": "logout mengembalikan pengguna ke halaman autentikasi",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60754,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/e2e/microscope.spec.ts",
+                            "column": 52,
+                            "line": 66
+                          },
+                          "message": "Error: locator.click: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('Keluar dari Instrumen')\u001b[22m\n\u001b[2m    - locator resolved to <button title=\"Keluar dari Instrumen\" aria-label=\"Keluar dari Instrumen\" class=\"p-2 bg-red-600/10 border border-red-500/30 text-red-500 hover:bg-red-600 hover:text-white rounded-lg transition-all active:scale-95 shadow-md\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    111 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m        - element is not visible\u001b[22m\n\u001b[2m      - retrying click action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n\n\n  64 |     await expect(page.getByText('Kendali Motor')).toBeVisible({ timeout: 15000 });\n  65 |\n> 66 |     await page.getByTitle('Keluar dari Instrumen').click();\n     |                                                    ^\n  67 |     await expect(page.getByPlaceholder('Masukkan username...')).toBeVisible({ timeout: 10000 });\n  68 |   });\n  69 | });\n    at /home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/e2e/microscope.spec.ts:66:52"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:14:16.091Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/test-results/microscope-Autentikasi-log-be20f-guna-ke-halaman-autentikasi-Mobile-Chrome/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/test-results/microscope-Autentikasi-log-be20f-guna-ke-halaman-autentikasi-Mobile-Chrome/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/test-results/microscope-Autentikasi-log-be20f-guna-ke-halaman-autentikasi-Mobile-Chrome/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-3acc25cfa44eef19d713",
+              "file": "microscope.spec.ts",
+              "line": 61,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Notifikasi",
+          "file": "microscope.spec.ts",
+          "line": 71,
+          "column": 6,
+          "specs": [
+            {
+              "title": "submit form kosong menampilkan toast peringatan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1246,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:15:18.060Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-1835f365e803e8aabd32",
+              "file": "microscope.spec.ts",
+              "line": 74,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Konfigurasi Sistem (RBAC)",
+          "file": "microscope.spec.ts",
+          "line": 83,
+          "column": 6,
+          "specs": [
+            {
+              "title": "operator biasa tidak melihat tab Admin Control",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3418,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:15:19.505Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-6cf728712e136386d098",
+              "file": "microscope.spec.ts",
+              "line": 84,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Kontrol Aktuator",
+          "file": "microscope.spec.ts",
+          "line": 94,
+          "column": 6,
+          "specs": [
+            {
+              "title": "panel Kendali Motor menampilkan kontrol D-pad dan tombol unlock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3033,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:15:22.945Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-703da362358a1704f1bd",
+              "file": "microscope.spec.ts",
+              "line": 95,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Kelola Dataset",
+          "file": "microscope.spec.ts",
+          "line": 145,
+          "column": 6,
+          "specs": [
+            {
+              "title": "membuat folder dataset baru lewat UI dan muncul di daftar",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7687,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:15:26.001Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-252a9faded0b526b1ff2",
+              "file": "microscope.spec.ts",
+              "line": 146,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Kelola Operator (RBAC) - Admin",
+          "file": "microscope.spec.ts",
+          "line": 170,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Admin melihat daftar operator dan dapat mereset password operator lain",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7532,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:15:33.720Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-e7a2fbe83485f98f7559",
+              "file": "microscope.spec.ts",
+              "line": 171,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Konfigurasi Hardware Bus - Admin",
+          "file": "microscope.spec.ts",
+          "line": 195,
+          "column": 6,
+          "specs": [
+            {
+              "title": "toggle Power Bus dari UI benar-benar mengubah state di backend",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6468,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:15:41.283Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-370b421ed84631c36503",
+              "file": "microscope.spec.ts",
+              "line": 196,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Lihat Log Aktivitas",
+          "file": "microscope.spec.ts",
+          "line": 221,
+          "column": 6,
+          "specs": [
+            {
+              "title": "tabel log aktivitas tampil dan dapat dicari",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3652,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:15:47.778Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-4b8581531a3d9e7bbf53",
+              "file": "microscope.spec.ts",
+              "line": 222,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Registrasi Operator",
+          "file": "microscope.spec.ts",
+          "line": 236,
+          "column": 6,
+          "specs": [
+            {
+              "title": "konfirmasi password tidak cocok menampilkan peringatan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1194,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:15:51.472Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-fdf2da89d7a66ed0adca",
+              "file": "microscope.spec.ts",
+              "line": 237,
+              "column": 3
+            },
+            {
+              "title": "username yang sudah terdaftar menampilkan pesan error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2051,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:15:52.695Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-06a643c036f629efbe64",
+              "file": "microscope.spec.ts",
+              "line": 247,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Ubah Password Sendiri",
+          "file": "microscope.spec.ts",
+          "line": 270,
+          "column": 6,
+          "specs": [
+            {
+              "title": "operator dapat mengubah password akun miliknya sendiri",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8232,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:15:54.774Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-1cb1fa9d7d4cb8e51a40",
+              "file": "microscope.spec.ts",
+              "line": 271,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Konfigurasi & Pemeliharaan Edge Device - Admin",
+          "file": "microscope.spec.ts",
+          "line": 291,
+          "column": 6,
+          "specs": [
+            {
+              "title": "restart layanan Edge ditolak dengan jelas saat Jetson offline",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6557,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:16:03.031Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-1b8238bce42d80a3bdcc",
+              "file": "microscope.spec.ts",
+              "line": 292,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Buat Laporan Otomatis",
+          "file": "microscope.spec.ts",
+          "line": 311,
+          "column": 6,
+          "specs": [
+            {
+              "title": "memilih folder dan membuat laporan Word tidak menampilkan error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5669,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:16:09.620Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-08de1299b1fd26da153b",
+              "file": "microscope.spec.ts",
+              "line": 312,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Pantau Streaming & Telemetri",
+          "file": "microscope.spec.ts",
+          "line": 335,
+          "column": 6,
+          "specs": [
+            {
+              "title": "status Edge Device dan statistik RAM/ROM tampil di header",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2976,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:16:15.314Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-47e4300f3e05392c1336",
+              "file": "microscope.spec.ts",
+              "line": 336,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Kendali Motor - Go-To Coordinate",
+          "file": "microscope.spec.ts",
+          "line": 347,
+          "column": 6,
+          "specs": [
+            {
+              "title": "mengirim koordinat tujuan lewat mode manual tidak menimbulkan error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4131,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:16:18.308Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-dee7a4af629ff3bb0311",
+              "file": "microscope.spec.ts",
+              "line": 348,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Atur Parameter Kamera & CNC",
+          "file": "microscope.spec.ts",
+          "line": 364,
+          "column": 6,
+          "specs": [
+            {
+              "title": "menerapkan pengaturan CNC (feed rate/backlash/dll) dari panel Live Stream",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7922,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:16:22.463Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-64cc7b41ef3ee0bcb3a7",
+              "file": "microscope.spec.ts",
+              "line": 365,
+              "column": 3
+            },
+            {
+              "title": "operator tidak bisa menerapkan setelan CNC",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2973,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:16:30.418Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-a18fc45483c8818d1f5c",
+              "file": "microscope.spec.ts",
+              "line": 381,
+              "column": 3
+            },
+            {
+              "title": "menerapkan pengaturan kamera (shutter/ISO) dari panel Live Stream",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4482,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:16:33.423Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-2a3a8c94edd0946fda42",
+              "file": "microscope.spec.ts",
+              "line": 388,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Kelola Penyimpanan & Sinkronisasi - Admin",
+          "file": "microscope.spec.ts",
+          "line": 399,
+          "column": 6,
+          "specs": [
+            {
+              "title": "panel Storage Management tampil dengan info kapasitas",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4902,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:16:37.937Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-ed9b50db192ff3e48961",
+              "file": "microscope.spec.ts",
+              "line": 400,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Konfigurasi & Pemeliharaan Edge Device - Admin (Vision AI & CNC)",
+          "file": "microscope.spec.ts",
+          "line": 412,
+          "column": 6,
+          "specs": [
+            {
+              "title": "panel Vision AI Inference dan CNC & GRBL Maintenance tampil untuk Admin",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5624,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:16:42.868Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-d4ddadf8094784bcae52",
+              "file": "microscope.spec.ts",
+              "line": 413,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Konfigurasi Sistem (RBAC) - Cakupan Tab Operator",
+          "file": "microscope.spec.ts",
+          "line": 427,
+          "column": 6,
+          "specs": [
+            {
+              "title": "operator melihat seluruh 5 tab non-admin secara lengkap",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4289,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:16:48.519Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-5d01e76491c1926cfc74",
+              "file": "microscope.spec.ts",
+              "line": 428,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Kendali Motor - Jalankan Grid Scan Otomatis",
+          "file": "microscope.spec.ts",
+          "line": 445,
+          "column": 6,
+          "specs": [
+            {
+              "title": "AUTO GATHER menjalankan grid scan sampai selesai dan melaporkan gagal kalau tidak ada gambar (Edge offline)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12926,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:16:52.830Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-f98ec666c8c4f039e091",
+              "file": "microscope.spec.ts",
+              "line": 446,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Kelola Hasil Pindai - Gabungkan Citra (Tile Stitching)",
+          "file": "microscope.spec.ts",
+          "line": 473,
+          "column": 6,
+          "specs": [
+            {
+              "title": "stitching terkunci kalau grid scan tidak menghasilkan citra (Edge offline)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 24247,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /TILE STITCHING/i })\nExpected: disabled\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeDisabled\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /TILE STITCHING/i })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /TILE STITCHING/i })\nExpected: disabled\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeDisabled\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /TILE STITCHING/i })\u001b[22m\n\n    at /home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/e2e/microscope.spec.ts:490:73",
+                        "location": {
+                          "file": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/e2e/microscope.spec.ts",
+                          "column": 73,
+                          "line": 490
+                        },
+                        "snippet": "  488 |     // Edge offline -> tidak ada citra asli yang tiba (gambar pengganti sudah dihapus),\n  489 |     // jadi stitching harus terkunci, bukan berjalan di atas tile kosong.\n> 490 |     await expect(page.getByRole('button', { name: /TILE STITCHING/i })).toBeDisabled({ timeout: 10000 });\n      |                                                                         ^\n  491 |     await page.getByRole('button', { name: 'BATAL' }).click();\n  492 |   });\n  493 | });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/e2e/microscope.spec.ts",
+                            "column": 73,
+                            "line": 490
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /TILE STITCHING/i })\nExpected: disabled\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeDisabled\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /TILE STITCHING/i })\u001b[22m\n\n\n  488 |     // Edge offline -> tidak ada citra asli yang tiba (gambar pengganti sudah dihapus),\n  489 |     // jadi stitching harus terkunci, bukan berjalan di atas tile kosong.\n> 490 |     await expect(page.getByRole('button', { name: /TILE STITCHING/i })).toBeDisabled({ timeout: 10000 });\n      |                                                                         ^\n  491 |     await page.getByRole('button', { name: 'BATAL' }).click();\n  492 |   });\n  493 | });\n    at /home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/e2e/microscope.spec.ts:490:73"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:17:05.779Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/test-results/microscope-Kelola-Hasil-Pi-be589-asilkan-citra-Edge-offline--Mobile-Chrome/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/test-results/microscope-Kelola-Hasil-Pi-be589-asilkan-citra-Edge-offline--Mobile-Chrome/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/test-results/microscope-Kelola-Hasil-Pi-be589-asilkan-citra-Edge-offline--Mobile-Chrome/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/e2e/microscope.spec.ts",
+                        "column": 73,
+                        "line": 490
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-04d2234e932515a1b477",
+              "file": "microscope.spec.ts",
+              "line": 474,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Jalankan Analisis Citra",
+          "file": "microscope.spec.ts",
+          "line": 495,
+          "column": 6,
+          "specs": [
+            {
+              "title": "unggah citra lalu terapkan tool Adaptive Thresholding (fallback OpenCV server saat Edge offline)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6158,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:17:31.497Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-a17eb4ef8445e3b8c076",
+              "file": "microscope.spec.ts",
+              "line": 496,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Kelola Sesi Pemindaian Aktif",
+          "file": "microscope.spec.ts",
+          "line": 519,
+          "column": 6,
+          "specs": [
+            {
+              "title": "operator dapat memantau progres dan membatalkan grid scan yang sedang berjalan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9782,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:17:37.849Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-a222b0c8df7a19f7aa8c",
+              "file": "microscope.spec.ts",
+              "line": 520,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Panduan Pengguna Baru",
+          "file": "microscope.spec.ts",
+          "line": 545,
+          "column": 6,
+          "specs": [
+            {
+              "title": "panduan dibuka dari tombol ? dan bisa dijalankan sampai selesai",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chrome",
+                  "projectName": "Mobile Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8792,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T03:17:47.659Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffcf3371cb0c3f705145-30f210c8aee75c281709",
+              "file": "microscope.spec.ts",
+              "line": 546,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-26T03:14:10.203Z",
+    "duration": 226416.146,
+    "expected": 26,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

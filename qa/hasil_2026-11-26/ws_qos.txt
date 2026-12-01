@@ -1,0 +1,5 @@
+Telemetri: 15.00 Hz (target 5)
+Jitter: p50=52.4 ms, p95=146.5 ms, stdev=69.1 ms
+FPS: 14.74
+Terputus: 0 kali
+Data: qa/hasil_2026-11-26/ws_qos.csv

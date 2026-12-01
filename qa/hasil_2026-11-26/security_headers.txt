@@ -1,0 +1,21 @@
+== https://e-eye.cloud/
+HTTP/2 200 
+server: cloudflare
+cache-control: no-cache
+strict-transport-security: max-age=15552000
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+== https://e-eye.cloud/api/version
+HTTP/2 405 
+server: cloudflare
+strict-transport-security: max-age=15552000
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+== http://e-eye.cloud/
+HTTP/1.1 301 Moved Permanently
+Location: https://e-eye.cloud/
+Server: cloudflare

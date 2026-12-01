@@ -502,6 +502,26 @@ def test_feature_G12b_stitch_mencatat_pemilik():
     assert client.get("/api/hardware/stitch/status").json()["owner"] == "uji_admin"
 
 
+def test_feature_G12c_stitch_hanya_pilot_atau_admin():
+    """G12c: Stitching memakai GPU Jetson bersama, jadi Spectator ditolak (409) seperti grid scan.
+    Pilot dan Admin tetap boleh."""
+    from app.routers import hardware
+    rm = hardware.room_manager
+    saved = rm.pilot
+    try:
+        rm.pilot = {"username": "pilot_lain", "cid": "cid-pilot", "ws": None}
+        penonton = TestClient(app)
+        penonton.headers.update(auth(token_for(f"penonton_{uuid.uuid4().hex[:6]}", "OPERATOR")))
+        body = {"images": [], "tiles": [], "session": "pytest-g12c"}
+        assert penonton.post("/api/hardware/stitch", json=body).status_code == 409
+        pilot = TestClient(app)
+        pilot.headers.update(auth(token_for("pilot_lain", "OPERATOR")))
+        assert pilot.post("/api/hardware/stitch", json=body).status_code == 200
+        assert client.post("/api/hardware/stitch", json=body).status_code == 200  # Admin
+    finally:
+        rm.pilot = saved
+
+
 def test_feature_G14_cnc_parsial_tidak_menimpa_nilai_lain():
     """G14: Mengubah feed rate saja (slider Admin Control) tidak menimpa backlash, akselerasi,
     dan waktu tunggu yang diatur di Live Stream."""

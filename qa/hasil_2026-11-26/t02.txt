@@ -1,0 +1,316 @@
+[CORE MOTOR] Memuat koordinat terakhir dari JSON: {'X': 17.0, 'Y': 25.0, 'Z': -3.0}
+[CORE MOTOR] Terdeteksi port serial Linux Jetson: /dev/ttyUSB0
+[CORE MOTOR] Membuka sirkuit komunikasi serial ke /dev/ttyUSB0...
+[CORE MOTOR SERIAL] Kirim: G92 X17.0 Y25.0 Z-3.0 | Respon: ok
+[CORE MOTOR SERIAL] Kirim: $$ | Respon: $0=10 (step pulse, usec) | $1=254 (step idle delay, msec) | $2=0 (step port invert mask:00000000) | $3=7 (dir port invert mask:00000111) | $4=0 (step enable invert, bool) | $5=0 (limit pins invert, bool) | $6=0 (probe pin invert, bool) | $10=3 (status report mask:00000011) | $11=0.010 (junction deviation, mm) | $12=0.002 (arc tolerance, mm) | $13=0 (report inches, bool) | $20=0 (soft limits, bool) | $21=0 (hard limits, bool) | $22=0 (homing cycle, bool) | $23=0 (homing dir invert mask:00000000) | $24=25.000 (homing feed, mm/min) | $25=500.000 (homing seek, mm/min) | $26=250 (homing debounce, msec) | $27=1.000 (homing pull-off, mm) | $100=800.000 (x, step/mm) | $101=800.000 (y, step/mm) | $102=800.000 (z, step/mm) | $110=250.000 (x max rate, mm/min) | $111=250.000 (y max rate, mm/min) | $112=250.000 (z max rate, mm/min) | $120=10.000 (x accel, mm/sec^2) | $121=10.000 (y accel, mm/sec^2) | $122=10.000 (z accel, mm/sec^2) | $130=200.000 (x max travel, mm) | $131=200.000 (y max travel, mm) | $132=200.000 (z max travel, mm) | ok
+[CORE MOTOR] GRBL $102 = 800.0 step/unit
+[CORE MOTOR WARNING] $102=800.0, seharusnya 1.0. Satuan Z 'stp' di web tidak lagi berarti 1 step.
+[CORE MOTOR SUCCESS] Mesin CNC berhasil terhubung penuh secara fisik.
+[CORE MOTOR SERIAL] Kirim: $X | Respon: ok
+[CORE MOTOR SERIAL] Kirim: G91 | Respon: ok
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X0.050 F250 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G1 X-0.050 F250 | Respon: <Idle,MPos:0.050,0.000,0.000,WPos:17.050,25.000,-3.000> | ok
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR] Berhasil menyimpan koordinat ke: /home/brin-microscope/Documents/Tugas-Akhir/Hardware/Devices/motor_position.json
+[CORE MOTOR SERIAL] Kirim: G90 | Respon: <Idle,MPos:0.000,0.000,0.000,WPos:17.000,25.000,-3.000> | ok
+[CORE MOTOR] Sirkuit serial perangkat dibebaskan murni.
+100 perintah: p50=7.13 ms, p95=7.64 ms

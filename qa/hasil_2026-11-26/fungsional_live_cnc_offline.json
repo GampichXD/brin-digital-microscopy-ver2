@@ -1,0 +1,141 @@
+{
+ "waktu": "2026-11-26T10:23:24",
+ "base": "https://e-eye.cloud",
+ "titik_awal": {
+  "X": 17.0,
+  "Y": 25.0,
+  "Z": -3.0
+ },
+ "hasil": [
+  {
+   "no": 1,
+   "kelompok": "Kendali motor",
+   "metode": "POST",
+   "endpoint": "/api/hardware/motor/unlock",
+   "skenario": "Buka kunci alarm GRBL ($X) sebagai Pilot",
+   "harapan": "200 SUCCESS; status GRBL tetap Idle (bukan Alarm)",
+   "hasil": "409 None, status GRBL Offline",
+   "status_http": 409,
+   "waktu_ms": 110.4,
+   "lulus": false,
+   "catatan": ""
+  },
+  {
+   "no": 2,
+   "kelompok": "Kendali motor",
+   "metode": "POST",
+   "endpoint": "/api/hardware/motor/move",
+   "skenario": "Jog sumbu X +0.5 mm, F250",
+   "harapan": "200; posisi X berubah +0.5 mm (±0,01 mm)",
+   "hasil": "409; posisi X berubah +0.000 mm",
+   "status_http": 409,
+   "waktu_ms": 67.5,
+   "lulus": false,
+   "catatan": ""
+  },
+  {
+   "no": 3,
+   "kelompok": "Kendali motor",
+   "metode": "POST",
+   "endpoint": "/api/hardware/motor/move",
+   "skenario": "Jog sumbu X -0.5 mm, F250",
+   "harapan": "200; posisi X berubah -0.5 mm (±0,01 mm)",
+   "hasil": "409; posisi X berubah +0.000 mm",
+   "status_http": 409,
+   "waktu_ms": 95.1,
+   "lulus": false,
+   "catatan": ""
+  },
+  {
+   "no": 4,
+   "kelompok": "Kendali motor",
+   "metode": "POST",
+   "endpoint": "/api/hardware/motor/move",
+   "skenario": "Jog sumbu Y +0.5 mm, F250",
+   "harapan": "200; posisi Y berubah +0.5 mm (±0,01 mm)",
+   "hasil": "409; posisi Y berubah +0.000 mm",
+   "status_http": 409,
+   "waktu_ms": 110.0,
+   "lulus": false,
+   "catatan": ""
+  },
+  {
+   "no": 5,
+   "kelompok": "Kendali motor",
+   "metode": "POST",
+   "endpoint": "/api/hardware/motor/move",
+   "skenario": "Jog sumbu Y -0.5 mm, F250",
+   "harapan": "200; posisi Y berubah -0.5 mm (±0,01 mm)",
+   "hasil": "409; posisi Y berubah +0.000 mm",
+   "status_http": 409,
+   "waktu_ms": 125.3,
+   "lulus": false,
+   "catatan": ""
+  },
+  {
+   "no": 6,
+   "kelompok": "Kendali motor",
+   "metode": "POST",
+   "endpoint": "/api/hardware/motor/move",
+   "skenario": "Sumbu tidak dikenal (A)",
+   "harapan": "400, motor tidak bergerak",
+   "hasil": "400; motor diam",
+   "status_http": 400,
+   "waktu_ms": 159.1,
+   "lulus": true,
+   "catatan": ""
+  },
+  {
+   "no": 7,
+   "kelompok": "Kendali motor",
+   "metode": "POST",
+   "endpoint": "/api/hardware/motor/set-position",
+   "skenario": "Tulis ulang koordinat kerja dengan koordinat saat ini (G92)",
+   "harapan": "200; koordinat di telemetri tidak berubah (±0,01 mm), motor tidak bergerak",
+   "hasil": "200; sebelum X17.000 Y25.000, sesudah X17.000 Y25.000",
+   "status_http": 200,
+   "waktu_ms": 397.3,
+   "lulus": true,
+   "catatan": ""
+  },
+  {
+   "no": 8,
+   "kelompok": "Kendali motor",
+   "metode": "POST",
+   "endpoint": "/api/hardware/motor/home",
+   "skenario": "Homing ($H)",
+   "harapan": "Motor kembali ke titik home",
+   "hasil": "Tidak dijalankan",
+   "status_http": null,
+   "waktu_ms": null,
+   "lulus": null,
+   "catatan": "Sengaja tidak dijalankan: mesin tanpa limit switch homing; homing dilarang selama uji"
+  },
+  {
+   "no": 9,
+   "kelompok": "Pemulihan",
+   "metode": "GET",
+   "endpoint": "/api/hardware/config",
+   "skenario": "Bandingkan konfigurasi akhir dengan sebelum uji",
+   "harapan": "Semua kunci konfigurasi (selain catatan login terakhir) sama dengan semula",
+   "hasil": "sama dengan semula",
+   "status_http": 200,
+   "waktu_ms": null,
+   "lulus": true,
+   "catatan": ""
+  },
+  {
+   "no": 10,
+   "kelompok": "Pemulihan",
+   "metode": "WS",
+   "endpoint": "MOVE_MOTOR",
+   "skenario": "Kembalikan motor ke titik awal uji",
+   "harapan": "Motor Idle di X17.000 Y25.000 (±0,01 mm)",
+   "hasil": "X17.000 Y25.000 Z-3.000, status Offline",
+   "status_http": null,
+   "waktu_ms": null,
+   "lulus": false,
+   "catatan": ""
+  }
+ ]
+}

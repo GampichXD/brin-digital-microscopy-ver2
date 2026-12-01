@@ -1,0 +1,32 @@
+
+Running 28 tests using 1 worker
+
+[1/28] [chromium] › e2e/microscope.spec.ts:45:3 › Autentikasi › login gagal dengan kredensial salah menampilkan pesan error
+[2/28] [chromium] › e2e/microscope.spec.ts:55:3 › Autentikasi › registrasi operator baru lalu login berhasil masuk ke dashboard
+[3/28] [chromium] › e2e/microscope.spec.ts:61:3 › Autentikasi › logout mengembalikan pengguna ke halaman autentikasi
+[4/28] [chromium] › e2e/microscope.spec.ts:74:3 › Notifikasi › submit form kosong menampilkan toast peringatan
+[5/28] [chromium] › e2e/microscope.spec.ts:84:3 › Konfigurasi Sistem (RBAC) › operator biasa tidak melihat tab Admin Control
+[6/28] [chromium] › e2e/microscope.spec.ts:95:3 › Kontrol Aktuator › panel Kendali Motor menampilkan kontrol D-pad dan tombol unlock
+[7/28] [chromium] › e2e/microscope.spec.ts:146:3 › Kelola Dataset › membuat folder dataset baru lewat UI dan muncul di daftar
+[8/28] [chromium] › e2e/microscope.spec.ts:171:3 › Kelola Operator (RBAC) - Admin › Admin melihat daftar operator dan dapat mereset password operator lain
+[9/28] [chromium] › e2e/microscope.spec.ts:196:3 › Konfigurasi Hardware Bus - Admin › toggle Power Bus dari UI benar-benar mengubah state di backend
+[10/28] [chromium] › e2e/microscope.spec.ts:222:3 › Lihat Log Aktivitas › tabel log aktivitas tampil dan dapat dicari
+[11/28] [chromium] › e2e/microscope.spec.ts:237:3 › Registrasi Operator › konfirmasi password tidak cocok menampilkan peringatan
+[12/28] [chromium] › e2e/microscope.spec.ts:247:3 › Registrasi Operator › username yang sudah terdaftar menampilkan pesan error
+[13/28] [chromium] › e2e/microscope.spec.ts:271:3 › Ubah Password Sendiri › operator dapat mengubah password akun miliknya sendiri
+[14/28] [chromium] › e2e/microscope.spec.ts:292:3 › Konfigurasi & Pemeliharaan Edge Device - Admin › restart layanan Edge ditolak dengan jelas saat Jetson offline
+[15/28] [chromium] › e2e/microscope.spec.ts:312:3 › Buat Laporan Otomatis › memilih folder dan membuat laporan Word tidak menampilkan error
+[16/28] [chromium] › e2e/microscope.spec.ts:336:3 › Pantau Streaming & Telemetri › status Edge Device dan statistik RAM/ROM tampil di header
+[17/28] [chromium] › e2e/microscope.spec.ts:348:3 › Kendali Motor - Go-To Coordinate › mengirim koordinat tujuan lewat mode manual tidak menimbulkan error
+[18/28] [chromium] › e2e/microscope.spec.ts:365:3 › Atur Parameter Kamera & CNC › menerapkan pengaturan CNC (feed rate/backlash/dll) dari panel Live Stream
+[19/28] [chromium] › e2e/microscope.spec.ts:381:3 › Atur Parameter Kamera & CNC › operator tidak bisa menerapkan setelan CNC
+[20/28] [chromium] › e2e/microscope.spec.ts:388:3 › Atur Parameter Kamera & CNC › menerapkan pengaturan kamera (shutter/ISO) dari panel Live Stream
+[21/28] [chromium] › e2e/microscope.spec.ts:400:3 › Kelola Penyimpanan & Sinkronisasi - Admin › panel Storage Management tampil dengan info kapasitas
+[22/28] [chromium] › e2e/microscope.spec.ts:413:3 › Konfigurasi & Pemeliharaan Edge Device - Admin (Vision AI & CNC) › panel Vision AI Inference dan CNC & GRBL Maintenance tampil untuk Admin
+[23/28] [chromium] › e2e/microscope.spec.ts:428:3 › Konfigurasi Sistem (RBAC) - Cakupan Tab Operator › operator melihat seluruh 5 tab non-admin secara lengkap
+[24/28] [chromium] › e2e/microscope.spec.ts:446:3 › Kendali Motor - Jalankan Grid Scan Otomatis › AUTO GATHER menjalankan grid scan sampai selesai dan melaporkan gagal kalau tidak ada gambar (Edge offline)
+[25/28] [chromium] › e2e/microscope.spec.ts:474:3 › Kelola Hasil Pindai - Gabungkan Citra (Tile Stitching) › stitching terkunci kalau grid scan tidak menghasilkan citra (Edge offline)
+[26/28] [chromium] › e2e/microscope.spec.ts:496:3 › Jalankan Analisis Citra › unggah citra lalu terapkan tool Adaptive Thresholding (fallback OpenCV server saat Edge offline)
+[27/28] [chromium] › e2e/microscope.spec.ts:520:3 › Kelola Sesi Pemindaian Aktif › operator dapat memantau progres dan membatalkan grid scan yang sedang berjalan
+[28/28] [chromium] › e2e/microscope.spec.ts:546:3 › Panduan Pengguna Baru › panduan dibuka dari tombol ? dan bisa dijalankan sampai selesai
+  28 passed (2.6m)

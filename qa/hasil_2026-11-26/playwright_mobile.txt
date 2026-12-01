@@ -1,0 +1,120 @@
+
+Running 28 tests using 1 worker
+
+[1/28] [Mobile Chrome] › e2e/microscope.spec.ts:45:3 › Autentikasi › login gagal dengan kredensial salah menampilkan pesan error
+[2/28] [Mobile Chrome] › e2e/microscope.spec.ts:55:3 › Autentikasi › registrasi operator baru lalu login berhasil masuk ke dashboard
+[3/28] [Mobile Chrome] › e2e/microscope.spec.ts:61:3 › Autentikasi › logout mengembalikan pengguna ke halaman autentikasi
+  1) [Mobile Chrome] › e2e/microscope.spec.ts:61:3 › Autentikasi › logout mengembalikan pengguna ke halaman autentikasi 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTitle('Keluar dari Instrumen')
+        - locator resolved to <button title="Keluar dari Instrumen" aria-label="Keluar dari Instrumen" class="p-2 bg-red-600/10 border border-red-500/30 text-red-500 hover:bg-red-600 hover:text-white rounded-lg transition-all active:scale-95 shadow-md">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        111 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+
+
+      64 |     await expect(page.getByText('Kendali Motor')).toBeVisible({ timeout: 15000 });
+      65 |
+    > 66 |     await page.getByTitle('Keluar dari Instrumen').click();
+         |                                                    ^
+      67 |     await expect(page.getByPlaceholder('Masukkan username...')).toBeVisible({ timeout: 10000 });
+      68 |   });
+      69 | });
+        at /home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/e2e/microscope.spec.ts:66:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/microscope-Autentikasi-log-be20f-guna-ke-halaman-autentikasi-Mobile-Chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/microscope-Autentikasi-log-be20f-guna-ke-halaman-autentikasi-Mobile-Chrome/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/microscope-Autentikasi-log-be20f-guna-ke-halaman-autentikasi-Mobile-Chrome/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/microscope-Autentikasi-log-be20f-guna-ke-halaman-autentikasi-Mobile-Chrome/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[4/28] [Mobile Chrome] › e2e/microscope.spec.ts:74:3 › Notifikasi › submit form kosong menampilkan toast peringatan
+[5/28] [Mobile Chrome] › e2e/microscope.spec.ts:84:3 › Konfigurasi Sistem (RBAC) › operator biasa tidak melihat tab Admin Control
+[6/28] [Mobile Chrome] › e2e/microscope.spec.ts:95:3 › Kontrol Aktuator › panel Kendali Motor menampilkan kontrol D-pad dan tombol unlock
+[7/28] [Mobile Chrome] › e2e/microscope.spec.ts:146:3 › Kelola Dataset › membuat folder dataset baru lewat UI dan muncul di daftar
+[8/28] [Mobile Chrome] › e2e/microscope.spec.ts:171:3 › Kelola Operator (RBAC) - Admin › Admin melihat daftar operator dan dapat mereset password operator lain
+[9/28] [Mobile Chrome] › e2e/microscope.spec.ts:196:3 › Konfigurasi Hardware Bus - Admin › toggle Power Bus dari UI benar-benar mengubah state di backend
+[10/28] [Mobile Chrome] › e2e/microscope.spec.ts:222:3 › Lihat Log Aktivitas › tabel log aktivitas tampil dan dapat dicari
+[11/28] [Mobile Chrome] › e2e/microscope.spec.ts:237:3 › Registrasi Operator › konfirmasi password tidak cocok menampilkan peringatan
+[12/28] [Mobile Chrome] › e2e/microscope.spec.ts:247:3 › Registrasi Operator › username yang sudah terdaftar menampilkan pesan error
+[13/28] [Mobile Chrome] › e2e/microscope.spec.ts:271:3 › Ubah Password Sendiri › operator dapat mengubah password akun miliknya sendiri
+[14/28] [Mobile Chrome] › e2e/microscope.spec.ts:292:3 › Konfigurasi & Pemeliharaan Edge Device - Admin › restart layanan Edge ditolak dengan jelas saat Jetson offline
+[15/28] [Mobile Chrome] › e2e/microscope.spec.ts:312:3 › Buat Laporan Otomatis › memilih folder dan membuat laporan Word tidak menampilkan error
+[16/28] [Mobile Chrome] › e2e/microscope.spec.ts:336:3 › Pantau Streaming & Telemetri › status Edge Device dan statistik RAM/ROM tampil di header
+[17/28] [Mobile Chrome] › e2e/microscope.spec.ts:348:3 › Kendali Motor - Go-To Coordinate › mengirim koordinat tujuan lewat mode manual tidak menimbulkan error
+[18/28] [Mobile Chrome] › e2e/microscope.spec.ts:365:3 › Atur Parameter Kamera & CNC › menerapkan pengaturan CNC (feed rate/backlash/dll) dari panel Live Stream
+[19/28] [Mobile Chrome] › e2e/microscope.spec.ts:381:3 › Atur Parameter Kamera & CNC › operator tidak bisa menerapkan setelan CNC
+[20/28] [Mobile Chrome] › e2e/microscope.spec.ts:388:3 › Atur Parameter Kamera & CNC › menerapkan pengaturan kamera (shutter/ISO) dari panel Live Stream
+[21/28] [Mobile Chrome] › e2e/microscope.spec.ts:400:3 › Kelola Penyimpanan & Sinkronisasi - Admin › panel Storage Management tampil dengan info kapasitas
+[22/28] [Mobile Chrome] › e2e/microscope.spec.ts:413:3 › Konfigurasi & Pemeliharaan Edge Device - Admin (Vision AI & CNC) › panel Vision AI Inference dan CNC & GRBL Maintenance tampil untuk Admin
+[23/28] [Mobile Chrome] › e2e/microscope.spec.ts:428:3 › Konfigurasi Sistem (RBAC) - Cakupan Tab Operator › operator melihat seluruh 5 tab non-admin secara lengkap
+[24/28] [Mobile Chrome] › e2e/microscope.spec.ts:446:3 › Kendali Motor - Jalankan Grid Scan Otomatis › AUTO GATHER menjalankan grid scan sampai selesai dan melaporkan gagal kalau tidak ada gambar (Edge offline)
+[25/28] [Mobile Chrome] › e2e/microscope.spec.ts:474:3 › Kelola Hasil Pindai - Gabungkan Citra (Tile Stitching) › stitching terkunci kalau grid scan tidak menghasilkan citra (Edge offline)
+  2) [Mobile Chrome] › e2e/microscope.spec.ts:474:3 › Kelola Hasil Pindai - Gabungkan Citra (Tile Stitching) › stitching terkunci kalau grid scan tidak menghasilkan citra (Edge offline) 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator: getByRole('button', { name: /TILE STITCHING/i })
+    Expected: disabled
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeDisabled" with timeout 10000ms
+      - waiting for getByRole('button', { name: /TILE STITCHING/i })
+
+
+      488 |     // Edge offline -> tidak ada citra asli yang tiba (gambar pengganti sudah dihapus),
+      489 |     // jadi stitching harus terkunci, bukan berjalan di atas tile kosong.
+    > 490 |     await expect(page.getByRole('button', { name: /TILE STITCHING/i })).toBeDisabled({ timeout: 10000 });
+          |                                                                         ^
+      491 |     await page.getByRole('button', { name: 'BATAL' }).click();
+      492 |   });
+      493 | });
+        at /home/brin-microscope/Documents/Tugas-Akhir/Software/frontend/e2e/microscope.spec.ts:490:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/microscope-Kelola-Hasil-Pi-be589-asilkan-citra-Edge-offline--Mobile-Chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/microscope-Kelola-Hasil-Pi-be589-asilkan-citra-Edge-offline--Mobile-Chrome/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/microscope-Kelola-Hasil-Pi-be589-asilkan-citra-Edge-offline--Mobile-Chrome/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/microscope-Kelola-Hasil-Pi-be589-asilkan-citra-Edge-offline--Mobile-Chrome/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[26/28] [Mobile Chrome] › e2e/microscope.spec.ts:496:3 › Jalankan Analisis Citra › unggah citra lalu terapkan tool Adaptive Thresholding (fallback OpenCV server saat Edge offline)
+[27/28] [Mobile Chrome] › e2e/microscope.spec.ts:520:3 › Kelola Sesi Pemindaian Aktif › operator dapat memantau progres dan membatalkan grid scan yang sedang berjalan
+[28/28] [Mobile Chrome] › e2e/microscope.spec.ts:546:3 › Panduan Pengguna Baru › panduan dibuka dari tombol ? dan bisa dijalankan sampai selesai
+  2 failed
+    [Mobile Chrome] › e2e/microscope.spec.ts:61:3 › Autentikasi › logout mengembalikan pengguna ke halaman autentikasi 
+    [Mobile Chrome] › e2e/microscope.spec.ts:474:3 › Kelola Hasil Pindai - Gabungkan Citra (Tile Stitching) › stitching terkunci kalau grid scan tidak menghasilkan citra (Edge offline) 
+  26 passed (3.8m)

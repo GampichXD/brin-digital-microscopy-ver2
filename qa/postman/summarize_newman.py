@@ -44,7 +44,7 @@ out += ["", "## Per request", "", "| Kelompok | Request | Metode | Status | Wakt
         "|---|---|---|---|---|---|"]
 for f, n, m, c, t, ok, _ in rows:
     out.append(f"| {f} | {n} | {m} | {c} | {t} | {'ya' if ok else '**tidak**'} |")
-dst = os.path.join(RES, "newman_ringkas.md")
+dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(RES, "newman_ringkas.md")
 open(dst, "w").write("\n".join(out) + "\n")
 print("\n".join(out[:16]))
 print("->", dst)

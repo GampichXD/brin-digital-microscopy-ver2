@@ -559,3 +559,55 @@ test.describe('Panduan Pengguna Baru', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 });
+
+test.describe('Penonton Image Gathering', () => {
+  test('akun yang sama di perangkat Spectator tidak terkunci saat Pilot menjalankan auto gather', async ({ browser, request }) => {
+    await api(request).post('/api/hardware/bus/toggle', { data: { enabled: true } });
+    const username = uniqueUsername('e2e_watch');
+    const password = 'TestPassword123!';
+
+    // Perangkat 1 (Pilot): pengguna pertama yang tersambung mendapat kursi Pilot.
+    const pilotCtx = await browser.newContext();
+    const pilot = await pilotCtx.newPage();
+    await registerAndLogin(pilot, username, password);
+    await expect(pilot.getByText('Kendali Motor')).toBeVisible({ timeout: 15000 });
+
+    // Perangkat 2 (akun yang sama): kursi Pilot sudah terisi, jadi menjadi Spectator.
+    const watchCtx = await browser.newContext();
+    const watcher = await watchCtx.newPage();
+    await loginOnly(watcher, username, password);
+    await expect(watcher.getByText('Mode Penonton')).toBeVisible({ timeout: 15000 });
+
+    // Spectator sudah membuka Image Gathering: tombol mulai nonaktif.
+    await watcher.getByRole('button', { name: 'Image Gathering' }).click();
+    await expect(watcher.getByText('Parameter Grid')).toBeVisible({ timeout: 10000 });
+    await expect(watcher.getByRole('button', { name: /CAPTURE \d+ GAMBAR/i })).toBeDisabled();
+
+    // Pilot memulai auto gather 3x3.
+    await pilot.getByRole('button', { name: 'Image Gathering' }).click();
+    await expect(pilot.getByText('Parameter Grid')).toBeVisible({ timeout: 10000 });
+    await pilot.getByText('Kolom', { exact: true }).locator('xpath=following-sibling::input').fill('3');
+    await pilot.getByText('Baris', { exact: true }).locator('xpath=following-sibling::input').fill('3');
+    await pilot.getByRole('button', { name: /CAPTURE \d+ GAMBAR/i }).click();
+    await expect(pilot.getByText(/Tile \d+\/\d+/i)).toBeVisible({ timeout: 15000 });
+
+    // Spectator: hanya kartu kecil, tanpa layar penuh dan tanpa tombol batal.
+    await expect(watcher.getByText(/sedang dijalankan oleh/i)).toBeVisible({ timeout: 15000 });
+    await expect(watcher.getByText('Anda hanya menonton. Tab lain tetap bisa dibuka.')).toBeVisible();
+    await expect(watcher.getByRole('button', { name: 'BATAL' })).toHaveCount(0);
+    await expect(watcher.getByRole('button', { name: /Batalkan pemindaian/i })).toHaveCount(0);
+
+    // Spectator tetap bisa pindah tab selama scan berjalan.
+    await watcher.getByRole('button', { name: 'Image Analysis' }).click();
+    await expect(watcher.getByText(/PILIH DARI PUSTAKA DATABASE/i)).toBeVisible({ timeout: 15000 });
+    await watcher.getByRole('button', { name: 'Live Stream' }).click();
+    await expect(watcher.getByText('Kendali Motor')).toBeVisible({ timeout: 10000 });
+
+    // Pilot tetap punya tombol batal.
+    await pilot.getByRole('button', { name: 'BATAL' }).click();
+    await expect(pilot.getByText(/Pemindaian dibatalkan/i)).toBeVisible({ timeout: 15000 });
+
+    await watchCtx.close();
+    await pilotCtx.close();
+  });
+});

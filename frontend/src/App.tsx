@@ -325,6 +325,8 @@ export default function App() {
               setActiveTab('Image Analysis'); 
             }}
             lastEchoGCode={lastEchoGCode}
+            streamRole={streamRole}
+            userRole={currentUserRole}
           />
         )}
         {activeTab === 'Image Analysis' && (

@@ -1,0 +1,2 @@
+9592 frame, 15.99 FPS
+Latensi: p50=842.2 ms, p95=3131.0 ms

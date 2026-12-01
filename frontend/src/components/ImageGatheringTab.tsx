@@ -34,6 +34,9 @@ interface ImageGatheringTabProps {
   wsRef: React.MutableRefObject<WebSocket | null>; 
   onRefreshFolders?: () => void;
   lastEchoGCode?: string;
+  // Peran di room (dari WebSocket) dan peran akun: Spectator/Antrean hanya menonton.
+  streamRole?: 'PILOT' | 'SPECTATOR' | 'QUEUED' | 'DISCONNECTED';
+  userRole?: 'ADMIN' | 'OPERATOR';
 }
 
 interface CapturedImage {
@@ -53,7 +56,9 @@ export default function ImageGatheringTab({
   videoSrc,
   cameraActive,
   wsRef,
-  lastEchoGCode
+  lastEchoGCode,
+  streamRole = 'DISCONNECTED',
+  userRole = 'OPERATOR',
 }: ImageGatheringTabProps) {
   const { isDarkMode, globalVirtualKeyboard } = useGlobalContext();
   const { t } = useTranslation();
@@ -92,6 +97,28 @@ export default function ImageGatheringTab({
     return { row, col };
   };
   const myUsername = localStorage.getItem('username') || '';
+  const isAdmin = userRole === 'ADMIN';
+  // Spectator dan Antrean hanya menonton, walaupun memakai akun yang sama dengan Pilot
+  // (mis. satu akun dibuka di laptop dan HP). Penentuan penonton tidak boleh hanya dari nama akun.
+  const viewerOnly = !isAdmin && (streamRole === 'SPECTATOR' || streamRole === 'QUEUED');
+  const viewerOnlyRef = useRef(viewerOnly);
+  // Pemilik proses yang sedang dipantau (nama akun dari server), untuk kartu penonton.
+  const [processOwner, setProcessOwner] = useState<string | null>(null);
+  const processOwnerRef = useRef<string | null>(null);
+  const watchOwnerRef = useRef<string | null>(null);
+  const isProcessingRef = useRef(false);
+  useEffect(() => {
+    viewerOnlyRef.current = viewerOnly;
+    watchOwnerRef.current = watchOwner;
+    isProcessingRef.current = isProcessing;
+  }, [viewerOnly, watchOwner, isProcessing]);
+  const trackOwner = (owner: string | null) => { processOwnerRef.current = owner; setProcessOwner(owner); };
+  // Layar ini hanya menonton kalau proses milik orang lain ATAU perannya Spectator/Antrean.
+  const watching = isProcessing && (!!watchOwner || viewerOnly);
+  const shownOwner = watchOwner || processOwner || myUsername;
+  const canCancelWatched = isAdmin || streamRole === 'PILOT' || shownOwner === myUsername && !viewerOnly;
+  const viewerReason = streamRole === 'QUEUED' ? 'Anda sedang dalam antrean. Hanya Pilot yang bisa menjalankan proses ini.'
+    : 'Anda Spectator. Hanya Pilot yang bisa menjalankan proses ini.';
   // Hasil per tile (urutan scan, mulai 0): true = gambar tiba, false = gagal.
   const [tileOk, setTileOk] = useState<Record<number, boolean>>({});
   const tileOkFromImages = (images: any[]) => {
@@ -215,7 +242,8 @@ export default function ImageGatheringTab({
   // Pulihkan pemantauan scan yang masih jalan setelah halaman di-refresh.
   const resumeScan = (status: any) => {
     const totalGrids = status.total || (c * r) || 1;
-    const owner: string | null = status.owner && status.owner !== myUsername ? status.owner : null;
+    const owner: string | null = status.owner && (status.owner !== myUsername || viewerOnlyRef.current) ? status.owner : null;
+    trackOwner(status.owner || null);
     setWatchOwner(owner);
     setWatchTotal(totalGrids);
     setIsProcessing(true);
@@ -236,10 +264,11 @@ export default function ImageGatheringTab({
       wsRef.current?.removeEventListener('message', onWs);
       try { localStorage.removeItem('ig_resume'); } catch { /* ignore */ }
       setIsProcessing(false);
-      if (owner) {
+      const watched = watchOwnerRef.current || owner || (viewerOnlyRef.current ? processOwnerRef.current : null);
+      if (watched) {
         // Penonton: hasil scan milik pengguna lain, jangan buka jendela review di layar kita.
         setWatchOwner(null);
-        showToast(kind === 'ok' ? `Pemindaian oleh ${owner} selesai.` : kind === 'cancel' ? `Pemindaian oleh ${owner} dibatalkan.` : `Pemindaian oleh ${owner} gagal.`, 'info');
+        showToast(kind === 'ok' ? `Pemindaian oleh ${watched} selesai.` : kind === 'cancel' ? `Pemindaian oleh ${watched} dibatalkan.` : `Pemindaian oleh ${watched} gagal.`, 'info');
         return;
       }
       if (wsRef.current?.readyState === WebSocket.OPEN) {
@@ -324,7 +353,7 @@ export default function ImageGatheringTab({
         if (sc && sc.running) { resumeScan(sc); return; }
         if (st && st.running) {
           attachStitchMonitor({ startPct: st.pct, startPhase: st.phase || 'menyambungkan kembali…',
-            owner: st.owner && st.owner !== myUsername ? st.owner : null });
+            owner: st.owner && (st.owner !== myUsername || viewerOnlyRef.current) ? st.owner : null, rawOwner: st.owner || null });
           return;
         }
         // Stitching selesai selagi halaman di-refresh -> tampilkan hasilnya sekali.
@@ -404,7 +433,9 @@ export default function ImageGatheringTab({
   };
 
   const handleStartAuto = async () => {
+    if (viewerOnly) { showToast(viewerReason, 'warning'); return; }
     cancelRef.current = false;
+    trackOwner(myUsername);
     setIsProcessing(true);
     setProcessKind('scan');
     setProcessTask('Memulai pemindaian...');
@@ -625,9 +656,10 @@ export default function ImageGatheringTab({
   // Pemantau tile stitching — dipakai baik saat memulai (runStitching) maupun
   // saat memulihkan setelah refresh (resumeStitch). Event WS + polling status +
   // "creep" halus + watchdog adaptif (5 menit sunyi total = gagal).
-  const attachStitchMonitor = (opts: { scanTParam?: number; startPct?: number; startPhase?: string; owner?: string | null }) => {
+  const attachStitchMonitor = (opts: { scanTParam?: number; startPct?: number; startPhase?: string; owner?: string | null; rawOwner?: string | null }) => {
     const scanTParam = opts.scanTParam ?? 0;
     const owner = opts.owner || null;
+    trackOwner(opts.rawOwner ?? owner ?? myUsername);
     setWatchOwner(owner);
     setShowReviewModal(false);
     setShowInputModal(false);
@@ -659,9 +691,10 @@ export default function ImageGatheringTab({
       setProgress(100);
       const stitchT = (Date.now() - stitchStart) / 1000;
       if (detail === '__ABORT__') return;
-      if (owner) {
+      const watched = watchOwnerRef.current || owner || (viewerOnlyRef.current ? processOwnerRef.current : null);
+      if (watched) {
         setWatchOwner(null);
-        showToast(ok ? `Tile stitching oleh ${owner} selesai.` : `Tile stitching oleh ${owner} gagal.`, 'info');
+        showToast(ok ? `Tile stitching oleh ${watched} selesai.` : `Tile stitching oleh ${watched} gagal.`, 'info');
         return;
       }
       if (ok) {
@@ -729,6 +762,44 @@ export default function ImageGatheringTab({
       done(false, error?.response?.data?.detail);
     }
   };
+
+  // Proses dimulai dari perangkat lain saat tab ini sudah terbuka: ikut memantau sebagai
+  // penonton (kartu kecil, tab lain tetap bisa dibuka). Socket bisa diganti saat reconnect,
+  // jadi listener dipasang ulang bila wsRef menunjuk socket baru.
+  useEffect(() => {
+    let bound: WebSocket | null = null;
+    let busy = false;
+    const onMsg = async (ev: MessageEvent) => {
+      if (busy || isProcessingRef.current || typeof ev.data !== 'string' || ev.data.length > 4000) return;
+      let m: { event?: string };
+      try { m = JSON.parse(ev.data); } catch { return; }
+      if (m.event !== 'SCAN_STARTED' && m.event !== 'STITCH_PROGRESS') return;
+      busy = true;
+      try {
+        if (m.event === 'SCAN_STARTED') {
+          const { data: sc } = await api.get('/api/hardware/scan/status');
+          if (!isProcessingRef.current && sc?.running) resumeScan(sc);
+        } else {
+          const { data: st } = await api.get('/api/hardware/stitch/status');
+          if (!isProcessingRef.current && st?.running) {
+            attachStitchMonitor({ startPct: st.pct, startPhase: st.phase || 'berjalan di Edge Device',
+              owner: st.owner && (st.owner !== myUsername || viewerOnlyRef.current) ? st.owner : null, rawOwner: st.owner || null });
+          }
+        }
+      } catch { /* ignore */ } finally { busy = false; }
+    };
+    const bind = () => {
+      const ws = wsRef.current;
+      if (ws === bound) return;
+      bound?.removeEventListener('message', onMsg);
+      bound = ws;
+      bound?.addEventListener('message', onMsg);
+    };
+    bind();
+    const t = setInterval(bind, 2000);
+    return () => { clearInterval(t); bound?.removeEventListener('message', onMsg); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const executeStitching = (scanTParam = processTimes.scan) => {
     const valid = capturedImages.filter(img => img.filename !== null);
@@ -1238,8 +1309,9 @@ export default function ImageGatheringTab({
                 
                 <button 
                   onClick={handleStartAuto} 
-                  disabled={isLimitExceeded || !!watchOwner}
-                  className={`py-4 rounded-2xl font-bold flex items-center justify-center transition-all ${isLimitExceeded ? 'bg-gray-700 text-gray-500 cursor-not-allowed' : 'bg-green-600 hover:bg-green-700 text-white shadow-[0_0_20px_rgba(34,197,94,0.3)] active:scale-95'}`}
+                  disabled={isLimitExceeded || !!watchOwner || viewerOnly}
+                  title={viewerOnly ? viewerReason : undefined}
+                  className={`py-4 rounded-2xl font-bold flex items-center justify-center transition-all ${isLimitExceeded || viewerOnly ? 'bg-gray-700 text-gray-500 cursor-not-allowed' : 'bg-green-600 hover:bg-green-700 text-white shadow-[0_0_20px_rgba(34,197,94,0.3)] active:scale-95'}`}
                 >
                   <Play size={20} className="mr-2" /> CAPTURE {totalImagesConfig || 0} GAMBAR
                 </button>
@@ -1367,7 +1439,7 @@ export default function ImageGatheringTab({
               </div>
 
               <div className="flex gap-2 mt-auto">
-                <button onClick={handleManualCapture} className="flex-1 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-bold flex items-center justify-center active:scale-95 transition-all">
+                <button onClick={handleManualCapture} disabled={viewerOnly} title={viewerOnly ? viewerReason : undefined} className="flex-1 py-4 bg-blue-600 disabled:bg-gray-600 hover:bg-blue-700 text-white rounded-2xl font-bold flex items-center justify-center active:scale-95 transition-all">
                   <Camera size={20} className="mr-2" /> CAPTURE ({capturedImages.length})
                 </button>
                 <button onClick={() => setShowReviewModal(true)} disabled={capturedImages.length === 0} className="px-6 py-4 bg-green-600 disabled:bg-gray-600 text-white rounded-2xl font-bold flex items-center justify-center active:scale-95 transition-all">
@@ -1378,11 +1450,11 @@ export default function ImageGatheringTab({
           )}
       </div>
 
-      {isProcessing && watchOwner && (
+      {watching && (
         <div className="fixed left-3 right-3 sm:left-auto sm:right-6 bottom-24 lg:bottom-6 sm:w-80 z-40 rounded-2xl border border-blue-500/40 bg-gray-900/95 text-white shadow-2xl p-4 backdrop-blur-md" role="status" aria-live="polite">
           <div className="flex items-center gap-2 text-sm font-bold">
             <Clock size={16} className="text-blue-400 shrink-0" />
-            <span className="min-w-0 break-words">{processKind === 'stitch' ? 'Tile stitching' : 'Auto gather'} sedang dijalankan oleh <span className="text-blue-300 break-all">{watchOwner}</span></span>
+            <span className="min-w-0 break-words">{processKind === 'stitch' ? 'Tile stitching' : 'Auto gather'} sedang dijalankan oleh <span className="text-blue-300 break-all">{shownOwner}</span></span>
           </div>
           <div className="mt-3 h-2 w-full rounded-full bg-gray-700 overflow-hidden">
             <div className="h-full bg-blue-500 transition-all duration-300" style={{ width: `${processKind === 'scan' ? Math.round((progress / (watchTotal || 1)) * 100) : Math.round(progress)}%` }}></div>
@@ -1392,10 +1464,21 @@ export default function ImageGatheringTab({
             {processKind === 'scan' && <span><span className="text-green-400">{scanCounts.captured} berhasil</span> · <span className={scanCounts.failed > 0 ? 'text-red-400' : ''}>{scanCounts.failed} gagal</span></span>}
           </div>
           <p className="mt-2 text-[11px] text-gray-400">Anda hanya menonton. Tab lain tetap bisa dibuka.</p>
+          {canCancelWatched && processKind === 'scan' && (
+            <button
+              onClick={async () => {
+                try { await api.post('/api/hardware/scan/cancel'); showToast('Permintaan batal dikirim.', 'info'); }
+                catch { showToast('Gagal membatalkan pemindaian.', 'error'); }
+              }}
+              className="mt-3 w-full py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold active:scale-95"
+            >
+              Batalkan pemindaian (Pilot/Admin)
+            </button>
+          )}
         </div>
       )}
 
-      {isProcessing && !watchOwner && (
+      {isProcessing && !watching && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" style={{ zIndex: 60 }}>
           <div className="flex flex-col items-center text-center text-white w-full max-w-lg">
             {processKind === 'scan' ? (
@@ -1537,7 +1620,7 @@ export default function ImageGatheringTab({
                       {STITCH_MODELS.map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
                     </select>
                   </div>
-                  <button onClick={() => executeStitching()} disabled={validImageCount < 2} className="flex-1 py-3 sm:py-4 bg-purple-600 disabled:bg-gray-600 hover:bg-purple-700 text-white rounded-xl font-bold flex items-center justify-center active:scale-95 transition-all shadow-lg shadow-purple-600/20 text-[11px] xs:text-xs sm:text-base px-2 text-center">
+                  <button onClick={() => executeStitching()} disabled={validImageCount < 2 || viewerOnly} title={viewerOnly ? viewerReason : undefined} className="flex-1 py-3 sm:py-4 bg-purple-600 disabled:bg-gray-600 hover:bg-purple-700 text-white rounded-xl font-bold flex items-center justify-center active:scale-95 transition-all shadow-lg shadow-purple-600/20 text-[11px] xs:text-xs sm:text-base px-2 text-center">
                     <Grid3X3 size={18} className="mr-1 sm:mr-2 shrink-0"/> <span className="hidden sm:inline">TILE STITCHING</span><span className="sm:hidden">STITCHING</span>&nbsp;({validImageCount})
                   </button>
                 </div>
@@ -1721,7 +1804,7 @@ export default function ImageGatheringTab({
               <button onClick={() => { setInputTiles({}); setInputSession(''); showToast('Grid dikosongkan', 'info'); }} className="px-4 py-3 rounded-xl font-bold border border-red-500/50 bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white active:scale-95 transition-colors text-sm">
                 <Trash2 size={16} className="inline mr-1" /> Kosongkan
               </button>
-              <button onClick={executeStitchingInput} disabled={Object.keys(inputTiles).length < 2} className="flex-1 py-3 bg-purple-600 disabled:bg-gray-600 hover:bg-purple-700 text-white rounded-xl font-bold flex items-center justify-center active:scale-95 transition-all shadow-lg">
+              <button onClick={executeStitchingInput} disabled={Object.keys(inputTiles).length < 2 || viewerOnly} title={viewerOnly ? viewerReason : undefined} className="flex-1 py-3 bg-purple-600 disabled:bg-gray-600 hover:bg-purple-700 text-white rounded-xl font-bold flex items-center justify-center active:scale-95 transition-all shadow-lg">
                 <Grid3X3 size={18} className="mr-2 shrink-0" /> <span className="hidden sm:inline">MULAI TILE STITCHING</span><span className="sm:hidden">STITCHING</span>&nbsp;({Object.keys(inputTiles).length})
               </button>
             </div>

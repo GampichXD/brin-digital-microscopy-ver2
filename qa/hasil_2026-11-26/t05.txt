@@ -1,0 +1,10 @@
+Titik awal: X17.050 Y25.000
+3x3 run 1: prediksi 14.9 s, aktual 13.9 s
+3x3 run 2: prediksi 14.9 s, aktual 15.3 s
+3x3 run 3: prediksi 14.9 s, aktual 13.9 s
+5x5 run 1: prediksi 39.8 s, aktual 38.4 s
+5x5 run 2: prediksi 39.8 s, aktual 40.1 s
+5x5 run 3: prediksi 39.8 s, aktual 39.3 s
+10x10 run 1: prediksi 152.0 s, aktual 146.6 s
+10x10 run 2: prediksi 152.0 s, aktual 150.0 s
+10x10 run 3: prediksi 152.0 s, aktual 156.6 s

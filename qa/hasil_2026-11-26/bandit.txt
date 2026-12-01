@@ -1,0 +1,266 @@
+Run started:2026-11-26 03:01:32.703428+00:00
+
+Test results:
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/auth.py:62:4
+61	        _set_setting(db, f"lastlogin:{user.username}", now_str)
+62	    except Exception:
+63	        pass
+64	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'bearer'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: app/routers/auth.py:71:8
+70	        "access_token": access_token,
+71	        "token_type": "bearer",
+72	        "username": user.username,
+73	        "role": user.role
+74	    }
+75	
+76	# --- ENDPOINT 3: AMBIL SEMUA OPERATOR LAB (KHUSUS CONTROL PANEL ADMIN) ---
+77	@router.get("/operators", dependencies=[Depends(require_admin)])
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/dataset.py:298:12
+297	                    marker.write("SYNCED_OK")
+298	            except Exception:
+299	                pass
+300	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/documentation.py:93:8
+92	                w, h = im.size
+93	        except Exception:
+94	            pass
+95	    return w, h, size
+
+--------------------------------------------------
+>> Issue: [B112:try_except_continue] Try, Except, Continue detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b112_try_except_continue.html
+   Location: app/routers/documentation.py:333:16
+332	                    doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+333	                except Exception:
+334	                    continue
+335	                cap = doc.add_paragraph(f"Gambar {i+1}. {img_name}")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/documentation.py:644:16
+643	                    tb(si, xp, 6.75, 6.2, 0.35, img_name, 8, color=GRAY_T, align="left")
+644	                except Exception:
+645	                    pass
+646	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:602:8
+601	            }))
+602	        except Exception:
+603	            pass
+604	    finally:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:607:8
+606	            await redis.publish("hardware_commands", json.dumps({"action": "MOVE_MOTOR", "gcode": "G90"}))
+607	        except Exception:
+608	            pass
+609	        await redis.close()
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:1112:16
+1111	                    _stitch_state["updated_at"] = time.time()
+1112	                except Exception:
+1113	                    pass
+1114	                await redis.publish("microscope_scan_progress", message)
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:1147:12
+1146	                }))
+1147	            except Exception:
+1148	                pass
+1149	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:1163:8
+1162	            }))
+1163	        except Exception:
+1164	            pass
+1165	        await redis.close()
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:1199:12
+1198	                await self.pilot["ws"].send_text(payload)
+1199	            except Exception:
+1200	                pass
+1201	        for s in self.spectators:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:1204:12
+1203	                await s["ws"].send_text(payload)
+1204	            except Exception:
+1205	                pass
+1206	        for q in self.queue:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:1209:12
+1208	                await q["ws"].send_text(payload)
+1209	            except Exception:
+1210	                pass
+1211	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:1232:8
+1231	            await u["ws"].send_text(json.dumps(msg))
+1232	        except Exception:
+1233	            pass
+1234	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:1284:16
+1283	                    await websocket.close(code=1008)
+1284	                except Exception:
+1285	                    pass
+1286	                return None
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:1307:12
+1306	                await asyncio.wait_for(old.close(code=1000), 2.0)
+1307	            except Exception:
+1308	                pass
+1309	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:1312:8
+1311	            await websocket.send_text(json.dumps({"event": "ROLE_ASSIGNED", "role": assigned_role}))
+1312	        except Exception:
+1313	            pass
+1314	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:1420:12
+1419	                await target_ws.close(code=1008)
+1420	            except Exception:
+1421	                pass
+1422	            await self.disconnect(target_ws)
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:1514:12
+1513	                await asyncio.wait_for(ws.close(code=1000), 2.0)
+1514	            except Exception:
+1515	                pass
+1516	            await self.disconnect(ws)
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/routers/hardware.py:1669:8
+1668	            }))
+1669	        except Exception:
+1670	            pass
+1671	    
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'dummy-key-khusus-pengujian'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: app/services/auth_service.py:12:21
+11	    if os.environ.get("ENV") == "test":
+12	        SECRET_KEY = "dummy-key-khusus-pengujian"
+13	    else:
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 3361
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 22
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 2
+		High: 20
+Files skipped (0):

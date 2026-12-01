@@ -1,0 +1,30 @@
+
+ RUN  v5.1.0 /home/brin-microscope/Documents/Tugas-Akhir/Software/frontend
+      Coverage enabled with v8
+
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  10:01:40
+   Duration  3.30s (environment 77%, import 14%, transform 4%, worker 3%, tests 2%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   62.43 |    42.14 |   45.83 |   66.85 |                   
+ hooks             |   65.16 |    42.06 |   52.63 |    70.7 |                   
+  ...wareSocket.ts |   67.05 |    42.74 |   58.82 |   73.02 | ...95-212,218-229 
+  ...ranslation.ts |       0 |        0 |       0 |       0 | 4-15              
+ utils             |   36.84 |    42.85 |      20 |   33.33 |                   
+  api.ts           |   58.33 |       60 |   33.33 |   54.54 | 11-17             
+  logger.ts        |       0 |        0 |       0 |       0 | 7-16              
+  toast.ts         |       0 |        0 |       0 |       0 | 3-4               
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 62.43% ( 123/197 )
+Branches     : 42.14% ( 59/140 )
+Functions    : 45.83% ( 11/24 )
+Lines        : 66.85% ( 117/175 )
+================================================================================

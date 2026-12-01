@@ -153,6 +153,11 @@ UI = [
      "Buka Documentation; ketik operator_yang_tidak_mungkin_ada_xyz di kolom cari",
      "Tabel log tampil dan pencarian berjalan tanpa error",
      "Tabel dan pencarian berjalan"),
+    ("panduan dibuka dari tombol ? dan bisa dijalankan sampai selesai", "Panduan pengguna",
+     "Menjalankan panduan pengguna baru",
+     "Login sebagai operator baru; klik tombol ? di header; klik Lanjut sampai langkah terakhir; klik Selesai",
+     "Panduan menyorot tiap bagian (tab, panel, status) berurutan dan tertutup di akhir",
+     "Seluruh langkah panduan tampil dan panduan tertutup"),
 ]
 
 # (awalan nama folder Newman, filter nama request, fitur, skenario, langkah/input, hasil yang diharapkan, hasil bila lolos)

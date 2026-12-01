@@ -56,3 +56,7 @@ frontend/playwright-report/
 frontend/e2e-results.json
 frontend/coverage/
 qa/results/
+
+# Keluaran Newman memuat password dan token login: jangan di-commit.
+qa/hasil_*/newman.json
+qa/hasil_*/newman_cli.txt
